@@ -50,8 +50,13 @@ The counter returns to 0 when the effect is applied again, and it is removed tog
 
 ## Install
 
-The module is not in the Foundry package list yet. To install it by hand:
+The module is not in the Foundry package list yet, so install it with its manifest URL:
 
-1. Copy or clone this repository into `Data/modules/technique-points` in your Foundry user data folder. The folder must be named `technique-points`.
-2. Restart Foundry.
-3. Enable **Technique Points** under Manage Modules in your world.
+1. In Foundry's setup screen, open **Add-on Modules** and click **Install Module**.
+2. Paste this URL into the Manifest URL box and click **Install**:
+
+   ```
+   https://github.com/HellSpy/FVTT-Technique-Points/releases/latest/download/module.json
+   ```
+
+3. Launch your world and enable **Technique Points** under Manage Modules.
