@@ -25,6 +25,14 @@ The bar appears on every character that has the feature. Characters without it a
 - Press Enter to save or Escape to cancel.
 - In edit mode, the cog next to the bar's name opens the feature.
 
+## Counting techniques
+
+The module counts the items on a character by the first part of their identifier, the part before the first hyphen. Formulas on that character can read a count as `@flags.technique-points.known.<prefix>`.
+
+For example, a character with the features `sg-momentum`, `sg-burst` and `sg-refined-strike` has `@flags.technique-points.known.sg` equal to 3. An active effect that adds this value to a damage bonus grows as the character learns more techniques.
+
+The counts are worked out when a formula asks for them. Nothing is saved on the character.
+
 ## Install
 
 The module is not in the Foundry package list yet. To install it by hand:

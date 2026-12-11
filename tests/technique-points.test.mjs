@@ -7,7 +7,7 @@ const { document, Event, KeyboardEvent } = dom.window;
 const hooks = {};
 
 globalThis.document = document;
-globalThis.Hooks = { on: (name, fn) => { hooks[name] = fn; } };
+globalThis.Hooks = { on: (name, fn) => { hooks[name] = fn; }, once: () => {} };
 globalThis.game = { i18n: { format: (key, data) => `${key}:${data.name}` } };
 
 const { parsePoints, findTechniquePointsItem } = await import("../scripts/technique-points.mjs");

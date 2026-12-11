@@ -1,3 +1,5 @@
+import "./known-techniques.mjs";
+
 const MODULE_ID = "technique-points";
 const ITEM_IDENTIFIER = "technique-points";
 
