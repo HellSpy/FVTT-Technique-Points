@@ -1,0 +1,47 @@
+# Technique prefixes
+
+Every technique's identifier starts with its school's prefix, then a hyphen, then the technique's name. The module counts a character's techniques by that prefix, so all techniques of one school must share it.
+
+## Schools
+
+| School | Prefix | Techniques known, in formulas |
+|---|---|---|
+| Sword God | `sg` | `@flags.technique-points.known.sg` |
+| North God | `ng` | `@flags.technique-points.known.ng` |
+| Outlaw | `ol` | `@flags.technique-points.known.ol` |
+
+The pool of points itself is the feature with the identifier `technique-points`. It is not a technique.
+
+## Techniques
+
+| Technique | School | Identifier | Cost | What Foundry handles |
+|---|---|---|---|---|
+| Momentum | Sword God | `sg-momentum` | 1 Tp | Melee damage bonus that grows with techniques known and hits landed |
+| Desperation | North God | `ng-desperation` | 1 Tp | Marker effect only |
+| Quick Draw | Outlaw | `ol-quick-draw` | 1 Tp | Not set up yet |
+| Point Blank | Outlaw | `ol-point-blank` | 2 Tp | Not set up yet |
+| Combat Roll | Outlaw | `ol-combat-roll` | 2 Tp | Resistance to all damage while the effect is on |
+
+## Effect changes in use
+
+| Technique | Attribute Key | Type | Value |
+|---|---|---|---|
+| Momentum | `system.rolls.damage.mwak.bonus` | Add | `@flags.technique-points.known.sg` |
+| Momentum | `system.rolls.damage.mwak.bonus` | Add | `@flags.technique-points.momentumHits` |
+| Combat Roll | `system.traits.dr.value` | Add | `ALL` |
+
+Leave Replacement on No Change for every change. Any other setting freezes the value when the effect is applied.
+
+## Every technique's activity
+
+Each technique has one Use activity that spends its cost from the pool:
+
+- Consumption Type: Item Uses
+- Consumption Amount: the cost in Tp
+- Consumption Target: `technique-points`
+
+## Adding a school
+
+1. Pick a short prefix that no other school uses. Letters and numbers only, no hyphen.
+2. Add a row to the Schools table.
+3. Start the identifier of every technique in that school with the prefix and a hyphen.
