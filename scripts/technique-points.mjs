@@ -1,4 +1,4 @@
-import "./known-techniques.mjs";
+import "./roll-data.mjs";
 
 const MODULE_ID = "technique-points";
 const ITEM_IDENTIFIER = "technique-points";

@@ -33,6 +33,21 @@ For example, a character with the features `sg-momentum`, `sg-burst` and `sg-ref
 
 The counts are worked out when a formula asks for them. Nothing is saved on the character.
 
+## Counting hits
+
+An effect on a character can count the character's melee weapon hits while it is active. The count is `@flags.technique-points.<name>Hits`, where `<name>` is the effect's name in camel case: an effect named **Momentum** uses `momentumHits`, and one named **Battle Rage** uses `battleRageHits`.
+
+To make an effect count hits, use its own counter in one of its changes. For a bonus that grows by 1 with each hit:
+
+- Attribute Key: `system.rolls.damage.mwak.bonus`
+- Type: Add
+- Value: `@flags.technique-points.momentumHits`
+- Replacement: No Change
+
+The counter starts at 0 and goes up by 1 after each melee weapon damage roll, so the first hit gets no bonus from it and the second gets +1. Foundry does not know whether an attack hit, so a damage roll is what counts as a hit.
+
+The counter returns to 0 when the effect is applied again, and it is removed together with the effect.
+
 ## Install
 
 The module is not in the Foundry package list yet. To install it by hand:
