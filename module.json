@@ -2,7 +2,7 @@
   "id": "technique-points",
   "title": "Technique Points",
   "description": "Adds a Technique Points bar to the D&D 5e character sheet, below Hit Dice. The points are tracked on a feature item's limited uses.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.368"
@@ -38,5 +38,7 @@
       "path": "lang/en.json"
     }
   ],
-  "url": "https://github.com/HellSpy/FVTT-Technique-Points"
+  "url": "https://github.com/HellSpy/FVTT-Technique-Points",
+  "manifest": "https://github.com/HellSpy/FVTT-Technique-Points/releases/latest/download/module.json",
+  "download": "https://github.com/HellSpy/FVTT-Technique-Points/releases/download/v0.2.0/technique-points.zip"
 }
