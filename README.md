@@ -67,9 +67,12 @@ The character sheet lists a character's lingering injuries in the sidebar, above
 To add an injury, the Gamemaster clicks the **+** next to the Injuries heading and picks:
 
 - the severity
-- the body part, or a d6 roll for it: 1 Left Leg, 2 Right Leg, 3 Left Arm, 4 Right Arm, 5 Torso, 6 Head. The roll is posted to chat.
-- a name, such as "Broken leg". Without one the injury is named after its severity and body part.
+- the body part. The dice button next to it rolls a d6 for it: 1 Left Leg, 2 Right Leg, 3 Left Arm, 4 Right Arm, 5 Torso, 6 Head. The roll is posted to chat.
+- the injury, from a list that fits the severity and body part, such as Concussion or Broken Leg. Leave it on Custom for an injury that is not in the list.
+- a name, if you want one other than the picked injury's. A custom injury without a name is named after its severity and body part.
 - whether it is permanent. A Severe injury is always permanent.
+
+The minor leg injury in the list, Limp, lowers the character's movement speed by 5. No other injury in the list changes the character by itself.
 
 Each injury is an active effect on the character. Click it in the list to open it, then add changes for what the injury does, for example a lower walking speed. Delete the effect when the injury has healed. A disabled injury stays in the list, greyed out.
 

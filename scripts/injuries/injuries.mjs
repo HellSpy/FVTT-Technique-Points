@@ -1,7 +1,12 @@
 import { BODY_PARTS, SEVERITIES, isPermanent } from "./rules.mjs";
+import { findPreset } from "./presets.mjs";
 
 const MODULE_ID = "technique-points";
 const ICON = "icons/svg/blood.svg";
+
+function text(key) {
+  return game.i18n.localize(`TECHNIQUEPOINTS.Injuries.${key}`);
+}
 
 function isValid(injury) {
   return SEVERITIES.includes(injury?.severity) && BODY_PARTS.includes(injury?.part);
@@ -23,18 +28,28 @@ export function injuriesOf(actor) {
   return injuries;
 }
 
+function injuryName(injury, preset) {
+  const given = String(injury.name ?? "").trim();
+  if ( given ) return given;
+  if ( preset ) return text(`Preset.${preset.id}`);
+  return game.i18n.format("TECHNIQUEPOINTS.Injuries.DefaultName", {
+    severity: text(`Severity.${injury.severity}`),
+    part: text(`Part.${injury.part}`)
+  });
+}
+
 export function injuryEffectData(injury) {
   if ( !isValid(injury) ) return null;
   const { severity, part } = injury;
-  const name = String(injury.name ?? "").trim() || game.i18n.format("TECHNIQUEPOINTS.Injuries.DefaultName", {
-    severity: game.i18n.localize(`TECHNIQUEPOINTS.Injuries.Severity.${severity}`),
-    part: game.i18n.localize(`TECHNIQUEPOINTS.Injuries.Part.${part}`)
-  });
-  return {
-    name,
+  const preset = findPreset(severity, part, injury.preset);
+  const data = {
+    name: injuryName(injury, preset),
     img: ICON,
     flags: { [MODULE_ID]: { injury: { severity, part, permanent: isPermanent(injury) } } }
   };
+  if ( preset?.described ) data.description = `<p>${text(`PresetDescription.${preset.id}`)}</p>`;
+  if ( preset?.changes ) data.system = { changes: preset.changes.map(change => ({ ...change })) };
+  return data;
 }
 
 export function addInjury(actor, injury) {

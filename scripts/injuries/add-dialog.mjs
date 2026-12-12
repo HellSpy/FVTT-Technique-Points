@@ -1,9 +1,8 @@
 import { BODY_PARTS, SEVERITIES, bodyPartForRoll } from "./rules.mjs";
+import { presetsFor } from "./presets.mjs";
 import { addInjury } from "./injuries.mjs";
 
 const MODULE_ID = "technique-points";
-
-export const ROLL_PART = "roll";
 
 function text(key) {
   return game.i18n.localize(`TECHNIQUEPOINTS.Injuries.${key}`);
@@ -13,7 +12,13 @@ function options(keys, group) {
   return keys.map(key => `<option value="${key}">${text(`${group}.${key}`)}</option>`).join("");
 }
 
+export function presetOptions(severity, part) {
+  const ids = presetsFor(severity, part).map(preset => preset.id);
+  return `<option value="">${text("Field.Custom")}</option>${options(ids, "Preset")}`;
+}
+
 export function dialogContent() {
+  const roll = text("Field.RollPart");
   return `
     <div class="form-group">
       <label for="tp-injury-severity">${text("Field.Severity")}</label>
@@ -24,10 +29,15 @@ export function dialogContent() {
     <div class="form-group">
       <label for="tp-injury-part">${text("Field.Part")}</label>
       <div class="form-fields">
-        <select id="tp-injury-part" name="part">
-          <option value="${ROLL_PART}">${text("Field.RollPart")}</option>
-          ${options(BODY_PARTS, "Part")}
-        </select>
+        <select id="tp-injury-part" name="part">${options(BODY_PARTS, "Part")}</select>
+        <button type="button" class="tp-injury-roll icon fa-solid fa-dice-d6" data-tooltip="${roll}"
+                aria-label="${roll}"></button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="tp-injury-preset">${text("Field.Preset")}</label>
+      <div class="form-fields">
+        <select id="tp-injury-preset" name="preset">${presetOptions(SEVERITIES[0], BODY_PARTS[0])}</select>
       </div>
     </div>
     <div class="form-group">
@@ -45,15 +55,34 @@ export function dialogContent() {
     </div>`;
 }
 
-export async function resolvePart(part, actor) {
-  if ( part !== ROLL_PART ) return part;
+export async function rollBodyPart(actor) {
   const roll = await new Roll("1d6").evaluate();
-  const rolled = bodyPartForRoll(roll.total);
+  const part = bodyPartForRoll(roll.total);
   await roll.toMessage({
-    flavor: game.i18n.format("TECHNIQUEPOINTS.Injuries.RollFlavor", { part: text(`Part.${rolled}`) }),
+    flavor: game.i18n.format("TECHNIQUEPOINTS.Injuries.RollFlavor", { part: text(`Part.${part}`) }),
     speaker: ChatMessage.getSpeaker({ actor })
   });
-  return rolled;
+  return part;
+}
+
+export function activateDialog(form, actor) {
+  const { severity, part, preset } = form.elements;
+  const refresh = () => { preset.innerHTML = presetOptions(severity.value, part.value); };
+  severity.addEventListener("change", refresh);
+  part.addEventListener("change", refresh);
+
+  const button = form.querySelector(".tp-injury-roll");
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    try {
+      part.value = await rollBodyPart(actor);
+      refresh();
+    } catch ( err ) {
+      console.error(`${MODULE_ID} | Could not roll a body part for ${actor.name}`, err);
+    } finally {
+      button.disabled = false;
+    }
+  });
 }
 
 export async function promptInjury(actor) {
@@ -62,11 +91,10 @@ export async function promptInjury(actor) {
       window: { title: game.i18n.format("TECHNIQUEPOINTS.Injuries.AddFor", { name: actor.name }) },
       content: dialogContent(),
       ok: { label: "TECHNIQUEPOINTS.Injuries.Add", icon: "fa-solid fa-plus" },
+      render: (event, dialog) => activateDialog(dialog.element.querySelector("form"), actor),
       rejectClose: false
     });
-    if ( !data ) return null;
-    const part = await resolvePart(data.part, actor);
-    return await addInjury(actor, { ...data, part });
+    return await addInjury(actor, data);
   } catch ( err ) {
     console.error(`${MODULE_ID} | Could not add an injury to ${actor.name}`, err);
     return null;

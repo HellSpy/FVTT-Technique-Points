@@ -68,6 +68,50 @@ test("a given name replaces the default one", () => {
   assert.equal(injuryEffectData({ severity: "moderate", part: "torso", name: null }).name, "Moderate Injury: Torso");
 });
 
+test("a picked injury gives the effect its name", () => {
+  assert.deepEqual(injuryEffectData({ severity: "minor", part: "head", preset: "concussion" }), {
+    name: "Concussion",
+    img: "icons/svg/blood.svg",
+    flags: { "technique-points": { injury: { severity: "minor", part: "head", permanent: false } } }
+  });
+  assert.equal(injuryEffectData({ severity: "severe", part: "leftArm", preset: "lostArm" }).name, "Lost Arm");
+});
+
+test("a given name wins over the picked injury", () => {
+  const data = injuryEffectData({ severity: "moderate", part: "torso", preset: "brokenRibs", name: "Cracked ribs" });
+  assert.equal(data.name, "Cracked ribs");
+});
+
+test("the minor leg injury slows the character", () => {
+  const data = injuryEffectData({ severity: "minor", part: "rightLeg", preset: "limp" });
+  assert.equal(data.name, "Limp");
+  assert.equal(data.description, "<p>-5 movement speed, and a chance of falling prone when dashing.</p>");
+  assert.deepEqual(data.system, { changes: [{ key: "system.attributes.movement.bonus", type: "add", value: "-5" }] });
+
+  data.system.changes[0].value = "-10";
+  const again = injuryEffectData({ severity: "minor", part: "leftLeg", preset: "limp" });
+  assert.equal(again.system.changes[0].value, "-5");
+});
+
+test("an injury described in the rules carries that description", () => {
+  const data = injuryEffectData({ severity: "minor", part: "leftArm", preset: "unsteadyHand" });
+  assert.equal(data.description, "<p>Disadvantage on checks that require precision with your hands.</p>");
+  assert.equal("system" in data, false);
+});
+
+test("a pick that does not fit the severity or body part is ignored", () => {
+  for ( const injury of [
+    { severity: "minor", part: "torso", preset: "concussion" },
+    { severity: "moderate", part: "leftLeg", preset: "limp" },
+    { severity: "minor", part: "head", preset: "" },
+    { severity: "minor", part: "head", preset: "nothing" }
+  ] ) {
+    const data = injuryEffectData(injury);
+    assert.match(data.name, /^(Minor|Moderate) Injury: /, JSON.stringify(injury));
+    assert.deepEqual(Object.keys(data), ["name", "img", "flags"]);
+  }
+});
+
 test("records whether the injury is permanent", () => {
   const flag = injury => injuryEffectData(injury).flags["technique-points"].injury.permanent;
   assert.equal(flag({ severity: "minor", part: "head", permanent: true }), true);
