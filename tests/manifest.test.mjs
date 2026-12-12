@@ -21,3 +21,37 @@ test("every listed file exists", () => {
   const files = [...manifest.esmodules, ...manifest.styles, ...manifest.languages.map(language => language.path)];
   for ( const file of files ) assert.ok(fs.existsSync(new URL(file, root)), file);
 });
+
+const scripts = fs.readdirSync(new URL("scripts/", root)).filter(name => name.endsWith(".mjs"));
+
+function collectImports(file, loaded) {
+  if ( loaded.has(file.href) ) return;
+  loaded.add(file.href);
+  const source = fs.readFileSync(file, "utf8");
+  for ( const [, path] of source.matchAll(/^import\s+(?:[^"']+\s+from\s+)?["'](\.[^"']+)["']/gm) ) {
+    collectImports(new URL(path, file), loaded);
+  }
+}
+
+test("every script is loaded from a listed entry file", () => {
+  const loaded = new Set();
+  for ( const entry of manifest.esmodules ) collectImports(new URL(entry, root), loaded);
+  assert.ok(scripts.length > 1);
+  for ( const name of scripts ) assert.ok(loaded.has(new URL(`scripts/${name}`, root).href), name);
+});
+
+test("every text key used in the scripts is in each language file", () => {
+  const keys = new Set();
+  for ( const name of scripts ) {
+    const source = fs.readFileSync(new URL(`scripts/${name}`, root), "utf8");
+    for ( const [key] of source.matchAll(/\bTECHNIQUEPOINTS(?:\.\w+)+/g) ) keys.add(key);
+  }
+  assert.ok(keys.size >= 3);
+  for ( const language of manifest.languages ) {
+    const texts = JSON.parse(fs.readFileSync(new URL(language.path, root), "utf8"));
+    for ( const key of keys ) {
+      const text = key.split(".").reduce((value, part) => value?.[part], texts);
+      assert.equal(typeof text, "string", `${language.lang}: ${key}`);
+    }
+  }
+});
