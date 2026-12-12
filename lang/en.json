@@ -1,6 +1,9 @@
 {
   "TECHNIQUEPOINTS": {
     "Configure": "Configure {name}",
-    "Edit": "Change {name}"
+    "Edit": "Change {name}",
+    "Expiry": {
+      "DamageOrTurnEnd": "Damage Taken or Turn End"
+    }
   }
 }

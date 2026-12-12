@@ -48,6 +48,18 @@ The counter starts at 0 and goes up by 1 after each melee weapon damage roll, so
 
 The counter returns to 0 when the effect is applied again, and it is removed together with the effect.
 
+## Ending an effect on damage
+
+The module adds an Expiry Event named **Damage Taken or Turn End** to the Duration tab of an active effect. An effect that uses it is removed from the character at the first of these:
+
+- the character takes damage
+- the current turn in combat ends
+- the combat ends
+
+The damage is worked out before the effect is removed, so a resistance granted by the effect still halves that damage. Use it for a reaction that covers a single attack.
+
+Damage that is reduced to 0 does not remove the effect, and neither does healing. A disabled effect is left alone. Removal at the end of a turn or combat needs a Gamemaster to be connected.
+
 ## Install
 
 The module is not in the Foundry package list yet, so install it with its manifest URL:

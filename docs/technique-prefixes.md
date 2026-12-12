@@ -20,7 +20,7 @@ The pool of points itself is the feature with the identifier `technique-points`.
 | Desperation | North God | `ng-desperation` | 1 Tp | Marker effect only |
 | Quick Draw | Outlaw | `ol-quick-draw` | 1 Tp | Not set up yet |
 | Point Blank | Outlaw | `ol-point-blank` | 2 Tp | Not set up yet |
-| Combat Roll | Outlaw | `ol-combat-roll` | 2 Tp | Resistance to all damage while the effect is on |
+| Combat Roll | Outlaw | `ol-combat-roll` | 2 Tp | Resistance to all damage until the character takes damage or the turn ends |
 
 ## Effect changes in use
 
@@ -31,6 +31,12 @@ The pool of points itself is the feature with the identifier `technique-points`.
 | Combat Roll | `system.traits.dr.value` | Add | `ALL` |
 
 Leave Replacement on No Change for every change. Any other setting freezes the value when the effect is applied.
+
+## Effect durations in use
+
+| Technique | Expiry Event | Ends when |
+|---|---|---|
+| Combat Roll | Damage Taken or Turn End | The character takes damage, the current turn ends, or the combat ends |
 
 ## Every technique's activity
 
