@@ -1,8 +1,8 @@
 {
   "id": "technique-points",
   "title": "Techniques and Injuries",
-  "description": "Adds a Technique Points bar to the D&D 5e character sheet, below Hit Dice. The points are tracked on a feature item's limited uses.",
-  "version": "0.3.0",
+  "description": "Adds a Technique Points bar to the D&D 5e character sheet, below Hit Dice. The points are tracked on a feature item's limited uses. Also tracks lingering injuries on character and NPC sheets.",
+  "version": "0.4.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.368"
@@ -41,5 +41,5 @@
   ],
   "url": "https://github.com/HellSpy/FVTT-Techniques-and-Injuries",
   "manifest": "https://github.com/HellSpy/FVTT-Techniques-and-Injuries/releases/latest/download/module.json",
-  "download": "https://github.com/HellSpy/FVTT-Techniques-and-Injuries/releases/download/v0.3.0/technique-points.zip"
+  "download": "https://github.com/HellSpy/FVTT-Techniques-and-Injuries/releases/download/v0.4.0/technique-points.zip"
 }

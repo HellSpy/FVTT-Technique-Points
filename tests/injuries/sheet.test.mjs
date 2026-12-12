@@ -17,9 +17,10 @@ globalThis.foundry = {
 
 const { renderInjuries } = await import("../../scripts/injuries/sheet.mjs");
 
-function makeSheet({ sidebar = true, favorites = true } = {}) {
+function makeSheet({ sidebar = true, favorites = true, npc = false } = {}) {
   const sheet = document.createElement("form");
-  sheet.innerHTML = sidebar
+  if ( npc ) sheet.innerHTML = '<div class="sidebar"><div class="pills-group"></div><div class="pills-group"></div></div>';
+  else sheet.innerHTML = sidebar
     ? `<div class="sidebar"><div class="card"></div>${favorites ? '<div class="favorites"></div>' : ""}</div>`
     : "<div></div>";
   document.body.append(sheet);
@@ -199,6 +200,14 @@ test("the section goes at the end of a sidebar without favorites", () => {
     ["card", "tp-injuries"]);
 });
 
+test("an npc's injuries go below its other sidebar sections", () => {
+  const { element, section } = setup([makeEffect({ name: "Broken leg" })], { sheet: { npc: true } });
+  assert.deepEqual([...element.querySelector(".sidebar").children].map(child => child.className),
+    ["pills-group", "pills-group", "tp-injuries"]);
+  assert.deepEqual(rows(section).map(row => row.querySelector(".title").textContent), ["Broken leg"]);
+  assert.ok(section.querySelector(".tp-injury-add"));
+});
+
 test("a sheet without a sidebar is left alone", () => {
   const { element, section } = setup([makeEffect()], { sheet: { sidebar: false } });
   assert.equal(section, null);
@@ -220,4 +229,16 @@ test("the list is drawn when a character sheet renders", () => {
   assert.equal(hooks.renderCharacterActorSheet({ actor: makeActor([makeEffect()]), isEditable: true }, element, {}, {}),
     undefined);
   assert.equal(rows(element).length, 1);
+});
+
+test("the list is drawn when an npc sheet renders", () => {
+  game.user = { isGM: true };
+  const element = makeSheet({ npc: true });
+  assert.equal(hooks.renderNPCActorSheet({ actor: makeActor([makeEffect()]), isEditable: true }, element, {}, {}),
+    undefined);
+  assert.equal(rows(element).length, 1);
+});
+
+test("only character and npc sheets get the list", () => {
+  assert.deepEqual(Object.keys(hooks), ["renderCharacterActorSheet", "renderNPCActorSheet"]);
 });

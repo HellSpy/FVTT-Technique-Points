@@ -62,7 +62,7 @@ Damage that is reduced to 0 does not remove the effect, and neither does healing
 
 ## Injuries
 
-The character sheet lists a character's lingering injuries in the sidebar, above Favorites. Each injury has a severity (Minor, Moderate or Severe) and a body part.
+Character and NPC sheets list lingering injuries in the sidebar: above Favorites on a character, below the other sections on an NPC. Each injury has a severity (Minor, Moderate or Severe) and a body part.
 
 To add an injury, the Gamemaster clicks the **+** next to the Injuries heading and picks:
 
@@ -72,15 +72,17 @@ To add an injury, the Gamemaster clicks the **+** next to the Injuries heading a
 - a name, if you want one other than the picked injury's. A custom injury without a name is named after its severity and body part.
 - whether it is permanent. A Severe injury is always permanent.
 
-The minor leg injury in the list, Limp, lowers the character's movement speed by 5. No other injury in the list changes the character by itself.
+The minor leg injury in the list, Limp, lowers movement speed by 5. No other injury in the list changes the character or NPC by itself.
 
-Each injury is an active effect on the character. Click it in the list to open it, then add changes for what the injury does, for example a lower walking speed. You can change its icon there too. A disabled injury stays in the list, greyed out.
+Each injury is an active effect on the character or NPC. Click it in the list to open it, then add changes for what the injury does, for example a lower walking speed. You can change its icon there too. A disabled injury stays in the list, greyed out.
 
 To remove an injury that has healed, open the sheet's Effects tab, right-click the injury and choose Delete.
 
 The list shows a warning when a character has 3 Moderate or 5 Minor injuries that are not permanent and not disabled.
 
-Players see the injuries on their characters but cannot add them. A character without injuries shows no Injuries heading to players.
+For an NPC with unlinked tokens, open the sheet from a token to injure only that token. An injury added from the Actors sidebar is on every token of that NPC.
+
+Players see the injuries on the sheets they can open but cannot add them. A sheet without injuries shows no Injuries heading to players.
 
 The module stores the injury on the effect as the flag `flags.technique-points.injury`, with `severity`, `part` and `permanent`.
 

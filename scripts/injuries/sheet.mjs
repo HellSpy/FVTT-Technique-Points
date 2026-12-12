@@ -3,6 +3,7 @@ import { permanentThreshold } from "./rules.mjs";
 import { promptInjury } from "./add-dialog.mjs";
 
 Hooks.on("renderCharacterActorSheet", (app, element) => renderInjuries(app, element));
+Hooks.on("renderNPCActorSheet", (app, element) => renderInjuries(app, element));
 
 function text(key) {
   return game.i18n.localize(`TECHNIQUEPOINTS.Injuries.${key}`);
