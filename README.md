@@ -76,7 +76,7 @@ The minor leg injury in the list, Limp, lowers movement speed by 5. No other inj
 
 Each injury is an active effect on the character or NPC. Click it in the list to open it, then add changes for what the injury does, for example a lower walking speed. You can change its icon there too. A disabled injury stays in the list, greyed out.
 
-To remove an injury that has healed, open the sheet's Effects tab, right-click the injury and choose Delete.
+To remove an injury that has healed, the Gamemaster clicks the trash icon on it in the list and confirms. This deletes the effect.
 
 The list shows a warning when a character has 3 Moderate or 5 Minor injuries that are not permanent and not disabled.
 

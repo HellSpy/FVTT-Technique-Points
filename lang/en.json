@@ -11,6 +11,9 @@
       "AddFor": "Add Injury: {name}",
       "DefaultName": "{severity} Injury: {part}",
       "Permanent": "Permanent",
+      "Remove": "Remove {name}",
+      "RemoveTitle": "Remove Injury: {name}",
+      "RemoveWarning": "Are you sure? This injury will be permanently removed.",
       "RollFlavor": "Injured body part: {part}",
       "Field": {
         "Severity": "Severity",

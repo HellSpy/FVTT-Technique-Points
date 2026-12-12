@@ -21,7 +21,12 @@ export function makeEffect({ id = "e1", name = "Broken Leg", img, disabled = fal
     disabled,
     flags: injury === null ? {} : { "technique-points": { injury: { severity: "moderate", part: "leftLeg", ...injury } } },
     sheetRenders: [],
-    sheet: { render: options => effect.sheetRenders.push(options) }
+    sheet: { render: options => effect.sheetRenders.push(options) },
+    deleteDialogs: [],
+    deleteDialog: options => {
+      effect.deleteDialogs.push(options);
+      return Promise.resolve(effect);
+    }
   };
   return effect;
 }

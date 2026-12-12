@@ -15,7 +15,7 @@ globalThis.foundry = {
   applications: { api: { DialogV2: { input: async config => { dialogs.push(config); return null; } } } }
 };
 
-const { renderInjuries } = await import("../../scripts/injuries/sheet.mjs");
+const { confirmRemove, renderInjuries } = await import("../../scripts/injuries/sheet.mjs");
 
 function makeSheet({ sidebar = true, favorites = true, npc = false } = {}) {
   const sheet = document.createElement("form");
@@ -37,6 +37,20 @@ function setup(effects = [], { gm = true, editable = true, sheet = {} } = {}) {
 }
 
 const rows = section => [...section.querySelectorAll("li.tp-injury")];
+const openers = section => [...section.querySelectorAll("li.tp-injury > .tp-injury-open")];
+const removers = section => [...section.querySelectorAll("li.tp-injury > button.tp-injury-remove")];
+
+async function captureErrors(run) {
+  const logged = [];
+  const original = console.error;
+  console.error = (...args) => logged.push(args);
+  try {
+    await run();
+  } finally {
+    console.error = original;
+  }
+  return logged;
+}
 const moderate = count => Array.from({ length: count }, (unused, index) => makeEffect({ id: `m${index}` }));
 
 test("lists the injuries between the character card and favorites", () => {
@@ -86,7 +100,7 @@ test("a row shows the injury's icon", () => {
   assert.equal(icons[0].getAttribute("src"), "icons/commodities/bones/bone-broken-brown.webp");
   assert.equal(icons[0].className, "gold-icon");
   assert.equal(icons[0].getAttribute("alt"), "");
-  assert.equal(icons[0], rows(section)[0].firstElementChild);
+  assert.equal(icons[0], openers(section)[0].firstElementChild);
   assert.equal(icons[0].nextElementSibling.className, "name-stacked");
   assert.deepEqual(icons.slice(1), [null, null, null]);
 });
@@ -114,7 +128,7 @@ test("the add button opens the dialog for the actor", async () => {
   assert.equal(dialogs[0].window.title, "Add Injury: Kael");
 });
 
-test("a player sees the injuries without an add button", () => {
+test("a player sees the injuries without any buttons", () => {
   const { section } = setup([makeEffect()], { gm: false });
   assert.equal(rows(section).length, 1);
   assert.equal(section.querySelector("button"), null);
@@ -125,7 +139,7 @@ test("a player without injuries sees no section", () => {
   assert.equal(setup([makeEffect({ injury: null })], { gm: false }).section, null);
 });
 
-test("a read-only sheet has no add button", () => {
+test("a read-only sheet has no buttons", () => {
   assert.equal(setup([], { editable: false }).section, null);
   const { section } = setup([makeEffect()], { editable: false });
   assert.equal(rows(section).length, 1);
@@ -135,16 +149,19 @@ test("a read-only sheet has no add button", () => {
 test("clicking an injury opens its effect", () => {
   const effect = makeEffect();
   const { section } = setup([effect]);
-  rows(section)[0].click();
+  openers(section)[0].click();
   assert.deepEqual(effect.sheetRenders, [{ force: true }]);
+  assert.deepEqual(effect.deleteDialogs, []);
 });
 
 test("an injury can be opened with the keyboard", () => {
   const effect = makeEffect();
   const { section } = setup([effect]);
-  const [row] = rows(section);
+  const [row] = openers(section);
   assert.equal(row.tabIndex, 0);
   assert.equal(row.getAttribute("role"), "button");
+  assert.equal(rows(section)[0].hasAttribute("tabindex"), false);
+  assert.equal(rows(section)[0].hasAttribute("role"), false);
   for ( const key of ["Enter", " "] ) {
     const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
     row.dispatchEvent(event);
@@ -154,6 +171,71 @@ test("an injury can be opened with the keyboard", () => {
   row.dispatchEvent(other);
   assert.equal(other.defaultPrevented, false);
   assert.equal(effect.sheetRenders.length, 2);
+});
+
+test("the gm gets a remove button on each injury", () => {
+  const { section } = setup([makeEffect({ id: "a", name: "Broken leg" }), makeEffect({ id: "b", name: "Concussion" })]);
+  const buttons = removers(section);
+  assert.deepEqual(buttons.map(button => button.getAttribute("aria-label")), ["Remove Broken leg", "Remove Concussion"]);
+  assert.deepEqual(buttons.map(button => button.dataset.tooltipText), ["Remove Broken leg", "Remove Concussion"]);
+  assert.deepEqual(buttons.map(button => button.type), ["button", "button"]);
+  assert.deepEqual(buttons.map(button => button.previousElementSibling.className), ["tp-injury-open", "tp-injury-open"]);
+  assert.equal(section.querySelectorAll("button").length, 3);
+});
+
+test("the remove button asks before removing that injury", async () => {
+  const keep = makeEffect({ id: "a", name: "Broken leg" });
+  const gone = makeEffect({ id: "b", name: "Concussion" });
+  const { section } = setup([keep, gone]);
+  removers(section)[1].click();
+  await new Promise(resolve => setTimeout(resolve));
+  assert.deepEqual(gone.deleteDialogs, [{
+    window: { title: "Remove Injury: Concussion" },
+    content: "<p>Are you sure? This injury will be permanently removed.</p>"
+  }]);
+  assert.deepEqual(keep.deleteDialogs, []);
+  assert.deepEqual([...keep.sheetRenders, ...gone.sheetRenders], []);
+});
+
+test("keys pressed on the remove button do not open the injury", () => {
+  const effect = makeEffect();
+  const { section } = setup([effect]);
+  for ( const key of ["Enter", " "] ) {
+    const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+    removers(section)[0].dispatchEvent(event);
+    assert.equal(event.defaultPrevented, false, JSON.stringify(key));
+  }
+  assert.deepEqual(effect.sheetRenders, []);
+});
+
+test("an injury's name in the remove button is plain text", () => {
+  const { section } = setup([makeEffect({ name: "<b>Bad</b>" })]);
+  const [button] = removers(section);
+  assert.equal(button.getAttribute("aria-label"), "Remove <b>Bad</b>");
+  assert.equal(button.dataset.tooltipText, "Remove <b>Bad</b>");
+  assert.equal("tooltip" in button.dataset, false);
+  assert.equal("tooltipHtml" in button.dataset, false);
+  assert.equal(button.querySelector("b"), null);
+});
+
+test("confirming the removal returns what the dialog returns", async () => {
+  const effect = makeEffect({ name: "Limp" });
+  assert.equal(await confirmRemove(effect), effect);
+  effect.deleteDialog = () => Promise.resolve(false);
+  assert.equal(await confirmRemove(effect), false);
+});
+
+test("a failed removal is logged and does not throw", async () => {
+  for ( const fail of [() => Promise.reject(new Error("no permission")), () => { throw new Error("broken"); }] ) {
+    const effect = makeEffect({ name: "Limp" });
+    effect.deleteDialog = fail;
+    let result;
+    const logged = await captureErrors(async () => { result = await confirmRemove(effect); });
+    assert.equal(result, null);
+    assert.equal(logged.length, 1);
+    assert.equal(logged[0][0], "technique-points | Could not remove the injury Limp");
+    assert.ok(logged[0][1] instanceof Error);
+  }
 });
 
 test("warns when three moderate injuries are active", () => {

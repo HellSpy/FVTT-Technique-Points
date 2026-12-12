@@ -39,6 +39,14 @@
   padding: 0.125rem 0.5rem;
   margin-top: 0.375rem;
   border-inline-start: 3px solid var(--tp-injury-color);
+}
+
+.dnd5e2 .tp-injuries .tp-injury-open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   cursor: var(--cursor-pointer, pointer);
 }
 
@@ -71,14 +79,43 @@
   font-size: var(--font-size-11);
 }
 
-.dnd5e2 .tp-injuries .tp-injury:hover .title,
-.dnd5e2 .tp-injuries .tp-injury:focus-visible .title {
+.dnd5e2 .tp-injuries .tp-injury-open:hover .title,
+.dnd5e2 .tp-injuries .tp-injury-open:focus-visible .title {
   text-shadow: 0 0 8px var(--color-shadow-primary);
 }
 
-.dnd5e2 .tp-injuries .tp-injury:focus-visible {
+.dnd5e2 .tp-injuries .tp-injury-open:focus-visible {
   outline: 1px solid var(--tp-injury-color);
   outline-offset: 1px;
+}
+
+.dnd5e2 .tp-injuries .tp-injury-remove {
+  flex: none;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 0.25rem;
+  font-size: var(--font-size-12);
+  color: var(--color-text-tertiary);
+  cursor: var(--cursor-pointer, pointer);
+}
+
+.dnd5e2 .tp-injuries .tp-injury-remove:hover,
+.dnd5e2 .tp-injuries .tp-injury-remove:focus-visible {
+  color: var(--tp-injury-severe);
+}
+
+.dnd5e2.npc .tp-injuries .tp-injury {
+  gap: 0.25rem;
+  padding-inline: 0.375rem 0.125rem;
+}
+
+.dnd5e2.npc .tp-injuries .tp-injury-open {
+  gap: 0.375rem;
+}
+
+.dnd5e2.npc .tp-injuries .gold-icon {
+  --gold-icon-size: 24px;
 }
 
 .dnd5e2 .tp-injuries .tp-injury-warning {
