@@ -1,8 +1,8 @@
-# Technique Points
+# Techniques and Injuries
 
-![Foundry VTT](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FHellSpy%2FFVTT-Technique-Points%2Fmain%2Fmodule.json&query=%24.compatibility.verified&label=Foundry%20VTT&color=fe6a1f&style=flat-square&logo=foundryvirtualtabletop&logoColor=white)
-![D&D 5e](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FHellSpy%2FFVTT-Technique-Points%2Fmain%2Fmodule.json&query=%24.relationships.systems%5B0%5D.compatibility.verified&label=D%26D%205e&color=e40712&style=flat-square&logo=dungeonsanddragons&logoColor=white)
-![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FHellSpy%2FFVTT-Technique-Points%2Fmain%2Fmodule.json&query=%24.version&label=version&prefix=v&color=22cdee&style=flat-square)
+![Foundry VTT](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FHellSpy%2FFVTT-Techniques-and-Injuries%2Fmain%2Fmodule.json&query=%24.compatibility.verified&label=Foundry%20VTT&color=fe6a1f&style=flat-square&logo=foundryvirtualtabletop&logoColor=white)
+![D&D 5e](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FHellSpy%2FFVTT-Techniques-and-Injuries%2Fmain%2Fmodule.json&query=%24.relationships.systems%5B0%5D.compatibility.verified&label=D%26D%205e&color=e40712&style=flat-square&logo=dungeonsanddragons&logoColor=white)
+![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FHellSpy%2FFVTT-Techniques-and-Injuries%2Fmain%2Fmodule.json&query=%24.version&label=version&prefix=v&color=22cdee&style=flat-square)
 
 A Foundry VTT module for the D&D 5e system. It adds a Technique Points bar to the character sheet, below Hit Dice.
 
@@ -68,7 +68,7 @@ The module is not in the Foundry package list yet, so install it with its manife
 2. Paste this URL into the Manifest URL box and click **Install**:
 
    ```
-   https://github.com/HellSpy/FVTT-Technique-Points/releases/latest/download/module.json
+   https://github.com/HellSpy/FVTT-Techniques-and-Injuries/releases/latest/download/module.json
    ```
 
-3. Launch your world and enable **Technique Points** under Manage Modules.
+3. Launch your world and enable **Techniques and Injuries** under Manage Modules.
