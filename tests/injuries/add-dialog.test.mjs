@@ -224,7 +224,7 @@ test("confirming the dialog adds the picked injury", async () => {
   await promptInjury(actor);
   assert.deepEqual(actor.created, [["ActiveEffect", [{
     name: "Limp",
-    img: "icons/svg/blood.svg",
+    img: "icons/skills/wounds/bone-broken-knee-beam.webp",
     flags: { "technique-points": { injury: { severity: "minor", part: "rightLeg", permanent: false } } },
     description: "<p>-5 movement speed, and a chance of falling prone when dashing.</p>",
     system: { changes: [{ key: "system.attributes.movement.bonus", type: "add", value: "-5" }] }
@@ -238,7 +238,7 @@ test("confirming without a pick adds a custom injury", async () => {
   await promptInjury(actor);
   assert.deepEqual(actor.created, [["ActiveEffect", [{
     name: "Twisted knee",
-    img: "icons/svg/blood.svg",
+    img: "icons/skills/wounds/blood-drip-droplet-red.webp",
     flags: { "technique-points": { injury: { severity: "moderate", part: "leftLeg", permanent: true } } }
   }]]]);
 });

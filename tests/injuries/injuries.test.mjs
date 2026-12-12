@@ -48,7 +48,7 @@ test("an actor without effects has no injuries", () => {
 test("builds the effect for an injury", () => {
   assert.deepEqual(injuryEffectData({ severity: "minor", part: "leftLeg" }), {
     name: "Minor Injury: Left Leg",
-    img: "icons/svg/blood.svg",
+    img: "icons/skills/wounds/blood-drip-droplet-red.webp",
     flags: { "technique-points": { injury: { severity: "minor", part: "leftLeg", permanent: false } } }
   });
 });
@@ -68,18 +68,21 @@ test("a given name replaces the default one", () => {
   assert.equal(injuryEffectData({ severity: "moderate", part: "torso", name: null }).name, "Moderate Injury: Torso");
 });
 
-test("a picked injury gives the effect its name", () => {
+test("a picked injury gives the effect its name and icon", () => {
   assert.deepEqual(injuryEffectData({ severity: "minor", part: "head", preset: "concussion" }), {
     name: "Concussion",
-    img: "icons/svg/blood.svg",
+    img: "icons/skills/wounds/injury-face-impact-orange.webp",
     flags: { "technique-points": { injury: { severity: "minor", part: "head", permanent: false } } }
   });
-  assert.equal(injuryEffectData({ severity: "severe", part: "leftArm", preset: "lostArm" }).name, "Lost Arm");
+  const lost = injuryEffectData({ severity: "severe", part: "leftArm", preset: "lostArm" });
+  assert.equal(lost.name, "Lost Arm");
+  assert.equal(lost.img, "icons/commodities/biological/hand-yellow-red.webp");
 });
 
 test("a given name wins over the picked injury", () => {
   const data = injuryEffectData({ severity: "moderate", part: "torso", preset: "brokenRibs", name: "Cracked ribs" });
   assert.equal(data.name, "Cracked ribs");
+  assert.equal(data.img, "icons/commodities/bones/bones-broken-rib-tan.webp");
 });
 
 test("the minor leg injury slows the character", () => {
@@ -109,6 +112,7 @@ test("a pick that does not fit the severity or body part is ignored", () => {
     const data = injuryEffectData(injury);
     assert.match(data.name, /^(Minor|Moderate) Injury: /, JSON.stringify(injury));
     assert.deepEqual(Object.keys(data), ["name", "img", "flags"]);
+    assert.equal(data.img, "icons/skills/wounds/blood-drip-droplet-red.webp", JSON.stringify(injury));
   }
 });
 
@@ -132,7 +136,7 @@ test("adding an injury creates one effect on the actor", async () => {
   const created = await addInjury(actor, { severity: "severe", part: "rightArm", name: "Lost arm" });
   const expected = [{
     name: "Lost arm",
-    img: "icons/svg/blood.svg",
+    img: "icons/skills/wounds/blood-drip-droplet-red.webp",
     flags: { "technique-points": { injury: { severity: "severe", part: "rightArm", permanent: true } } }
   }];
   assert.deepEqual(actor.created, [["ActiveEffect", expected]]);

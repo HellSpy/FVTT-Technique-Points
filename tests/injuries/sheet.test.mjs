@@ -74,6 +74,22 @@ test("permanent and disabled injuries are shown as such", () => {
   assert.deepEqual([limp, lost, bruise].map(row => row.classList.contains("inactive")), [false, false, true]);
 });
 
+test("a row shows the injury's icon", () => {
+  const { section } = setup([
+    makeEffect({ id: "a", img: "icons/commodities/bones/bone-broken-brown.webp" }),
+    makeEffect({ id: "b" }),
+    makeEffect({ id: "c", img: "" }),
+    makeEffect({ id: "d", img: null })
+  ]);
+  const icons = rows(section).map(row => row.querySelector("img"));
+  assert.equal(icons[0].getAttribute("src"), "icons/commodities/bones/bone-broken-brown.webp");
+  assert.equal(icons[0].className, "gold-icon");
+  assert.equal(icons[0].getAttribute("alt"), "");
+  assert.equal(icons[0], rows(section)[0].firstElementChild);
+  assert.equal(icons[0].nextElementSibling.className, "name-stacked");
+  assert.deepEqual(icons.slice(1), [null, null, null]);
+});
+
 test("other effects are not listed", () => {
   const { section } = setup([makeEffect({ name: "Bless", injury: null }), makeEffect({ name: "Broken leg" })]);
   assert.deepEqual(rows(section).map(row => row.querySelector(".title").textContent), ["Broken leg"]);

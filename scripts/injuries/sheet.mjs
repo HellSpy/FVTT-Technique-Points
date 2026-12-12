@@ -69,6 +69,14 @@ function injuryRow(injury) {
   row.querySelector(".title").textContent = injury.effect.name;
   row.querySelector(".subtitle").textContent = details.join(" · ");
 
+  if ( injury.effect.img ) {
+    const icon = document.createElement("img");
+    icon.className = "gold-icon";
+    icon.alt = "";
+    icon.src = injury.effect.img;
+    row.prepend(icon);
+  }
+
   const open = () => injury.effect.sheet.render({ force: true });
   row.addEventListener("click", open);
   row.addEventListener("keydown", event => {

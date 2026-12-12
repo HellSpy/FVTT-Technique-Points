@@ -13,10 +13,11 @@ export const i18n = {
   format: (key, data = {}) => localize(key).replace(/\{(\w+)\}/g, (match, name) => data[name] ?? match)
 };
 
-export function makeEffect({ id = "e1", name = "Broken Leg", disabled = false, injury } = {}) {
+export function makeEffect({ id = "e1", name = "Broken Leg", img, disabled = false, injury } = {}) {
   const effect = {
     id,
     name,
+    img,
     disabled,
     flags: injury === null ? {} : { "technique-points": { injury: { severity: "moderate", part: "leftLeg", ...injury } } },
     sheetRenders: [],

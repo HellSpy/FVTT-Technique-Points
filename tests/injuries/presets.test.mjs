@@ -1,8 +1,12 @@
 import { test } from "node:test";
+import fs from "node:fs";
+import path from "node:path";
 import assert from "node:assert/strict";
 import { i18n } from "./helpers.mjs";
 import { BODY_PARTS, SEVERITIES } from "../../scripts/injuries/rules.mjs";
-import { PRESETS, findPreset, presetsFor } from "../../scripts/injuries/presets.mjs";
+import { DEFAULT_ICON, PRESETS, findPreset, presetsFor } from "../../scripts/injuries/presets.mjs";
+
+const FOUNDRY = process.env.FOUNDRY_PUBLIC ?? "C:/Program Files/Foundry Virtual Tabletop/resources/app/public";
 
 const all = Object.values(PRESETS).flatMap(groups => Object.values(groups).flat());
 const ids = (severity, part) => presetsFor(severity, part).map(preset => preset.id);
@@ -41,6 +45,18 @@ test("the injuries follow the examples in the rules", () => {
 test("every injury has its own id and a name", () => {
   assert.equal(new Set(all.map(preset => preset.id)).size, all.length);
   for ( const preset of all ) assert.ok(i18n.localize(`TECHNIQUEPOINTS.Injuries.Preset.${preset.id}`), preset.id);
+});
+
+test("every injury has its own icon from foundry's icon library", () => {
+  const icons = [DEFAULT_ICON, ...all.map(preset => preset.img)];
+  for ( const icon of icons ) assert.match(String(icon), /^icons\/[a-z0-9/-]+\.(webp|svg)$/);
+  assert.equal(new Set(icons).size, icons.length);
+});
+
+test("every icon is in the foundry install", { skip: !fs.existsSync(path.join(FOUNDRY, "icons")) }, () => {
+  for ( const icon of [DEFAULT_ICON, ...all.map(preset => preset.img)] ) {
+    assert.ok(fs.existsSync(path.join(FOUNDRY, icon)), icon);
+  }
 });
 
 test("an injury marked as described has a description", () => {

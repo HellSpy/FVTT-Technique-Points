@@ -1,8 +1,7 @@
 import { BODY_PARTS, SEVERITIES, isPermanent } from "./rules.mjs";
-import { findPreset } from "./presets.mjs";
+import { DEFAULT_ICON, findPreset } from "./presets.mjs";
 
 const MODULE_ID = "technique-points";
-const ICON = "icons/svg/blood.svg";
 
 function text(key) {
   return game.i18n.localize(`TECHNIQUEPOINTS.Injuries.${key}`);
@@ -44,7 +43,7 @@ export function injuryEffectData(injury) {
   const preset = findPreset(severity, part, injury.preset);
   const data = {
     name: injuryName(injury, preset),
-    img: ICON,
+    img: preset?.img ?? DEFAULT_ICON,
     flags: { [MODULE_ID]: { injury: { severity, part, permanent: isPermanent(injury) } } }
   };
   if ( preset?.described ) data.description = `<p>${text(`PresetDescription.${preset.id}`)}</p>`;
