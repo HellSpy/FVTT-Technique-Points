@@ -4,6 +4,40 @@
     "Edit": "Change {name}",
     "Expiry": {
       "DamageOrTurnEnd": "Damage Taken or Turn End"
+    },
+    "Injuries": {
+      "Title": "Injuries",
+      "Add": "Add Injury",
+      "AddFor": "Add Injury: {name}",
+      "DefaultName": "{severity} Injury: {part}",
+      "Permanent": "Permanent",
+      "RollFlavor": "Injured body part: {part}",
+      "Field": {
+        "Severity": "Severity",
+        "Part": "Body Part",
+        "RollPart": "Roll a d6",
+        "Name": "Name",
+        "NamePlaceholder": "Broken leg, concussion...",
+        "Permanent": "Permanent",
+        "PermanentHint": "A severe injury is always permanent."
+      },
+      "Severity": {
+        "minor": "Minor",
+        "moderate": "Moderate",
+        "severe": "Severe"
+      },
+      "Part": {
+        "leftLeg": "Left Leg",
+        "rightLeg": "Right Leg",
+        "leftArm": "Left Arm",
+        "rightArm": "Right Arm",
+        "torso": "Torso",
+        "head": "Head"
+      },
+      "Warning": {
+        "minor": "5 minor injuries without recuperating. This can become a permanent injury.",
+        "moderate": "3 moderate injuries without recuperating. This can become a permanent injury."
+      }
     }
   }
 }

@@ -22,7 +22,9 @@ test("every listed file exists", () => {
   for ( const file of files ) assert.ok(fs.existsSync(new URL(file, root)), file);
 });
 
-const scripts = fs.readdirSync(new URL("scripts/", root)).filter(name => name.endsWith(".mjs"));
+const scripts = fs.readdirSync(new URL("scripts/", root), { recursive: true })
+  .map(name => name.replaceAll("\\", "/"))
+  .filter(name => name.endsWith(".mjs"));
 
 function collectImports(file, loaded) {
   if ( loaded.has(file.href) ) return;
@@ -41,17 +43,19 @@ test("every script is loaded from a listed entry file", () => {
 });
 
 test("every text key used in the scripts is in each language file", () => {
-  const keys = new Set();
+  const keys = new Map();
   for ( const name of scripts ) {
     const source = fs.readFileSync(new URL(`scripts/${name}`, root), "utf8");
-    for ( const [key] of source.matchAll(/\bTECHNIQUEPOINTS(?:\.\w+)+/g) ) keys.add(key);
+    for ( const [, key, open] of source.matchAll(/\b(TECHNIQUEPOINTS(?:\.\w+)+)(\.\$\{)?/g) ) {
+      keys.set(key, open ? "object" : "string");
+    }
   }
   assert.ok(keys.size >= 3);
   for ( const language of manifest.languages ) {
     const texts = JSON.parse(fs.readFileSync(new URL(language.path, root), "utf8"));
-    for ( const key of keys ) {
+    for ( const [key, type] of keys ) {
       const text = key.split(".").reduce((value, part) => value?.[part], texts);
-      assert.equal(typeof text, "string", `${language.lang}: ${key}`);
+      assert.equal(typeof text, type, `${language.lang}: ${key}`);
     }
   }
 });

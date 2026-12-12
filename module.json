@@ -29,7 +29,8 @@
     "scripts/technique-points.mjs"
   ],
   "styles": [
-    "styles/technique-points.css"
+    "styles/technique-points.css",
+    "styles/injuries.css"
   ],
   "languages": [
     {

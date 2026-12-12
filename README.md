@@ -4,7 +4,7 @@
 ![D&D 5e](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FHellSpy%2FFVTT-Techniques-and-Injuries%2Fmain%2Fmodule.json&query=%24.relationships.systems%5B0%5D.compatibility.verified&label=D%26D%205e&color=e40712&style=flat-square&logo=dungeonsanddragons&logoColor=white)
 ![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FHellSpy%2FFVTT-Techniques-and-Injuries%2Fmain%2Fmodule.json&query=%24.version&label=version&prefix=v&color=22cdee&style=flat-square)
 
-A Foundry VTT module for the D&D 5e system. It adds a Technique Points bar to the character sheet, below Hit Dice.
+A Foundry VTT module for the D&D 5e system. It adds a Technique Points bar to the character sheet, below Hit Dice, and a list of the character's lingering injuries.
 
 Built for Foundry VTT 14 and D&D 5e 6.0.
 
@@ -59,6 +59,25 @@ The module adds an Expiry Event named **Damage Taken or Turn End** to the Durati
 The damage is worked out before the effect is removed, so a resistance granted by the effect still halves that damage. Use it for a reaction that covers a single attack.
 
 Damage that is reduced to 0 does not remove the effect, and neither does healing. A disabled effect is left alone. Removal at the end of a turn or combat needs a Gamemaster to be connected.
+
+## Injuries
+
+The character sheet lists a character's lingering injuries in the sidebar, above Favorites. Each injury has a severity (Minor, Moderate or Severe) and a body part.
+
+To add an injury, the Gamemaster clicks the **+** next to the Injuries heading and picks:
+
+- the severity
+- the body part, or a d6 roll for it: 1 Left Leg, 2 Right Leg, 3 Left Arm, 4 Right Arm, 5 Torso, 6 Head. The roll is posted to chat.
+- a name, such as "Broken leg". Without one the injury is named after its severity and body part.
+- whether it is permanent. A Severe injury is always permanent.
+
+Each injury is an active effect on the character. Click it in the list to open it, then add changes for what the injury does, for example a lower walking speed. Delete the effect when the injury has healed. A disabled injury stays in the list, greyed out.
+
+The list shows a warning when a character has 3 Moderate or 5 Minor injuries that are not permanent and not disabled.
+
+Players see the injuries on their characters but cannot add them. A character without injuries shows no Injuries heading to players.
+
+The module stores the injury on the effect as the flag `flags.technique-points.injury`, with `severity`, `part` and `permanent`.
 
 ## Install
 
