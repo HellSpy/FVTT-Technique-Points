@@ -1,0 +1,55 @@
+{
+  "folder": null,
+  "name": "Technique Points",
+  "type": "feat",
+  "_id": "48Zt4pHcqaJSZ9Pg",
+  "img": "icons/commodities/gems/gem-teardrop-blue.webp",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "recoverAll"
+        }
+      ],
+      "max": "@details.level"
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p>You have a number of Technique Points (Tp) equal to your level. Spend them to use Techniques.</p><p>If you use a Technique without enough Tp, you still use it, and you gain levels of exhaustion equal to the points you lack.</p><p>You regain all your Technique Points when you finish a short or long rest.</p>",
+      "chat": ""
+    },
+    "identifier": "technique-points",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.5"
+  },
+  "_key": "!items!48Zt4pHcqaJSZ9Pg"
+}

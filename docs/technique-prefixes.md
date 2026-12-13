@@ -61,8 +61,13 @@ Each technique has one Use activity that spends its cost from the pool:
 - Consumption Amount: the cost in Tp
 - Consumption Target: `technique-points`
 
+## Where the techniques are kept
+
+Each technique is a JSON file in `packs/_source/techniques/`, inside the folder of its school, named after its identifier: `sword-god/sg-momentum.json`. Each school folder also holds a `_folder.json` that names the folder. The pool, `technique-points.json`, sits at the top. The module’s own technique images are in `icons/techniques/`.
+
 ## Adding a school
 
 1. Pick a short prefix that no other school uses. Letters and numbers only, no hyphen.
 2. Add a row to the Schools table.
 3. Start the identifier of every technique in that school with the prefix and a hyphen.
+4. Add a folder for the school in `packs/_source/techniques/` with its `_folder.json`.

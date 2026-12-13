@@ -1,0 +1,183 @@
+{
+  "folder": "T8X4GAdwvI34nJDD",
+  "name": "Desperation",
+  "type": "feat",
+  "_id": "09ApaFi75LPiFzmu",
+  "img": "modules/technique-points/icons/techniques/desperation.png",
+  "system": {
+    "activities": {
+      "9uKZVaHWYx2Wuivx": {
+        "type": "utility",
+        "name": "Desperation",
+        "_id": "9uKZVaHWYx2Wuivx",
+        "img": "",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "override": false,
+          "condition": "",
+          "value": null
+        },
+        "behaviors": [],
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "technique-points",
+              "scaling": {}
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "minute",
+          "expiry": null,
+          "concentration": false,
+          "override": false,
+          "value": "1"
+        },
+        "effects": [
+          {
+            "_id": "vJh5jzjEhuX92K1N",
+            "uuid": null,
+            "level": {}
+          }
+        ],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "stationary": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p>Cost: 1 Tp</p><p>Whenever you use a North God technique, you can activate this technique to grant yourself an extra bonus action or reaction for up to 1 minute or until it gets used.</p><p>In addition, you can also activate this technique when you:</p><ol><li><p>Get affected by a negative condition</p></li><li><p>Receive an injury</p></li><li><p>Take damage that reduces your HP below 50%</p></li></ol><p>You may either grant yourself both a bonus action and a reaction or grant 2 bonus actions or 2 reactions instead when you:</p><ol><li><p>Use a North God technique of 5th level or higher</p></li><li><p>Receive a Severe Injury</p></li><li><p>Take damage that reduces your HP below 25%</p></li></ol>",
+      "chat": "<p>Gain an extra bonus action or reaction for 1 minute or until used. Gain both, or two of one, if triggered by a North God technique of 5th level or higher, a Severe Injury, or dropping below 25% HP.</p>"
+    },
+    "identifier": "ng-desperation",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Desperation",
+      "img": "modules/technique-points/icons/techniques/desperation.png",
+      "system": {
+        "origin": {
+          "item": "Compendium.technique-points.techniques.Item.09ApaFi75LPiFzmu",
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "message": null
+        },
+        "changes": [],
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "transfer": false,
+      "_id": "vJh5jzjEhuX92K1N",
+      "type": "base",
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": 1,
+        "units": "minutes",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 2,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.5"
+      },
+      "_key": "!items.effects!09ApaFi75LPiFzmu.vJh5jzjEhuX92K1N"
+    }
+  ],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.5"
+  },
+  "_key": "!items!09ApaFi75LPiFzmu"
+}

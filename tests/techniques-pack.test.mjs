@@ -1,0 +1,125 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+
+const root = new URL("../", import.meta.url);
+const SOURCE = new URL("packs/_source/techniques/", root);
+const FOUNDRY = process.env.FOUNDRY_PUBLIC ?? "C:/Program Files/Foundry Virtual Tabletop/resources/app/public";
+const moduleId = JSON.parse(fs.readFileSync(new URL("module.json", root), "utf8")).id;
+const OWN = `modules/${moduleId}/icons/techniques/`;
+
+const files = fs.readdirSync(SOURCE, { recursive: true })
+  .map(name => name.replaceAll("\\", "/"))
+  .filter(name => name.endsWith(".json"))
+  .map(name => ({ name, doc: JSON.parse(fs.readFileSync(new URL(name, SOURCE), "utf8")) }));
+const folders = files.filter(file => file.doc._key.startsWith("!folders!"));
+const items = files.filter(file => file.doc._key.startsWith("!items!"));
+const pool = items.find(file => file.doc.system.identifier === "technique-points");
+const techniques = items.filter(file => file !== pool);
+
+const docs = fs.readFileSync(new URL("docs/technique-prefixes.md", root), "utf8");
+const schools = Object.fromEntries([...docs.matchAll(/^\| ([^|]+?) \| `([a-z0-9]+)` \|/gm)].map(([, name, prefix]) => [prefix, name]));
+const listed = Object.fromEntries([...docs.matchAll(/^\| [^|]+ \| [^|]+ \| `([a-z0-9-]+)` \| (\d+) Tp \|/gm)]
+  .map(([, identifier, cost]) => [identifier, cost]));
+
+const cost = doc => doc.system.description.value.match(/Cost: (\d+) Tp/)?.[1];
+const effectsOf = doc => doc.effects ?? [];
+const images = items.flatMap(({ doc }) => [doc.img, ...effectsOf(doc).map(effect => effect.img),
+  ...Object.values(doc.system.activities ?? {}).map(activity => activity.img)]).filter(Boolean);
+
+test("every file is a folder or an item, keyed by its own id", () => {
+  assert.equal(folders.length + items.length, files.length);
+  const ids = files.map(file => file.doc._id);
+  assert.equal(new Set(ids).size, ids.length);
+  for ( const { name, doc } of files ) {
+    assert.match(doc._id, /^[A-Za-z0-9]{16}$/, name);
+    const collection = doc._key.startsWith("!folders!") ? "folders" : "items";
+    assert.equal(doc._key, `!${collection}!${doc._id}`, name);
+  }
+});
+
+test("the pool sits at the top with one point per level, refilled on a short rest", () => {
+  assert.ok(pool);
+  assert.equal(pool.name, "technique-points.json");
+  assert.equal(pool.doc.folder, null);
+  assert.equal(pool.doc.system.uses.max, "@details.level");
+  assert.deepEqual(pool.doc.system.uses.recovery, [{ period: "sr", type: "recoverAll" }]);
+});
+
+test("each school has one folder, named as in the docs", () => {
+  assert.deepEqual(folders.map(({ doc }) => doc.name).sort(), Object.values(schools).sort());
+  for ( const { name, doc } of folders ) {
+    assert.equal(doc.type, "Item", name);
+    assert.equal(doc.folder, null, name);
+    assert.equal(path.posix.basename(name), "_folder.json", name);
+  }
+});
+
+test("each technique is in its school's folder, in a file named after its identifier", () => {
+  assert.ok(techniques.length > 0);
+  for ( const { name, doc } of techniques ) {
+    const identifier = doc.system.identifier;
+    const school = schools[identifier.split("-")[0]];
+    assert.ok(school, identifier);
+    const folder = folders.find(file => file.doc.name === school);
+    assert.equal(doc.folder, folder.doc._id, identifier);
+    assert.equal(name, `${path.posix.dirname(folder.name)}/${identifier}.json`);
+  }
+});
+
+test("each technique spends the cost in its description and the docs from the pool", () => {
+  for ( const { doc } of techniques ) {
+    const identifier = doc.system.identifier;
+    const activities = Object.values(doc.system.activities ?? {});
+    assert.equal(activities.length, 1, identifier);
+    assert.ok(cost(doc), identifier);
+    assert.equal(listed[identifier], cost(doc), identifier);
+    assert.deepEqual(activities[0].consumption.targets.map(({ type, target, value }) => ({ type, target, value })),
+      [{ type: "itemUses", target: "technique-points", value: cost(doc) }], identifier);
+  }
+});
+
+test("each technique's effects are stored with it and applied by its activity", () => {
+  for ( const { doc } of techniques ) {
+    const identifier = doc.system.identifier;
+    const [activity] = Object.values(doc.system.activities);
+    assert.deepEqual(activity.effects.map(effect => effect._id), effectsOf(doc).map(effect => effect._id), identifier);
+    for ( const effect of effectsOf(doc) ) {
+      assert.equal(effect._key, `!items.effects!${doc._id}.${effect._id}`, identifier);
+      assert.equal(effect.transfer, false, identifier);
+      assert.equal(effect.system.origin.item, `Compendium.${moduleId}.techniques.Item.${doc._id}`, identifier);
+      for ( const change of effect.system.changes ) assert.equal(change.replacement, "", `${identifier} ${change.key}`);
+    }
+  }
+});
+
+test("nothing is left from the world the techniques came from", () => {
+  for ( const { name, doc } of items ) {
+    assert.deepEqual(doc.ownership, { default: 0 }, name);
+    for ( const stats of [doc._stats, ...effectsOf(doc).map(effect => effect._stats)] ) {
+      assert.deepEqual(Object.keys(stats).sort(), ["coreVersion", "systemId", "systemVersion"], name);
+    }
+    const { value, chat } = doc.system.description;
+    assert.doesNotMatch(`${value}${chat}`, /style=|<span/, name);
+  }
+});
+
+test("every image comes from foundry's library or this module", () => {
+  for ( const img of images ) assert.match(img, /^(icons\/[a-z0-9/-]+\.(webp|svg)|modules\/[a-z-]+\/icons\/techniques\/[a-z_]+\.(png|webp))$/);
+  for ( const img of images.filter(img => img.startsWith("modules/")) ) assert.ok(img.startsWith(OWN), img);
+});
+
+test("every foundry image is in the foundry install", { skip: !fs.existsSync(path.join(FOUNDRY, "icons")) }, () => {
+  for ( const img of images.filter(img => img.startsWith("icons/")) ) assert.ok(fs.existsSync(path.join(FOUNDRY, img)), img);
+});
+
+test("the techniques icons folder holds exactly the module images in use", () => {
+  const used = [...new Set(images.filter(img => img.startsWith(OWN)).map(img => img.slice(OWN.length)))].sort();
+  assert.deepEqual(fs.readdirSync(new URL("icons/techniques/", root)).sort(), used);
+  for ( const file of used ) {
+    const bytes = fs.readFileSync(new URL(`icons/techniques/${file}`, root));
+    if ( file.endsWith(".png") ) assert.equal(bytes.subarray(1, 4).toString("latin1"), "PNG", file);
+    else assert.equal(bytes.subarray(8, 12).toString("latin1"), "WEBP", file);
+  }
+});

@@ -129,3 +129,7 @@ The module is not in the Foundry package list yet, so install it with its manife
    ```
 
 3. Launch your world and enable **Techniques and Injuries** under Manage Modules.
+
+## Credits
+
+Initial technique & injury ideas by Archangel.
