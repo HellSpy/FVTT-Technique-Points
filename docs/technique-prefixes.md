@@ -19,7 +19,7 @@ The pool of points itself is the feature with the identifier `technique-points`.
 | Momentum | Sword God | `sg-momentum` | 1 Tp | Melee damage bonus that grows with techniques known and hits landed |
 | Desperation | North God | `ng-desperation` | 1 Tp | Marker effect only |
 | Quick Draw | Outlaw | `ol-quick-draw` | 1 Tp | Initiative bonus equal to Outlaw techniques known, for 1 minute |
-| Point Blank | Outlaw | `ol-point-blank` | 2 Tp | Not set up yet |
+| Point Blank | Outlaw | `ol-point-blank` | 2 Tp | Advantage on ranged weapon attacks until the current turn ends |
 | Combat Roll | Outlaw | `ol-combat-roll` | 2 Tp | Resistance to all damage until the character takes damage or the turn ends |
 
 ## Effect changes in use
@@ -30,6 +30,7 @@ The pool of points itself is the feature with the identifier `technique-points`.
 | Momentum | `system.rolls.damage.mwak.bonus` | Add | `@flags.technique-points.momentumHits` |
 | Combat Roll | `system.traits.dr.value` | Add | `ALL` |
 | Quick Draw | `system.attributes.init.roll.bonus` | Add | `@flags.technique-points.known.ol` |
+| Point Blank | `system.rolls.attack.rwak.mode` | Add | `1` |
 
 Leave Replacement on No Change for every change. Any other setting freezes the value when the effect is applied.
 
@@ -38,6 +39,7 @@ Leave Replacement on No Change for every change. Any other setting freezes the v
 | Technique | Expiry Event | Ends when |
 |---|---|---|
 | Combat Roll | Damage Taken or Turn End | The character takes damage, the current turn ends, or the combat ends |
+| Point Blank | Damage Taken or Turn End | The character takes damage, the current turn ends, or the combat ends |
 
 ## Causing injuries
 

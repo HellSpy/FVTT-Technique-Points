@@ -149,3 +149,16 @@ test("every effect change is listed in the docs, and every listed change is in u
   assert.ok(documented.length > 0);
   assert.deepEqual(used, documented);
 });
+
+test("every effect with an expiry event is listed in the docs with that event", () => {
+  const lang = JSON.parse(fs.readFileSync(new URL("lang/en.json", root), "utf8"));
+  const label = expiry => lang.TECHNIQUEPOINTS.Expiry[expiry[0].toUpperCase() + expiry.slice(1)] ?? expiry;
+  const section = docs.split("\n## Effect durations in use\n")[1].split("\n## ")[0];
+  const documented = [...section.matchAll(/^\| ([^|]+?) \| ([^|]+?) \| [^|]+ \|$/gm)]
+    .filter(([, technique]) => technique !== "Technique")
+    .map(([, technique, event]) => `${technique} | ${event}`).sort();
+  const used = techniques.flatMap(({ doc }) => effectsOf(doc).filter(effect => effect.duration.expiry)
+    .map(effect => `${doc.name} | ${label(effect.duration.expiry)}`)).sort();
+  assert.ok(documented.length > 0);
+  assert.deepEqual(used, documented);
+});

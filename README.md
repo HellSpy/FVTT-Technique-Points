@@ -29,7 +29,7 @@ The Techniques compendium holds Technique Points and the techniques, in a folder
 |---|---|
 | Sword God | Momentum |
 | North God | Desperation |
-| Outlaw | Combat Roll, Quick Draw |
+| Outlaw | Combat Roll, Point Blank, Quick Draw |
 
 Drag a technique onto a character to teach it. Using it spends its cost from Technique Points and applies its effect.
 
