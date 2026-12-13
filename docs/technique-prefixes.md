@@ -38,6 +38,21 @@ Leave Replacement on No Change for every change. Any other setting freezes the v
 |---|---|---|
 | Combat Roll | Damage Taken or Turn End | The character takes damage, the current turn ends, or the combat ends |
 
+## Causing injuries
+
+A hit prompts the Gamemaster for an injury when what dealt it is marked. Mark a technique in one of two ways:
+
+| The technique | How to mark it |
+|---|---|
+| Rolls the damage itself | Tick **Causes Injury** in the feature's properties on the Details tab |
+| Makes the character's other attacks injure | Add the change below to the technique's effect |
+
+| Attribute Key | Type | Value |
+|---|---|---|
+| `flags.technique-points.causesInjury` | Override | `1` |
+
+No technique uses this yet.
+
 ## Every technique's activity
 
 Each technique has one Use activity that spends its cost from the pool:

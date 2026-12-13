@@ -11,10 +11,21 @@
       "AddFor": "Add Injury: {name}",
       "DefaultName": "{severity} Injury: {part}",
       "Permanent": "Permanent",
+      "Property": "Causes Injury",
       "Remove": "Remove {name}",
       "RemoveTitle": "Remove Injury: {name}",
       "RemoveWarning": "Are you sure? This injury will be permanently removed.",
       "RollFlavor": "Injured body part: {part}",
+      "Prompt": {
+        "Title": "Possible Injury: {severity}",
+        "Missing": "The injured creature is no longer in the world.",
+        "Reason": {
+          "critical": "Critical hit",
+          "overHalf": "{amount} damage, more than half of {max} hit points",
+          "overMax": "{amount} damage, more than all {max} hit points",
+          "feature": "Hit by something that causes injuries"
+        }
+      },
       "Field": {
         "Severity": "Severity",
         "Part": "Body Part",

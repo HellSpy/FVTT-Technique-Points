@@ -267,3 +267,31 @@ test("a failure is reported and does not throw", async () => {
   assert.equal(logged.length, 2);
   for ( const [message] of logged ) assert.match(message, /technique-points \| Could not add an injury to Kael/);
 });
+
+test("the dialog can start on another severity", () => {
+  const form = document.createElement("form");
+  form.innerHTML = dialogContent({ severity: "severe" });
+  assert.equal(form.elements.severity.value, "severe");
+  assert.deepEqual(values(form.elements.preset), ["", "lostLeg"]);
+  assert.equal(form.elements.preset.value, "");
+  assert.equal(form.elements.part.value, "leftLeg");
+  assert.equal(form.querySelectorAll("option[selected]").length, 1);
+});
+
+test("an unknown starting severity falls back to minor", () => {
+  for ( const defaults of [{ severity: "deadly" }, { severity: "" }, {}, undefined] ) {
+    const form = document.createElement("form");
+    form.innerHTML = dialogContent(defaults);
+    assert.equal(form.elements.severity.value, "minor", JSON.stringify(defaults));
+    assert.deepEqual(values(form.elements.preset), ["", "limp"]);
+  }
+});
+
+test("the dialog opens on the severity it is given", async () => {
+  reset();
+  await promptInjury(makeActor([], "Kael"), { severity: "moderate" });
+  const form = document.createElement("form");
+  form.innerHTML = state.dialogs[0].content;
+  assert.equal(form.elements.severity.value, "moderate");
+  assert.deepEqual(values(form.elements.preset), ["", "brokenLeg"]);
+});

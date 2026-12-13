@@ -86,6 +86,37 @@ Players see the injuries on the sheets they can open but cannot add them. A shee
 
 The module stores the injury on the effect as the flag `flags.technique-points.injury`, with `severity`, `part` and `permanent`.
 
+## Injury prompts
+
+When damage is applied to a character or NPC, the module checks whether the hit should cause an injury. If it should, a card is whispered to the Gamemaster with the reasons and a suggested severity. The **Add Injury** button on the card opens the add dialog for that creature with the severity filled in. Nothing is added until you confirm the dialog.
+
+A hit causes an injury for any of these reasons:
+
+| Reason | Counts as |
+|---|---|
+| The damage roll was a critical hit | 1 Minor |
+| The damage is more than half the target's hit point maximum | 1 Minor |
+| The damage is more than the target's hit point maximum | 1 Moderate, in place of the row above |
+| The hit came from something marked as causing injuries | 1 Minor |
+
+The reasons from one hit add up. Two Minor make a Moderate and three make a Severe, with a Moderate counting as two Minor. The damage is the amount applied after resistances, vulnerabilities and immunities.
+
+There are two ways to mark what causes injuries:
+
+- **An item that rolls the damage.** On a feature or weapon, tick **Causes Injury** in its properties on the Details tab.
+- **A technique that makes the character's other attacks injure.** Give its active effect this change. While the effect is active, every damage roll of that character counts.
+  - Attribute Key: `flags.technique-points.causesInjury`
+  - Type: Override
+  - Value: `1`
+
+What to know:
+
+- The check runs when damage is applied from the tray under a damage roll, from a chat message's context menu, or by changing a token's hit point bar. Changing hit points on the sheet does not run it.
+- A critical hit and a marked item or attacker are only known when the damage comes from a damage roll in chat. A token bar change is judged by its size alone.
+- An NPC reduced to 0 hit points gets no card. A character does.
+- Healing and damage reduced to 0 never produce a card.
+- When a player applies damage to their own character, that player also sees the card, without the button.
+
 ## Install
 
 The module is not in the Foundry package list yet, so install it with its manifest URL:

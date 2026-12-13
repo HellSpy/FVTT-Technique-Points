@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  BODY_PARTS, PERMANENT_AFTER, SEVERITIES, bodyPartForRoll, isPermanent, permanentThreshold
+  BODY_PARTS, PERMANENT_AFTER, SEVERITIES, bodyPartForRoll, injuryFromHit, isPermanent, permanentThreshold
 } from "../../scripts/injuries/rules.mjs";
 
 const injuries = (severity, count, extra = {}) => Array.from({ length: count }, () => ({ severity, ...extra }));
@@ -61,4 +61,55 @@ test("injuries that are already permanent are not counted", () => {
 test("no injuries reach no threshold", () => {
   assert.equal(permanentThreshold([]), null);
   assert.equal(permanentThreshold(undefined), null);
+});
+
+test("a critical hit causes a minor injury", () => {
+  assert.deepEqual(injuryFromHit({ amount: 1, max: 40, critical: true }), { severity: "minor", reasons: ["critical"] });
+});
+
+test("a hit for more than half the maximum causes a minor injury", () => {
+  assert.equal(injuryFromHit({ amount: 20, max: 40 }), null);
+  assert.deepEqual(injuryFromHit({ amount: 21, max: 40 }), { severity: "minor", reasons: ["overHalf"] });
+  assert.deepEqual(injuryFromHit({ amount: 6, max: 11 }), { severity: "minor", reasons: ["overHalf"] });
+  assert.equal(injuryFromHit({ amount: 5, max: 11 }), null);
+});
+
+test("a hit for more than the maximum causes a moderate injury instead", () => {
+  assert.deepEqual(injuryFromHit({ amount: 40, max: 40 }), { severity: "minor", reasons: ["overHalf"] });
+  assert.deepEqual(injuryFromHit({ amount: 41, max: 40 }), { severity: "moderate", reasons: ["overMax"] });
+});
+
+test("a feature that causes injuries causes a minor injury", () => {
+  assert.deepEqual(injuryFromHit({ amount: 1, max: 40, feature: true }), { severity: "minor", reasons: ["feature"] });
+});
+
+test("two minor injuries from one hit make a moderate, three a severe", () => {
+  assert.deepEqual(injuryFromHit({ amount: 21, max: 40, critical: true }),
+    { severity: "moderate", reasons: ["critical", "overHalf"] });
+  assert.deepEqual(injuryFromHit({ amount: 1, max: 40, critical: true, feature: true }),
+    { severity: "moderate", reasons: ["critical", "feature"] });
+  assert.deepEqual(injuryFromHit({ amount: 21, max: 40, critical: true, feature: true }),
+    { severity: "severe", reasons: ["critical", "overHalf", "feature"] });
+});
+
+test("a moderate injury counts as two minor ones", () => {
+  assert.deepEqual(injuryFromHit({ amount: 41, max: 40, critical: true }),
+    { severity: "severe", reasons: ["critical", "overMax"] });
+  assert.deepEqual(injuryFromHit({ amount: 41, max: 40, critical: true, feature: true }),
+    { severity: "severe", reasons: ["critical", "overMax", "feature"] });
+});
+
+test("a hit that does no damage causes no injury", () => {
+  for ( const amount of [0, -3, NaN, undefined, null, "x"] ) {
+    assert.equal(injuryFromHit({ amount, max: 40, critical: true, feature: true }), null, String(amount));
+  }
+  assert.equal(injuryFromHit(), null);
+  assert.equal(injuryFromHit({ amount: 3, max: 40 }), null);
+});
+
+test("a creature without a hit point maximum is only injured by crits and features", () => {
+  for ( const max of [0, -1, undefined, null, NaN] ) {
+    assert.equal(injuryFromHit({ amount: 50, max }), null, String(max));
+    assert.deepEqual(injuryFromHit({ amount: 50, max, critical: true }), { severity: "minor", reasons: ["critical"] });
+  }
 });

@@ -8,8 +8,10 @@ function text(key) {
   return game.i18n.localize(`TECHNIQUEPOINTS.Injuries.${key}`);
 }
 
-function options(keys, group) {
-  return keys.map(key => `<option value="${key}">${text(`${group}.${key}`)}</option>`).join("");
+function options(keys, group, selected) {
+  return keys.map(key => {
+    return `<option value="${key}"${key === selected ? " selected" : ""}>${text(`${group}.${key}`)}</option>`;
+  }).join("");
 }
 
 export function presetOptions(severity, part) {
@@ -17,13 +19,14 @@ export function presetOptions(severity, part) {
   return `<option value="">${text("Field.Custom")}</option>${options(ids, "Preset")}`;
 }
 
-export function dialogContent() {
+export function dialogContent({ severity } = {}) {
   const roll = text("Field.RollPart");
+  const chosen = SEVERITIES.includes(severity) ? severity : SEVERITIES[0];
   return `
     <div class="form-group">
       <label for="tp-injury-severity">${text("Field.Severity")}</label>
       <div class="form-fields">
-        <select id="tp-injury-severity" name="severity">${options(SEVERITIES, "Severity")}</select>
+        <select id="tp-injury-severity" name="severity">${options(SEVERITIES, "Severity", chosen)}</select>
       </div>
     </div>
     <div class="form-group">
@@ -37,7 +40,7 @@ export function dialogContent() {
     <div class="form-group">
       <label for="tp-injury-preset">${text("Field.Preset")}</label>
       <div class="form-fields">
-        <select id="tp-injury-preset" name="preset">${presetOptions(SEVERITIES[0], BODY_PARTS[0])}</select>
+        <select id="tp-injury-preset" name="preset">${presetOptions(chosen, BODY_PARTS[0])}</select>
       </div>
     </div>
     <div class="form-group">
@@ -85,11 +88,11 @@ export function activateDialog(form, actor) {
   });
 }
 
-export async function promptInjury(actor) {
+export async function promptInjury(actor, defaults) {
   try {
     const data = await foundry.applications.api.DialogV2.input({
       window: { title: game.i18n.format("TECHNIQUEPOINTS.Injuries.AddFor", { name: actor.name }) },
-      content: dialogContent(),
+      content: dialogContent(defaults),
       ok: { label: "TECHNIQUEPOINTS.Injuries.Add", icon: "fa-solid fa-plus" },
       render: (event, dialog) => activateDialog(dialog.element.querySelector("form"), actor),
       rejectClose: false

@@ -125,3 +125,12 @@
   border-radius: 3px;
   font-size: var(--font-size-12);
 }
+
+.tp-injury-prompt p {
+  margin: 0;
+}
+
+.tp-injury-prompt ul {
+  margin: 0.25rem 0 0.5rem;
+  padding-inline-start: 1.25rem;
+}

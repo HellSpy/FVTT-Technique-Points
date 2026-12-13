@@ -8,6 +8,29 @@ export function bodyPartForRoll(total) {
   return BODY_PARTS[total - 1] ?? null;
 }
 
+export function injuryFromHit({ amount, max, critical, feature } = {}) {
+  if ( !(amount > 0) ) return null;
+  const reasons = [];
+  let points = 0;
+  if ( critical ) {
+    reasons.push("critical");
+    points += 1;
+  }
+  if ( (max > 0) && (amount > max) ) {
+    reasons.push("overMax");
+    points += 2;
+  } else if ( (max > 0) && (amount > (max / 2)) ) {
+    reasons.push("overHalf");
+    points += 1;
+  }
+  if ( feature ) {
+    reasons.push("feature");
+    points += 1;
+  }
+  if ( !points ) return null;
+  return { severity: SEVERITIES[Math.min(points, SEVERITIES.length) - 1], reasons };
+}
+
 export function isPermanent(injury) {
   return (injury?.severity === "severe") || !!injury?.permanent;
 }
