@@ -123,3 +123,18 @@ test("the techniques icons folder holds exactly the module images in use", () =>
     else assert.equal(bytes.subarray(8, 12).toString("latin1"), "WEBP", file);
   }
 });
+
+test("the readme lists every technique under its folder", () => {
+  const readme = fs.readFileSync(new URL("README.md", root), "utf8");
+  const section = readme.split("\n## Techniques compendium\n")[1].split("\n## ")[0];
+  const rows = Object.fromEntries([...section.matchAll(/^\| ([^|]+?) \| ([^|]+?) \|$/gm)]
+    .filter(([, folder]) => folder !== "Folder")
+    .map(([, folder, names]) => [folder, names.split(", ").sort()]));
+  const expected = {};
+  for ( const { doc } of techniques ) {
+    const folder = folders.find(file => file.doc._id === doc.folder).doc.name;
+    (expected[folder] ??= []).push(doc.name);
+  }
+  for ( const names of Object.values(expected) ) names.sort();
+  assert.deepEqual(rows, expected);
+});

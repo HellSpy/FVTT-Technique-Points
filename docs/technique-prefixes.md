@@ -65,6 +65,8 @@ Each technique has one Use activity that spends its cost from the pool:
 
 Each technique is a JSON file in `packs/_source/techniques/`, inside the folder of its school, named after its identifier: `sword-god/sg-momentum.json`. Each school folder also holds a `_folder.json` that names the folder. The pool, `technique-points.json`, sits at the top. The module’s own technique images are in `icons/techniques/`.
 
+`npm run build` turns these files into the Techniques compendium. See Building from source in the README.
+
 ## Adding a school
 
 1. Pick a short prefix that no other school uses. Letters and numbers only, no hyphen.

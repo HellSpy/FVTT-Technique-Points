@@ -10,14 +10,30 @@ Built for Foundry VTT 14 and D&D 5e 6.0.
 
 ## Setup
 
-The bar shows the limited uses of a feature on the character.
+The bar shows the limited uses of a feature on the character. The module comes with that feature: open the Compendium Packs tab, then the **Techniques** compendium in the **Techniques and Injuries** folder, and drag **Technique Points** onto a character. It gives one point per character level and refills on a short or long rest.
+
+The bar appears on every character that has the feature. Characters without it are unchanged.
+
+To make the feature yourself:
 
 1. Create a feature named **Technique Points**. If you give it another name, set its identifier to `technique-points` on the Details tab.
 2. On the Details tab, under Usage, set the Limited Uses maximum. `@details.level` gives one point per character level.
 3. Add a recovery, for example Short Rest with Recover All Uses.
 4. Add the feature to a character.
 
-The bar appears on every character that has the feature. Characters without it are unchanged.
+## Techniques compendium
+
+The Techniques compendium holds Technique Points and the techniques, in a folder for each school:
+
+| Folder | Techniques |
+|---|---|
+| Sword God | Momentum |
+| North God | Desperation |
+| Outlaw | Combat Roll |
+
+Drag a technique onto a character to teach it. Using it spends its cost from Technique Points and applies its effect.
+
+A technique on a character keeps the version it was given. To get a newer version after the module updates, delete the technique from the character and drag it in again.
 
 ## Using the bar
 
@@ -129,6 +145,18 @@ The module is not in the Foundry package list yet, so install it with its manife
    ```
 
 3. Launch your world and enable **Techniques and Injuries** under Manage Modules.
+
+## Building from source
+
+The compendium is built from the JSON files in `packs/_source/`. Built compendiums are not kept in git.
+
+1. Install [Node.js](https://nodejs.org), then run `npm install` in the repo folder.
+2. Run `npm run build` to build the compendiums into `packs/`.
+3. Run `npm test` to run the tests.
+
+Return to Foundry’s setup screen before building. Foundry keeps a compendium open while a world is running, and the build stops with a message if it is.
+
+Changes made to the compendium inside Foundry are lost at the next build. Make them in the JSON files instead.
 
 ## Credits
 

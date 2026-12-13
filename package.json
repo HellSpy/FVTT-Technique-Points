@@ -1,6 +1,7 @@
 {
   "private": true,
   "scripts": {
+    "build": "node tools/build-packs.mjs",
     "test": "node --test"
   },
   "devDependencies": {
