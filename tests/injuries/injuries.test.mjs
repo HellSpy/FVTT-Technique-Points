@@ -71,7 +71,7 @@ test("a given name replaces the default one", () => {
 test("a picked injury gives the effect its name and icon", () => {
   assert.deepEqual(injuryEffectData({ severity: "minor", part: "head", preset: "concussion" }), {
     name: "Concussion",
-    img: "icons/skills/wounds/injury-face-impact-orange.webp",
+    img: "modules/technique-points/icons/injuries/concussion.webp",
     flags: { "technique-points": { injury: { severity: "minor", part: "head", permanent: false } } }
   });
   const lost = injuryEffectData({ severity: "severe", part: "leftArm", preset: "lostArm" });

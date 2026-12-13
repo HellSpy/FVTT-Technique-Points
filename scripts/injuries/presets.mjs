@@ -1,5 +1,6 @@
 const GROUPS = { leftLeg: "leg", rightLeg: "leg", leftArm: "arm", rightArm: "arm", torso: "torso", head: "head" };
 const SLOWED = [{ key: "system.attributes.movement.bonus", type: "add", value: "-5" }];
+const OWN_ICONS = "modules/technique-points/icons/injuries";
 
 export const DEFAULT_ICON = "icons/skills/wounds/blood-drip-droplet-red.webp";
 
@@ -9,18 +10,18 @@ export const PRESETS = {
       { id: "limp", img: "icons/skills/wounds/bone-broken-knee-beam.webp", described: true, changes: SLOWED }
     ],
     arm: [
-      { id: "weakenedGrip", img: "icons/skills/melee/unarmed-punch-fist.webp", described: true },
-      { id: "strainedArm", img: "icons/magic/control/buff-strength-muscle-damage.webp", described: true },
-      { id: "unsteadyHand", img: "icons/skills/wounds/injury-hand-blood-red.webp", described: true }
+      { id: "weakenedGrip", img: `${OWN_ICONS}/weakened_grip.webp`, described: true },
+      { id: "strainedArm", img: `${OWN_ICONS}/strained_arm.webp`, described: true },
+      { id: "unsteadyHand", img: `${OWN_ICONS}/unsteady_hand.webp`, described: true }
     ],
     torso: [
       { id: "openWound", img: "icons/skills/wounds/injury-triple-slash-bleed.webp" },
-      { id: "severeBruising", img: "icons/skills/wounds/injury-pain-body-orange.webp" }
+      { id: "severeBruising", img: `${OWN_ICONS}/severe_bruising.webp` }
     ],
     head: [
-      { id: "concussion", img: "icons/skills/wounds/injury-face-impact-orange.webp" },
+      { id: "concussion", img: `${OWN_ICONS}/concussion.webp` },
       { id: "damagedEye", img: "icons/skills/wounds/injury-eyes-blood-red-pink.webp" },
-      { id: "throatInjury", img: "icons/creatures/abilities/mouth-teeth-human.webp" }
+      { id: "throatInjury", img: `${OWN_ICONS}/throat_injury.webp` }
     ]
   },
   moderate: {
