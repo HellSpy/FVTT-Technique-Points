@@ -69,8 +69,8 @@ test("every foundry icon is in the foundry install", { skip: !fs.existsSync(path
 });
 
 test("a module icon is a webp file named after its injury", () => {
-  assert.deepEqual(own.map(preset => preset.id),
-    ["weakenedGrip", "strainedArm", "unsteadyHand", "severeBruising", "concussion", "throatInjury"]);
+  assert.deepEqual(own.map(preset => preset.id), ["weakenedGrip", "strainedArm", "unsteadyHand",
+    "severeBruising", "concussion", "throatInjury", "brokenRibs", "elementSensitivity"]);
   for ( const preset of own ) assert.equal(preset.img, `${OWN}${snake(preset.id)}.webp`, preset.id);
   assert.equal(findPreset("minor", "leftArm", "weakenedGrip").img,
     "modules/technique-points/icons/injuries/weakened_grip.webp");

@@ -33,7 +33,7 @@ export const PRESETS = {
     ],
     torso: [
       { id: "deepWound", img: "icons/skills/wounds/injury-stitched-flesh-red.webp" },
-      { id: "brokenRibs", img: "icons/commodities/bones/bones-broken-rib-tan.webp" },
+      { id: "brokenRibs", img: `${OWN_ICONS}/broken_ribs.webp` },
       { id: "festeringWound", img: "icons/skills/wounds/illness-disease-glowing-green.webp" }
     ],
     head: [
@@ -52,7 +52,7 @@ export const PRESETS = {
     ],
     torso: [
       { id: "heartProblems", img: "icons/skills/wounds/anatomy-organ-heart-red.webp" },
-      { id: "elementSensitivity", img: "icons/magic/symbols/elements-air-earth-fire-water.webp" }
+      { id: "elementSensitivity", img: `${OWN_ICONS}/element_sensitivity.webp` }
     ],
     head: [
       { id: "lostEye", img: "icons/commodities/biological/eye-brown-red.webp" },

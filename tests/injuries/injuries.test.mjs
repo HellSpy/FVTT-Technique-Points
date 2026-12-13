@@ -82,7 +82,7 @@ test("a picked injury gives the effect its name and icon", () => {
 test("a given name wins over the picked injury", () => {
   const data = injuryEffectData({ severity: "moderate", part: "torso", preset: "brokenRibs", name: "Cracked ribs" });
   assert.equal(data.name, "Cracked ribs");
-  assert.equal(data.img, "icons/commodities/bones/bones-broken-rib-tan.webp");
+  assert.equal(data.img, "modules/technique-points/icons/injuries/broken_ribs.webp");
 });
 
 test("the minor leg injury slows the character", () => {
