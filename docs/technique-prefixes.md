@@ -18,7 +18,7 @@ The pool of points itself is the feature with the identifier `technique-points`.
 |---|---|---|---|---|
 | Momentum | Sword God | `sg-momentum` | 1 Tp | Melee damage bonus that grows with techniques known and hits landed |
 | Desperation | North God | `ng-desperation` | 1 Tp | Marker effect only |
-| Quick Draw | Outlaw | `ol-quick-draw` | 1 Tp | Not set up yet |
+| Quick Draw | Outlaw | `ol-quick-draw` | 1 Tp | Initiative bonus equal to Outlaw techniques known, for 1 minute |
 | Point Blank | Outlaw | `ol-point-blank` | 2 Tp | Not set up yet |
 | Combat Roll | Outlaw | `ol-combat-roll` | 2 Tp | Resistance to all damage until the character takes damage or the turn ends |
 
@@ -29,6 +29,7 @@ The pool of points itself is the feature with the identifier `technique-points`.
 | Momentum | `system.rolls.damage.mwak.bonus` | Add | `@flags.technique-points.known.sg` |
 | Momentum | `system.rolls.damage.mwak.bonus` | Add | `@flags.technique-points.momentumHits` |
 | Combat Roll | `system.traits.dr.value` | Add | `ALL` |
+| Quick Draw | `system.attributes.init.roll.bonus` | Add | `@flags.technique-points.known.ol` |
 
 Leave Replacement on No Change for every change. Any other setting freezes the value when the effect is applied.
 

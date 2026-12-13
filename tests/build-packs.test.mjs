@@ -15,7 +15,7 @@ const { ClassicLevel } = createRequire(createRequire(import.meta.url).resolve("@
 
 function scratch(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tp-packs-"));
-  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 }));
   return dir;
 }
 
@@ -111,7 +111,7 @@ test("other build errors are not reported as foundry holding the compendium", as
 
 test("built compendiums stay out of git and their source files do not", t => {
   const ignored = file => spawnSync("git", ["check-ignore", "-q", file], { cwd: root }).status;
-  if ( ignored("module.json") === null ) return t.skip("git is not available");
+  if ( ![0, 1].includes(ignored("module.json")) ) return t.skip("not a git checkout");
   for ( const pack of manifest.packs ) {
     assert.equal(ignored(`${pack.path}/CURRENT`), 0, pack.path);
     assert.equal(ignored(`packs/_source/${pack.name}/anything.json`), 1, pack.name);

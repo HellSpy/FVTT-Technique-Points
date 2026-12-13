@@ -1,0 +1,193 @@
+{
+  "folder": "lBMxFKcKJqTu415w",
+  "name": "Quick Draw",
+  "type": "feat",
+  "_id": "HHwtA1TAOGaVaiWs",
+  "img": "modules/technique-points/icons/techniques/quick_draw.webp",
+  "system": {
+    "activities": {
+      "E8YbyGfmKb4OWUog": {
+        "type": "utility",
+        "name": "Quick Draw",
+        "_id": "E8YbyGfmKb4OWUog",
+        "img": "",
+        "sort": 0,
+        "activation": {
+          "type": "reaction",
+          "override": false,
+          "condition": "when you roll for initiative"
+        },
+        "behaviors": [],
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "technique-points",
+              "scaling": {}
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "minute",
+          "expiry": null,
+          "concentration": false,
+          "override": false,
+          "value": "1"
+        },
+        "effects": [
+          {
+            "_id": "R62pB7ryuZ5tMdvI",
+            "uuid": null,
+            "level": {}
+          }
+        ],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "stationary": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p>Cost: 1 Tp</p><p>As a reaction when you roll for initiative, you can enter a stance for a minute. You gain +1 Initiative for every Outlaw Technique you know.</p><p>You can also stow and draw an item at the same time or load a piece of ammunition as part of your next item interaction.</p>",
+      "chat": "<p>Reaction when you roll initiative: a 1-minute stance that gives +1 initiative for each Outlaw Technique you know. You can also stow and draw an item at once, or load ammunition as part of your next item interaction.</p>"
+    },
+    "identifier": "ol-quick-draw",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Quick Draw",
+      "img": "modules/technique-points/icons/techniques/quick_draw.webp",
+      "system": {
+        "origin": {
+          "item": "Compendium.technique-points.techniques.Item.HHwtA1TAOGaVaiWs",
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "message": null
+        },
+        "changes": [
+          {
+            "key": "system.attributes.init.roll.bonus",
+            "type": "add",
+            "value": "@flags.technique-points.known.ol",
+            "phase": "initial",
+            "_id": "8JVGM377htNVv8UC",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "transfer": false,
+      "_id": "R62pB7ryuZ5tMdvI",
+      "type": "base",
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": 1,
+        "units": "minutes",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 2,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.5"
+      },
+      "_key": "!items.effects!HHwtA1TAOGaVaiWs.R62pB7ryuZ5tMdvI"
+    }
+  ],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.5"
+  },
+  "_key": "!items!HHwtA1TAOGaVaiWs"
+}

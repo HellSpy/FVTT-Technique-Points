@@ -88,6 +88,7 @@ test("each technique's effects are stored with it and applied by its activity", 
     for ( const effect of effectsOf(doc) ) {
       assert.equal(effect._key, `!items.effects!${doc._id}.${effect._id}`, identifier);
       assert.equal(effect.transfer, false, identifier);
+      assert.equal(effect.img, doc.img, identifier);
       assert.equal(effect.system.origin.item, `Compendium.${moduleId}.techniques.Item.${doc._id}`, identifier);
       for ( const change of effect.system.changes ) assert.equal(change.replacement, "", `${identifier} ${change.key}`);
     }
@@ -137,4 +138,14 @@ test("the readme lists every technique under its folder", () => {
   }
   for ( const names of Object.values(expected) ) names.sort();
   assert.deepEqual(rows, expected);
+});
+
+test("every effect change is listed in the docs, and every listed change is in use", () => {
+  const section = docs.split("\n## Effect changes in use\n")[1].split("\n## ")[0];
+  const documented = [...section.matchAll(/^\| ([^|`]+?) \| `([^`]+)` \| (\w+) \| `([^`]+)` \|$/gm)]
+    .map(([, technique, key, type, value]) => `${technique} | ${key} | ${type.toLowerCase()} | ${value}`).sort();
+  const used = techniques.flatMap(({ doc }) => effectsOf(doc).flatMap(effect => effect.system.changes
+    .map(change => `${doc.name} | ${change.key} | ${change.type} | ${change.value}`))).sort();
+  assert.ok(documented.length > 0);
+  assert.deepEqual(used, documented);
 });
