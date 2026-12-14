@@ -1,3 +1,5 @@
+import { TURN_END_EXPIRIES } from "./damage-expiry.mjs";
+
 const MODULE_ID = "technique-points";
 
 export const NEXT_ROLL = "nextRoll";
@@ -38,6 +40,8 @@ export function endAfterRoll(kind, rolls, { subject } = {}) {
     console.error(`${MODULE_ID} | Could not end effects on ${actor.name}`, err);
   });
 }
+
+TURN_END_EXPIRIES.add(NEXT_ROLL);
 
 Hooks.once("init", () => registerNextRoll(CONFIG.ActiveEffect));
 Hooks.on("dnd5e.rollAttackV2", (rolls, data) => { endAfterRoll("attack", rolls, data); });

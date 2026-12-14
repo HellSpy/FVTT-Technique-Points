@@ -78,14 +78,15 @@ Damage that is reduced to 0 does not remove the effect, and neither does healing
 
 ## Ending an effect after its next roll
 
-The module also adds an Expiry Event named **After Its Next Roll**. An effect that uses it is removed right after the first roll it changes:
+The module also adds an Expiry Event named **Next Roll or Turn End**. An effect that uses it is removed from the character at the first of these:
 
-- a change to `system.rolls.attack` ends it after the character's next attack roll, hit or miss
-- a change to `system.rolls.damage` ends it after the character's next damage roll
+- the character makes the next roll the effect changes
+- the current turn in combat ends
+- the combat ends
 
-A change for one kind of attack, such as `system.rolls.damage.mwak.bonus`, waits for a roll of that kind, so a ranged attack leaves a melee bonus in place. An effect that changes neither ends after the character's next attack or damage roll.
+A change to `system.rolls.attack` ends it after the next attack roll, hit or miss, and a change to `system.rolls.damage` after the next damage roll. A change for one kind of attack, such as `system.rolls.damage.mwak.bonus`, waits for a roll of that kind, so a ranged attack leaves a melee bonus in place. An effect that changes neither ends after the character's next attack or damage roll.
 
-The effect is not removed by time, by the end of a turn or by the end of a combat. If the roll never comes, delete the effect by hand. A disabled effect is left alone.
+Taking damage does not remove it. Outside combat there is no turn to end, so the effect stays until the roll. A disabled effect is left alone. Removal at the end of a turn or combat needs a Gamemaster to be connected.
 
 Refined Strike uses it: hit with a melee weapon, use Refined Strike, then roll damage, and the 1d10 is already in the roll. Burst and Point Blank use it for advantage on a single attack roll.
 

@@ -9,7 +9,7 @@ globalThis.Hooks = {
 };
 globalThis.game = { userId: "me", user: { isActiveGM: true } };
 
-const { EXPIRY_EVENT, registerExpiry, endEffects, endOnDamage, endForCombat } = await import("../scripts/damage-expiry.mjs");
+const { EXPIRY_EVENT, TURN_END_EXPIRIES, registerExpiry, endEffects, endOnDamage, endForCombat } = await import("../scripts/damage-expiry.mjs");
 
 class Collection extends Map {
   [Symbol.iterator]() {
@@ -114,6 +114,28 @@ test("a turn change ends the effects of every actor in the combat once", async (
   assert.deepEqual(hero.deleted, [["ActiveEffect", ["a"]]]);
   assert.deepEqual(foe.deleted, [["ActiveEffect", ["b"]]]);
   assert.deepEqual(bystander.deleted, []);
+});
+
+test("a turn change also ends the other events that end with the turn", async () => {
+  assert.deepEqual([...TURN_END_EXPIRIES], [EXPIRY_EVENT]);
+  TURN_END_EXPIRIES.add("nextRoll");
+  try {
+    const hero = makeActor([makeEffect("a"), makeEffect("b", { expiry: "nextRoll" }), makeEffect("c", { expiry: "turnStart" })]);
+    await Promise.all(endForCombat(makeCombat([hero])));
+    assert.deepEqual(hero.deleted, [["ActiveEffect", ["a", "b"]]]);
+
+    const damaged = makeActor([makeEffect("a"), makeEffect("b", { expiry: "nextRoll" })]);
+    await endOnDamage(damaged, "me");
+    assert.deepEqual(damaged.deleted, [["ActiveEffect", ["a"]]]);
+  } finally {
+    TURN_END_EXPIRIES.delete("nextRoll");
+  }
+});
+
+test("ends only the events it is given", async () => {
+  const actor = makeActor([makeEffect("a"), makeEffect("b", { expiry: "nextRoll" }), makeEffect("c", { expiry: "turnEnd" })]);
+  await endEffects(actor, ["nextRoll", "turnEnd"]);
+  assert.deepEqual(actor.deleted, [["ActiveEffect", ["b", "c"]]]);
 });
 
 test("only the active gm ends effects on a turn change", () => {

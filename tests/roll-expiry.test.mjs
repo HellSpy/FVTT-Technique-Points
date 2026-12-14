@@ -7,8 +7,10 @@ globalThis.Hooks = {
   on: (name, fn) => { hooks[name] = fn; },
   once: (name, fn) => { hooks[name] = fn; }
 };
+globalThis.game = { userId: "me", user: { isActiveGM: true } };
 
 const { NEXT_ROLL, registerNextRoll, rollsChanged, endsAfter, endAfterRoll } = await import("../scripts/roll-expiry.mjs");
+const { TURN_END_EXPIRIES, endOnDamage, endForCombat } = await import("../scripts/damage-expiry.mjs");
 
 const REFINED = "system.rolls.damage.mwak.bonus";
 const BURST = "system.rolls.attack.mwak.mode";
@@ -45,6 +47,8 @@ function makeActivity(actor, actionType = "mwak") {
   return activity;
 }
 
+const makeCombat = actors => ({ combatants: actors.map(actor => ({ actor })) });
+
 const attackRolls = mode => [{ options: { attackMode: mode } }];
 const damageRolls = mode => [{ data: { roll: { attack: { mode } } } }, { data: {} }];
 
@@ -74,7 +78,7 @@ test("the event's label is in the language file", () => {
   registerNextRoll(config);
   const lang = JSON.parse(readFileSync(new URL("../lang/en.json", import.meta.url), "utf8"));
   const label = config.expiryEvents[NEXT_ROLL].split(".").reduce((value, key) => value?.[key], lang);
-  assert.equal(label, "After Its Next Roll");
+  assert.equal(label, "Next Roll or Turn End");
 });
 
 test("finds the attack and damage rolls an effect changes", () => {
@@ -179,6 +183,24 @@ test("only an owner of the actor ends its effects", () => {
   }
 });
 
+test("the end of a turn or combat ends the effects too", async () => {
+  assert.equal(TURN_END_EXPIRIES.has(NEXT_ROLL), true);
+  const actor = makeActor([
+    makeEffect("refined", [REFINED]),
+    makeEffect("combat-roll", ["system.traits.dr.value"], { expiry: "damageOrTurnEnd" }),
+    makeEffect("off", [BURST], { active: false }),
+    makeEffect("timed", [BURST], { expiry: null })
+  ]);
+  await Promise.all(endForCombat(makeCombat([actor])));
+  assert.deepEqual(actor.deleted, [["ActiveEffect", ["refined", "combat-roll"]]]);
+});
+
+test("taking damage does not end the effects", () => {
+  const actor = makeActor([makeEffect("refined", [REFINED]), makeEffect("burst", [BURST])]);
+  assert.equal(endOnDamage(actor, "me"), null);
+  assert.deepEqual(actor.deleted, []);
+});
+
 test("a failed delete is reported and does not throw", async () => {
   const actor = makeActor([makeEffect("a", [REFINED])]);
   actor.deleteEmbeddedDocuments = () => Promise.reject(new Error("no permission"));
@@ -211,4 +233,12 @@ test("the hooks are wired to dnd5e's attack and damage rolls", async () => {
   assert.equal(hooks["dnd5e.rollDamageV2"](damageRolls("")), undefined);
   await Promise.resolve();
   assert.deepEqual(striker.deleted, [["ActiveEffect", ["refined"]]]);
+
+  const turn = makeActor([makeEffect("burst", [BURST])]);
+  assert.equal(hooks.combatTurnChange(makeCombat([turn]), {}, {}), undefined);
+  const ended = makeActor([makeEffect("point-blank", [POINT_BLANK])]);
+  assert.equal(hooks.deleteCombat(makeCombat([ended]), {}, "me"), undefined);
+  await Promise.resolve();
+  assert.deepEqual(turn.deleted, [["ActiveEffect", ["burst"]]]);
+  assert.deepEqual(ended.deleted, [["ActiveEffect", ["point-blank"]]]);
 });

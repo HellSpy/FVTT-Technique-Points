@@ -4,7 +4,7 @@
     "Edit": "Change {name}",
     "Expiry": {
       "DamageOrTurnEnd": "Damage Taken or Turn End",
-      "NextRoll": "After Its Next Roll"
+      "NextRoll": "Next Roll or Turn End"
     },
     "Injuries": {
       "Title": "Injuries",
