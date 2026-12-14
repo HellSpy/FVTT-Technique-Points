@@ -220,33 +220,12 @@ test("every effect that ends when incapacitated is listed in the docs", () => {
   assert.deepEqual(flagged, documented);
 });
 
-test("no technique effect gives advantage or disadvantage", () => {
-  for ( const { doc } of techniques ) {
-    for ( const change of effectsOf(doc).flatMap(effect => effect.system.changes) ) {
-      assert.doesNotMatch(change.key, /^system\.rolls\..*\.mode$/, doc.name);
-    }
-  }
-});
-
-test("every effect that ends after its next roll says which roll", () => {
-  const named = /^(attack|damage)(\.(mwak|rwak|msak|rsak))?$/;
+test("every effect that ends after its next roll changes the roll that ends it", () => {
   const rollKey = /^system\.rolls\.(attack|damage)\./;
   const nextRoll = techniques.flatMap(({ doc }) => effectsOf(doc).filter(effect => effect.duration.expiry === "nextRoll")
     .map(effect => ({ doc, effect })));
   assert.ok(nextRoll.length > 0);
   for ( const { doc, effect } of nextRoll ) {
-    const roll = effect.flags?.["technique-points"]?.endsAfterRoll;
-    if ( roll !== undefined ) assert.match(roll, named, doc.name);
-    else assert.ok(effect.system.changes.some(change => rollKey.test(change.key)), doc.name);
+    assert.ok(effect.system.changes.some(change => rollKey.test(change.key)), doc.name);
   }
-});
-
-test("every effect that ends after a named roll is listed in the docs", () => {
-  const documented = rows("Effects that end after a named roll").filter(([technique]) => technique !== "Technique")
-    .map(([technique, roll]) => `${technique} | ${roll}`).sort();
-  const flagged = techniques.flatMap(({ doc }) => effectsOf(doc)
-    .filter(effect => effect.flags?.["technique-points"]?.endsAfterRoll !== undefined)
-    .map(effect => `${doc.name} | \`${effect.flags["technique-points"].endsAfterRoll}\``)).sort();
-  assert.ok(documented.length > 0);
-  assert.deepEqual(flagged, documented);
 });

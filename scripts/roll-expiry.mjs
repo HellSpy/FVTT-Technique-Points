@@ -6,7 +6,6 @@ export const NEXT_ROLL = "nextRoll";
 
 const ACTION_TYPES = new Set(["mwak", "rwak", "msak", "rsak"]);
 const ROLL_KEY = /^system\.rolls\.(attack|damage)\.(?:(mwak|rwak|msak|rsak)\.)?(\w+)$/;
-const NAMED_ROLL = /^(attack|damage)(?:\.(mwak|rwak|msak|rsak))?$/;
 
 export function registerNextRoll(config) {
   config.expiryEvents[NEXT_ROLL] = "TECHNIQUEPOINTS.Expiry.NextRoll";
@@ -21,15 +20,8 @@ export function rollsChanged(effect) {
   });
 }
 
-export function rollNamed(effect) {
-  const named = effect.flags?.[MODULE_ID]?.endsAfterRoll;
-  const [, kind, actionType = null] = (typeof named === "string" ? named.match(NAMED_ROLL) : null) ?? [];
-  return kind ? [{ kind, actionType }] : [];
-}
-
 export function endsAfter(effect, kind, actionType) {
-  const named = rollNamed(effect);
-  const rolls = named.length ? named : rollsChanged(effect);
+  const rolls = rollsChanged(effect);
   if ( !rolls.length ) return true;
   return rolls.some(roll => (roll.kind === kind) && (!roll.actionType || (roll.actionType === actionType)));
 }
