@@ -28,7 +28,7 @@ The Techniques compendium holds Technique Points and the techniques, in a folder
 | Folder | Techniques |
 |---|---|
 | Sword God | Burst, Lasting Strike, Momentum, Refined Strike |
-| North God | Desperation |
+| North God | Desperation, Sword Throwing |
 | Outlaw | Combat Roll, Point Blank, Quick Draw |
 
 Drag a technique onto a character to teach it. Using it spends its cost from Technique Points and applies its effect.

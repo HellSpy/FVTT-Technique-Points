@@ -1,0 +1,130 @@
+{
+  "folder": "T8X4GAdwvI34nJDD",
+  "name": "Sword Throwing",
+  "type": "feat",
+  "_id": "pNlFsMILdHTQFfsl",
+  "img": "modules/technique-points/icons/techniques/sword_throwing.webp",
+  "system": {
+    "activities": {
+      "YNrKP8HOgmi63mVs": {
+        "type": "utility",
+        "name": "Sword Throwing",
+        "_id": "YNrKP8HOgmi63mVs",
+        "img": "",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "override": false,
+          "condition": "when you attack with a melee weapon you are proficient with that is not heavy or special"
+        },
+        "behaviors": [],
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "technique-points",
+              "scaling": {}
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "expiry": null,
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "stationary": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p>Cost: 1 Tp</p><p>While you are wielding a melee weapon that you are proficient in that does not have the heavy or special property, you can make that weapon gain the thrown property for the attack with a range of 30/60ft.</p>",
+      "chat": "<p>Throw a melee weapon you're proficient with that isn't heavy or special, as if it had the thrown property, range 30/60 ft.</p>"
+    },
+    "identifier": "ng-sword-throwing",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.5"
+  },
+  "_key": "!items!pNlFsMILdHTQFfsl"
+}
