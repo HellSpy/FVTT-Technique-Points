@@ -9,6 +9,7 @@ Every technique's identifier starts with its school's prefix, then a hyphen, the
 | Sword God | `sg` | `@flags.technique-points.known.sg` |
 | North God | `ng` | `@flags.technique-points.known.ng` |
 | Outlaw | `ol` | `@flags.technique-points.known.ol` |
+| Deadeye | `de` | `@flags.technique-points.known.de` |
 
 The pool of points itself is the feature with the identifier `technique-points`. It is not a technique.
 
@@ -51,6 +52,7 @@ Only the schools in the Schools table above have a prefix and techniques in the 
 | Quick Draw | Outlaw | `ol-quick-draw` | 1 Tp | Initiative bonus equal to Outlaw techniques known, for 1 minute |
 | Point Blank | Outlaw | `ol-point-blank` | 2 Tp | Advantage on the next ranged weapon attack roll this turn |
 | Combat Roll | Outlaw | `ol-combat-roll` | 2 Tp | Resistance to all damage until the character takes damage or the turn ends |
+| Marksman | Deadeye | `de-marksman` | 2 Tp | Advantage on the next ranged weapon attack roll this turn |
 
 ## Effect changes in use
 
@@ -63,6 +65,7 @@ Only the schools in the Schools table above have a prefix and techniques in the 
 | Burst | `system.rolls.attack.mwak.mode` | Add | `1` |
 | Refined Strike | `system.rolls.damage.mwak.bonus` | Add | `1d10` |
 | Point Blank | `system.rolls.attack.rwak.mode` | Add | `1` |
+| Marksman | `system.rolls.attack.rwak.mode` | Add | `1` |
 
 Leave Replacement on No Change for every change. Any other setting freezes the value when the effect is applied.
 
@@ -74,6 +77,7 @@ Leave Replacement on No Change for every change. Any other setting freezes the v
 | Burst | Next Roll or Turn End | The character rolls a melee weapon attack, hit or miss, the current turn ends, or the combat ends |
 | Refined Strike | Next Roll or Turn End | The character rolls melee weapon damage, the current turn ends, or the combat ends |
 | Point Blank | Next Roll or Turn End | The character rolls a ranged weapon attack, hit or miss, the current turn ends, or the combat ends |
+| Marksman | Next Roll or Turn End | The character rolls a ranged weapon attack, hit or miss, the current turn ends, or the combat ends |
 
 ## Saving throws in use
 
