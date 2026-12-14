@@ -18,6 +18,7 @@ The pool of points itself is the feature with the identifier `technique-points`.
 |---|---|---|---|---|
 | Momentum | Sword God | `sg-momentum` | 1 Tp | Melee damage bonus that grows with techniques known and hits landed |
 | Burst | Sword God | `sg-burst` | 2 Tp | Spends the points only. Choose Advantage in the attack roll window |
+| Refined Strike | Sword God | `sg-refined-strike` | 2 Tp | Spends the points only. Type `1d10` in the damage roll window’s Situational Bonus box |
 | Desperation | North God | `ng-desperation` | 1 Tp | Marker effect only |
 | Quick Draw | Outlaw | `ol-quick-draw` | 1 Tp | Initiative bonus equal to Outlaw techniques known, for 1 minute |
 | Point Blank | Outlaw | `ol-point-blank` | 2 Tp | Advantage on ranged weapon attacks until the current turn ends |
