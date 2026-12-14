@@ -225,7 +225,7 @@ test("nothing is wrapped without a damage roll to wrap", () => {
 });
 
 test("the hooks wrap dnd5e's attack activity and maximise marked rolls", async () => {
-  assert.deepEqual(Object.keys(hooks).sort(), ["dnd5e.applyDamage", "dnd5e.preRollDamageV2", "init", "renderChatMessageHTML", "setup"]);
+  assert.deepEqual(Object.keys(hooks).sort(), ["createChatMessage", "dnd5e.applyDamage", "dnd5e.preRollDamageV2", "init", "renderChatMessageHTML", "setup"]);
 
   const Activity = makeClass();
   globalThis.CONFIG = { DND5E: { activityTypes: { attack: { documentClass: Activity } } } };

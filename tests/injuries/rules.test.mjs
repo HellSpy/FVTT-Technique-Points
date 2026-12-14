@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  BODY_PARTS, PERMANENT_AFTER, SEVERITIES, bodyPartForRoll, injuryFromHit, isPermanent, permanentThreshold
+  BODY_PARTS, PERMANENT_AFTER, SEVERITIES, bodyPartForRoll, injuryFromHit, injuryFromSave, isPermanent, permanentThreshold
 } from "../../scripts/injuries/rules.mjs";
 
 const injuries = (severity, count, extra = {}) => Array.from({ length: count }, () => ({ severity, ...extra }));
@@ -112,4 +112,12 @@ test("a creature without a hit point maximum is only injured by crits and featur
     assert.equal(injuryFromHit({ amount: 50, max }), null, String(max));
     assert.deepEqual(injuryFromHit({ amount: 50, max, critical: true }), { severity: "minor", reasons: ["critical"] });
   }
+});
+
+test("a failed save against something that causes injuries causes a minor injury", () => {
+  assert.deepEqual(injuryFromSave({ failed: true, feature: true }), { severity: "minor", reasons: ["failedSave"] });
+  assert.equal(injuryFromSave({ failed: false, feature: true }), null);
+  assert.equal(injuryFromSave({ failed: true, feature: false }), null);
+  assert.equal(injuryFromSave({}), null);
+  assert.equal(injuryFromSave(), null);
 });

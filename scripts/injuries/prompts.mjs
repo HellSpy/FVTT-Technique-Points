@@ -1,4 +1,4 @@
-import { injuryFromHit } from "./rules.mjs";
+import { injuryFromHit, injuryFromSave } from "./rules.mjs";
 import { promptInjury } from "./add-dialog.mjs";
 
 const MODULE_ID = "technique-points";
@@ -9,6 +9,10 @@ export const PROPERTY = "causesInjury";
 
 function text(key) {
   return game.i18n.localize(`TECHNIQUEPOINTS.Injuries.${key}`);
+}
+
+function escape(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`);
 }
 
 export function registerProperty(config) {
@@ -33,10 +37,23 @@ export function injuryForDamage(actor, amount, { originatingMessage: message } =
   return hit ? { ...hit, amount, max } : null;
 }
 
-export function promptContent({ severity, reasons, amount, max }) {
+export function injuryForSave(message) {
+  if ( (message?.type !== "save") || ((message.system?.type ?? "ability") !== "ability") || message.system?.resisted ) return null;
+  const item = message.getAssociatedItem?.();
+  const failed = !!message.rolls?.some(roll => roll.isFailure === true);
+  const hit = injuryFromSave({ failed, feature: !!item?.system?.properties?.has(PROPERTY) });
+  if ( !hit ) return null;
+  const actor = message.getAssociatedActor?.();
+  if ( !ACTOR_TYPES.includes(actor?.type) ) return null;
+  const hp = actor.system?.attributes?.hp;
+  if ( !hp || ((actor.type === "npc") && !(hp.value > 0)) ) return null;
+  return { ...hit, actor, item: item.name };
+}
+
+export function promptContent({ severity, reasons, amount, max, item }) {
   const title = game.i18n.format("TECHNIQUEPOINTS.Injuries.Prompt.Title", { severity: text(`Severity.${severity}`) });
   const items = reasons.map(reason => {
-    return `<li>${game.i18n.format(`TECHNIQUEPOINTS.Injuries.Prompt.Reason.${reason}`, { amount, max })}</li>`;
+    return `<li>${game.i18n.format(`TECHNIQUEPOINTS.Injuries.Prompt.Reason.${reason}`, { amount, max, item: escape(item) })}</li>`;
   });
   return `
     <div class="tp-injury-prompt">
@@ -48,20 +65,34 @@ export function promptContent({ severity, reasons, amount, max }) {
     </div>`;
 }
 
+async function whisperPrompt(actor, hit) {
+  const whisper = ChatMessage.getWhisperRecipients("GM").map(user => user.id);
+  if ( !whisper.length ) return null;
+  return ChatMessage.create({
+    content: promptContent(hit),
+    speaker: ChatMessage.getSpeaker({ actor }),
+    whisper,
+    flags: { [MODULE_ID]: { injuryPrompt: { actor: actor.uuid, severity: hit.severity } } }
+  });
+}
+
 export async function requestInjury(actor, amount, options) {
   try {
     const hit = injuryForDamage(actor, amount, options);
-    if ( !hit ) return null;
-    const whisper = ChatMessage.getWhisperRecipients("GM").map(user => user.id);
-    if ( !whisper.length ) return null;
-    return await ChatMessage.create({
-      content: promptContent(hit),
-      speaker: ChatMessage.getSpeaker({ actor }),
-      whisper,
-      flags: { [MODULE_ID]: { injuryPrompt: { actor: actor.uuid, severity: hit.severity } } }
-    });
+    return hit ? await whisperPrompt(actor, hit) : null;
   } catch ( err ) {
     console.error(`${MODULE_ID} | Could not prompt for an injury on ${actor?.name}`, err);
+    return null;
+  }
+}
+
+export async function requestSaveInjury(message) {
+  let hit = null;
+  try {
+    hit = injuryForSave(message);
+    return hit ? await whisperPrompt(hit.actor, hit) : null;
+  } catch ( err ) {
+    console.error(`${MODULE_ID} | Could not prompt for an injury on ${hit?.actor?.name ?? message?.speaker?.alias}`, err);
     return null;
   }
 }
@@ -90,4 +121,7 @@ export function activatePrompt(message, html) {
 
 Hooks.once("init", () => registerProperty(CONFIG.DND5E));
 Hooks.on("dnd5e.applyDamage", (actor, amount, options) => { requestInjury(actor, amount, options); });
+Hooks.on("createChatMessage", (message, options, userId) => {
+  if ( userId === game.userId ) requestSaveInjury(message);
+});
 Hooks.on("renderChatMessageHTML", (message, html) => activatePrompt(message, html));

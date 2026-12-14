@@ -229,3 +229,10 @@ test("every effect that ends after its next roll changes the roll that ends it",
     assert.ok(effect.system.changes.some(change => rollKey.test(change.key)), doc.name);
   }
 });
+
+test("every technique marked as causing injuries is named in the docs", () => {
+  const named = [...section("Causing injuries").matchAll(/([A-Z][\w ]+?) ticks \*\*Causes Injury\*\*/g)].map(([, name]) => name).sort();
+  const marked = techniques.filter(({ doc }) => doc.system.properties?.includes("causesInjury")).map(({ doc }) => doc.name).sort();
+  assert.ok(marked.length > 0);
+  assert.deepEqual(marked, named);
+});

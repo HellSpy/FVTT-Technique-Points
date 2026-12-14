@@ -160,7 +160,7 @@ The reasons from one hit add up. Two Minor make a Moderate and three make a Seve
 
 There are two ways to mark what causes injuries:
 
-- **An item that rolls the damage.** On a feature or weapon, tick **Causes Injury** in its properties on the Details tab.
+- **An item that rolls the damage or forces the save.** On a feature or weapon, tick **Causes Injury** in its properties on the Details tab. A failed saving throw against it counts too, see Failed saving throws below.
 - **A technique that makes the character's other attacks injure.** Give its active effect this change. While the effect is active, every damage roll of that character counts.
   - Attribute Key: `flags.technique-points.causesInjury`
   - Type: Override
@@ -174,6 +174,15 @@ What to know:
 - An NPC reduced to 0 hit points gets no card. A character does.
 - Healing and damage reduced to 0 never produce a card.
 - When a player applies damage to their own character, that player also sees the card, without the button.
+
+### Failed saving throws
+
+A creature that fails a saving throw against a feature or weapon marked **Causes Injury** also brings a card to the Gamemaster, suggesting a Minor injury. Lasting Strike is marked, so a creature that fails its Strength save brings the card.
+
+- The card's button opens the add dialog for the token that rolled the save, so an NPC with unlinked tokens gets the injury on that token only.
+- A passed save, a concentration or death save, and an NPC at 0 hit points get no card.
+- If the creature then turns the failure into a success with Legendary Resistance, the card stays. Ignore it.
+- When a player rolls the save for their own character, that player also sees the card, without the button.
 
 ## Install
 

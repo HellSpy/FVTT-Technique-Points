@@ -30,7 +30,8 @@
           "critical": "Critical hit",
           "overHalf": "{amount} damage, more than half of {max} hit points",
           "overMax": "{amount} damage, more than all {max} hit points",
-          "feature": "Hit by something that causes injuries"
+          "feature": "Hit by something that causes injuries",
+          "failedSave": "Failed a saving throw against {item}"
         }
       },
       "Field": {

@@ -117,7 +117,9 @@
       "repeatable": false,
       "level": null
     },
-    "properties": [],
+    "properties": [
+      "causesInjury"
+    ],
     "requirements": "",
     "type": {
       "value": "",

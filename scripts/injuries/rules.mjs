@@ -31,6 +31,10 @@ export function injuryFromHit({ amount, max, critical, feature } = {}) {
   return { severity: SEVERITIES[Math.min(points, SEVERITIES.length) - 1], reasons };
 }
 
+export function injuryFromSave({ failed, feature } = {}) {
+  return (failed && feature) ? { severity: "minor", reasons: ["failedSave"] } : null;
+}
+
 export function isPermanent(injury) {
   return (injury?.severity === "severe") || !!injury?.permanent;
 }

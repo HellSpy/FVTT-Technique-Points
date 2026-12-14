@@ -13,7 +13,7 @@ globalThis.Hooks = {
   on: (name, fn) => { hooks[name] = fn; },
   once: (name, fn) => { hooks[name] = fn; }
 };
-globalThis.game = { i18n, user: { isGM: true } };
+globalThis.game = { i18n, user: { isGM: true }, userId: "me" };
 globalThis.ChatMessage = {
   getWhisperRecipients: name => (name === "GM" ? state.gms : []),
   getSpeaker: ({ actor }) => ({ alias: actor.name }),
@@ -32,7 +32,9 @@ globalThis.foundry = {
   applications: { api: { DialogV2: { input: async config => { state.dialogs.push(config); return null; } } } }
 };
 
-const { PROPERTY, registerProperty, injuryForDamage, promptContent, requestInjury, openPrompt, activatePrompt } =
+const {
+  PROPERTY, registerProperty, injuryForDamage, injuryForSave, promptContent, requestInjury, requestSaveInjury, openPrompt, activatePrompt
+} =
   await import("../../scripts/injuries/prompts.mjs");
 
 function reset() {
@@ -46,6 +48,18 @@ function makeTarget({ type = "npc", value = 10, max = 20, effectiveMax, name = "
   const hp = { value, max };
   if ( effectiveMax !== undefined ) hp.effectiveMax = effectiveMax;
   return { type, name, uuid, system: { attributes: { hp } } };
+}
+
+function makeSave({ failed = true, properties = [PROPERTY], actor = makeTarget(), item = "Lasting Strike", ...rest } = {}) {
+  return {
+    type: "save",
+    system: { type: "ability", resisted: false, ...rest.system },
+    rolls: rest.rolls ?? [{ isFailure: failed }],
+    speaker: { alias: actor?.name },
+    getAssociatedItem: rest.getAssociatedItem ?? (() => (item === null ? undefined : { name: item, system: { properties: new Set(properties) } })),
+    getAssociatedActor: () => actor,
+    ...(rest.type === undefined ? {} : { type: rest.type })
+  };
 }
 
 function makeMessage({ critical = false, properties = [], attackerFlags = {}, rolls } = {}) {
@@ -344,6 +358,101 @@ test("a rendered prompt gets its button wired up", async () => {
   assert.equal(state.dialogs.length, 1);
 });
 
-test("only these three hooks are used", () => {
-  assert.deepEqual(Object.keys(hooks).sort(), ["dnd5e.applyDamage", "init", "renderChatMessageHTML"]);
+test("only these four hooks are used", () => {
+  assert.deepEqual(Object.keys(hooks).sort(), ["createChatMessage", "dnd5e.applyDamage", "init", "renderChatMessageHTML"]);
+});
+
+test("a failed save against something that causes injuries suggests a minor injury", () => {
+  const actor = makeTarget();
+  assert.deepEqual(injuryForSave(makeSave({ actor })), { severity: "minor", reasons: ["failedSave"], actor, item: "Lasting Strike" });
+  assert.equal(injuryForSave(makeSave({ rolls: [{ isFailure: false }, { isFailure: true }] })).severity, "minor");
+});
+
+test("a passed save, or one against something that does not cause injuries, suggests nothing", () => {
+  assert.equal(injuryForSave(makeSave({ failed: false })), null);
+  assert.equal(injuryForSave(makeSave({ rolls: [{ isFailure: undefined }] })), null);
+  assert.equal(injuryForSave(makeSave({ rolls: [] })), null);
+  assert.equal(injuryForSave(makeSave({ properties: [] })), null);
+  assert.equal(injuryForSave(makeSave({ item: null })), null);
+  assert.equal(injuryForSave({ ...makeSave(), getAssociatedItem: undefined }), null);
+});
+
+test("only an ability saving throw that was not resisted counts", () => {
+  for ( const type of ["check", "attack", "damage", "usage", undefined] ) {
+    assert.equal(injuryForSave(makeSave({ type: type ?? null })), null, String(type));
+  }
+  for ( const type of ["concentration", "death"] ) assert.equal(injuryForSave(makeSave({ system: { type } })), null, type);
+  assert.equal(injuryForSave(makeSave({ system: { resisted: true } })), null);
+  assert.equal(injuryForSave(makeSave({ system: { type: undefined } })).severity, "minor");
+  assert.equal(injuryForSave(undefined), null);
+  assert.equal(injuryForSave({}), null);
+});
+
+test("a save only prompts for characters and npcs still standing", () => {
+  assert.equal(injuryForSave(makeSave({ actor: makeTarget({ type: "vehicle" }) })), null);
+  assert.equal(injuryForSave(makeSave({ actor: makeTarget({ value: 0 }) })), null);
+  assert.equal(injuryForSave(makeSave({ actor: makeTarget({ type: "character", value: 0 }) })).severity, "minor");
+  assert.equal(injuryForSave(makeSave({ actor: null })), null);
+  assert.equal(injuryForSave(makeSave({ actor: { type: "npc", system: {} } })), null);
+});
+
+test("the prompt names what the save was against", () => {
+  const html = render(promptContent({ severity: "minor", reasons: ["failedSave"], item: "Lasting Strike" }));
+  assert.equal(html.querySelector("p").textContent, "Possible Injury: Minor");
+  assert.deepEqual([...html.querySelectorAll("li")].map(item => item.textContent), ["Failed a saving throw against Lasting Strike"]);
+
+  const odd = render(promptContent({ severity: "minor", reasons: ["failedSave"], item: '<b>Cut</b> & "Run"' }));
+  assert.equal(odd.querySelector("li").textContent, 'Failed a saving throw against <b>Cut</b> & "Run"');
+  assert.equal(odd.querySelector("li b"), null);
+});
+
+test("a failed save whispers a prompt for the creature that rolled it", async () => {
+  reset();
+  const actor = makeTarget({ uuid: "Scene.s1.Token.t1.Actor.guard" });
+  const message = await requestSaveInjury(makeSave({ actor }));
+  assert.equal(state.created.length, 1);
+  assert.equal(message, state.created[0]);
+  assert.deepEqual(message.whisper, ["gm1", "gm2"]);
+  assert.deepEqual(message.speaker, { alias: "Guard" });
+  assert.deepEqual(message.flags, { "technique-points": { injuryPrompt: { actor: "Scene.s1.Token.t1.Actor.guard", severity: "minor" } } });
+  assert.equal(render(message.content).querySelector("li").textContent, "Failed a saving throw against Lasting Strike");
+});
+
+test("a save that should not injure posts nothing", async () => {
+  reset();
+  const logged = await captureErrors(async () => {
+    assert.equal(await requestSaveInjury(makeSave({ failed: false })), null);
+    assert.equal(await requestSaveInjury(undefined), null);
+  });
+  assert.deepEqual(state.created, []);
+  assert.deepEqual(logged, []);
+});
+
+test("a save prompt that cannot be posted is logged and does not throw", async () => {
+  reset();
+  state.createError = new Error("no permission");
+  let result;
+  const logged = await captureErrors(async () => { result = await requestSaveInjury(makeSave()); });
+  assert.equal(result, null);
+  assert.equal(logged.length, 1);
+  assert.equal(logged[0][0], "technique-points | Could not prompt for an injury on Guard");
+  assert.equal(logged[0][1], state.createError);
+
+  state.createError = null;
+  const broken = makeSave({ getAssociatedItem: () => { throw new Error("gone"); } });
+  const again = await captureErrors(async () => { result = await requestSaveInjury(broken); });
+  assert.equal(result, null);
+  assert.equal(again.length, 1);
+  assert.equal(again[0][0], "technique-points | Could not prompt for an injury on Guard");
+});
+
+test("a save rolled by this user is checked, and other users' saves are left to them", async () => {
+  reset();
+  assert.equal(hooks.createChatMessage(makeSave(), {}, "other"), undefined);
+  await tick();
+  assert.deepEqual(state.created, []);
+  assert.equal(hooks.createChatMessage(makeSave(), {}, "me"), undefined);
+  await tick();
+  assert.equal(state.created.length, 1);
+  assert.deepEqual(state.created[0].flags["technique-points"].injuryPrompt, { actor: "Actor.guard", severity: "minor" });
 });

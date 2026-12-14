@@ -94,9 +94,9 @@ test("finds the item by identifier", () => {
   assert.equal(findTechniquePointsItem(undefined), null);
 });
 
-test("loading the module sets up the effect endings and critical hits", () => {
+test("loading the module sets up the effect endings, critical hits and injury prompts", () => {
   for ( const name of ["dnd5e.damageActor", "combatTurnChange", "deleteCombat", "dnd5e.rollAttackV2", "createActiveEffect",
-    "updateActiveEffect", "dnd5e.postBuildAttackRollConfig", "dnd5e.preRollDamageV2"] ) {
+    "updateActiveEffect", "dnd5e.postBuildAttackRollConfig", "dnd5e.preRollDamageV2", "dnd5e.applyDamage", "createChatMessage"] ) {
     assert.equal(typeof hooks[name], "function", name);
   }
 });
