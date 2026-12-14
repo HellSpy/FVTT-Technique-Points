@@ -94,6 +94,12 @@ test("finds the item by identifier", () => {
   assert.equal(findTechniquePointsItem(undefined), null);
 });
 
+test("loading the module sets up both effect endings", () => {
+  for ( const name of ["dnd5e.damageActor", "combatTurnChange", "deleteCombat", "dnd5e.rollAttackV2"] ) {
+    assert.equal(typeof hooks[name], "function", name);
+  }
+});
+
 test("adds the bar at the end of the stats", () => {
   const { sheet } = setup();
   const bar = sheet.querySelector(".technique-points-bar");

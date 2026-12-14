@@ -43,13 +43,13 @@ Only the schools in the Schools table above have a prefix and techniques in the 
 | Technique | School | Identifier | Cost | What Foundry handles |
 |---|---|---|---|---|
 | Momentum | Sword God | `sg-momentum` | 1 Tp | Melee damage bonus that grows with techniques known and hits landed |
-| Burst | Sword God | `sg-burst` | 2 Tp | Spends the points only. Choose Advantage in the attack roll window |
-| Refined Strike | Sword God | `sg-refined-strike` | 2 Tp | Spends the points only. Type `1d10` in the damage roll window’s Situational Bonus box |
+| Burst | Sword God | `sg-burst` | 2 Tp | Advantage on the next melee weapon attack roll |
+| Refined Strike | Sword God | `sg-refined-strike` | 2 Tp | Adds 1d10 to the next melee weapon damage roll. Use it after the hit, before rolling damage |
 | Lasting Strike | Sword God | `sg-lasting-strike` | 3 Tp | Strength saving throw for the target, against the Martial Forms DC. On a failure, add a Minor injury with the + next to the target’s Injuries |
 | Desperation | North God | `ng-desperation` | 1 Tp | Marker effect only |
 | Sword Throwing | North God | `ng-sword-throwing` | 1 Tp | Spends the points only. Roll the weapon’s attack as usual. The range is 30/60 ft, with disadvantage beyond 30 ft |
 | Quick Draw | Outlaw | `ol-quick-draw` | 1 Tp | Initiative bonus equal to Outlaw techniques known, for 1 minute |
-| Point Blank | Outlaw | `ol-point-blank` | 2 Tp | Advantage on ranged weapon attacks until the current turn ends |
+| Point Blank | Outlaw | `ol-point-blank` | 2 Tp | Advantage on the next ranged weapon attack roll |
 | Combat Roll | Outlaw | `ol-combat-roll` | 2 Tp | Resistance to all damage until the character takes damage or the turn ends |
 
 ## Effect changes in use
@@ -60,6 +60,8 @@ Only the schools in the Schools table above have a prefix and techniques in the 
 | Momentum | `system.rolls.damage.mwak.bonus` | Add | `@flags.technique-points.momentumHits` |
 | Combat Roll | `system.traits.dr.value` | Add | `ALL` |
 | Quick Draw | `system.attributes.init.roll.bonus` | Add | `@flags.technique-points.known.ol` |
+| Burst | `system.rolls.attack.mwak.mode` | Add | `1` |
+| Refined Strike | `system.rolls.damage.mwak.bonus` | Add | `1d10` |
 | Point Blank | `system.rolls.attack.rwak.mode` | Add | `1` |
 
 Leave Replacement on No Change for every change. Any other setting freezes the value when the effect is applied.
@@ -69,7 +71,9 @@ Leave Replacement on No Change for every change. Any other setting freezes the v
 | Technique | Expiry Event | Ends when |
 |---|---|---|
 | Combat Roll | Damage Taken or Turn End | The character takes damage, the current turn ends, or the combat ends |
-| Point Blank | Damage Taken or Turn End | The character takes damage, the current turn ends, or the combat ends |
+| Burst | After Its Next Roll | The character rolls a melee weapon attack, hit or miss |
+| Refined Strike | After Its Next Roll | The character rolls melee weapon damage |
+| Point Blank | After Its Next Roll | The character rolls a ranged weapon attack, hit or miss |
 
 ## Saving throws in use
 

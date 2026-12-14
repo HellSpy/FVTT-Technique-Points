@@ -76,6 +76,19 @@ The damage is worked out before the effect is removed, so a resistance granted b
 
 Damage that is reduced to 0 does not remove the effect, and neither does healing. A disabled effect is left alone. Removal at the end of a turn or combat needs a Gamemaster to be connected.
 
+## Ending an effect after its next roll
+
+The module also adds an Expiry Event named **After Its Next Roll**. An effect that uses it is removed right after the first roll it changes:
+
+- a change to `system.rolls.attack` ends it after the character's next attack roll, hit or miss
+- a change to `system.rolls.damage` ends it after the character's next damage roll
+
+A change for one kind of attack, such as `system.rolls.damage.mwak.bonus`, waits for a roll of that kind, so a ranged attack leaves a melee bonus in place. An effect that changes neither ends after the character's next attack or damage roll.
+
+The effect is not removed by time, by the end of a turn or by the end of a combat. If the roll never comes, delete the effect by hand. A disabled effect is left alone.
+
+Refined Strike uses it: hit with a melee weapon, use Refined Strike, then roll damage, and the 1d10 is already in the roll. Burst and Point Blank use it for advantage on a single attack roll.
+
 ## Injuries
 
 Character and NPC sheets list lingering injuries in the sidebar: above Favorites on a character, below the other sections on an NPC. Each injury has a severity (Minor, Moderate or Severe) and a body part.

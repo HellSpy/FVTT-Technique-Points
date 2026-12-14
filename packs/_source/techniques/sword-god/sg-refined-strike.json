@@ -15,7 +15,7 @@
         "activation": {
           "type": "special",
           "override": false,
-          "condition": "when you roll damage with a melee weapon"
+          "condition": "when you hit with a melee weapon, before you roll damage"
         },
         "behaviors": [],
         "consumption": {
@@ -42,7 +42,16 @@
           "concentration": false,
           "override": false
         },
-        "effects": [],
+        "effects": [
+          {
+            "_id": "XdzwtiisHoiyLIAb",
+            "uuid": null,
+            "level": {
+              "min": null,
+              "max": null
+            }
+          }
+        ],
         "flags": {},
         "range": {
           "units": "self",
@@ -115,7 +124,63 @@
       "subtype": ""
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Refined Strike",
+      "img": "modules/technique-points/icons/techniques/refined_strike.webp",
+      "system": {
+        "origin": {
+          "item": "Compendium.technique-points.techniques.Item.xwtJWJp1PgvpB4To",
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "message": null
+        },
+        "changes": [
+          {
+            "key": "system.rolls.damage.mwak.bonus",
+            "type": "add",
+            "value": "1d10",
+            "phase": "initial",
+            "_id": "AIwDSNkvNBu9M2K9",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "transfer": false,
+      "_id": "XdzwtiisHoiyLIAb",
+      "type": "base",
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "rounds",
+        "expiry": "nextRoll",
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 2,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.5"
+      },
+      "_key": "!items.effects!xwtJWJp1PgvpB4To.XdzwtiisHoiyLIAb"
+    }
+  ],
   "sort": 0,
   "ownership": {
     "default": 0

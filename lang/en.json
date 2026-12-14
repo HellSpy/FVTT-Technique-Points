@@ -3,7 +3,8 @@
     "Configure": "Configure {name}",
     "Edit": "Change {name}",
     "Expiry": {
-      "DamageOrTurnEnd": "Damage Taken or Turn End"
+      "DamageOrTurnEnd": "Damage Taken or Turn End",
+      "NextRoll": "After Its Next Roll"
     },
     "Injuries": {
       "Title": "Injuries",

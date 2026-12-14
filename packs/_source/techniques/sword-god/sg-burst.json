@@ -42,7 +42,16 @@
           "concentration": false,
           "override": false
         },
-        "effects": [],
+        "effects": [
+          {
+            "_id": "LHHxHSGblVqiKyEl",
+            "uuid": null,
+            "level": {
+              "min": null,
+              "max": null
+            }
+          }
+        ],
         "flags": {},
         "range": {
           "units": "self",
@@ -115,7 +124,63 @@
       "subtype": ""
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Burst",
+      "img": "modules/technique-points/icons/techniques/burst.webp",
+      "system": {
+        "origin": {
+          "item": "Compendium.technique-points.techniques.Item.m3bDQ1q8rO4Dz3tf",
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "message": null
+        },
+        "changes": [
+          {
+            "key": "system.rolls.attack.mwak.mode",
+            "type": "add",
+            "value": "1",
+            "phase": "initial",
+            "_id": "KGodKUId2E5Ki1ME",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "transfer": false,
+      "_id": "LHHxHSGblVqiKyEl",
+      "type": "base",
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "rounds",
+        "expiry": "nextRoll",
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 2,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.5"
+      },
+      "_key": "!items.effects!m3bDQ1q8rO4Dz3tf.LHHxHSGblVqiKyEl"
+    }
+  ],
   "sort": 0,
   "ownership": {
     "default": 0

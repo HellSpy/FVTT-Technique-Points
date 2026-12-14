@@ -1,5 +1,6 @@
 import "./roll-data.mjs";
 import "./damage-expiry.mjs";
+import "./roll-expiry.mjs";
 import "./injuries/sheet.mjs";
 import "./injuries/prompts.mjs";
 

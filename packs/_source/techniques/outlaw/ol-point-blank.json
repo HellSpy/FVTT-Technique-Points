@@ -162,7 +162,7 @@
       "duration": {
         "value": null,
         "units": "rounds",
-        "expiry": "damageOrTurnEnd",
+        "expiry": "nextRoll",
         "expired": false
       },
       "description": "",
