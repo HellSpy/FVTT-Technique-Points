@@ -96,7 +96,8 @@ test("finds the item by identifier", () => {
 
 test("loading the module sets up the effect endings, critical hits and injury prompts", () => {
   for ( const name of ["dnd5e.damageActor", "combatTurnChange", "deleteCombat", "dnd5e.rollAttackV2", "createActiveEffect",
-    "updateActiveEffect", "dnd5e.postBuildAttackRollConfig", "dnd5e.preRollDamageV2", "dnd5e.applyDamage", "createChatMessage"] ) {
+    "updateActiveEffect", "dnd5e.postBuildAttackRollConfig", "dnd5e.preRollDamageV2", "dnd5e.applyDamage", "createChatMessage",
+    "dnd5e.canEnchant", "dnd5e.preApplyEnchantment"] ) {
     assert.equal(typeof hooks[name], "function", name);
   }
 });

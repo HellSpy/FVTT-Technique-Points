@@ -1,0 +1,139 @@
+{
+  "folder": "T8X4GAdwvI34nJDD",
+  "name": "Captor's Edge",
+  "type": "feat",
+  "_id": "NCc9avdjRUsLxdxf",
+  "img": "icons/creatures/magical/spirit-fear-energy-pink.webp",
+  "system": {
+    "activities": {
+      "vxO9mC1mogR9fLfL": {
+        "type": "save",
+        "name": "Captor's Edge",
+        "_id": "vxO9mC1mogR9fLfL",
+        "img": "",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "override": false,
+          "condition": "when you have a creature grappled"
+        },
+        "behaviors": [],
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "2",
+              "target": "technique-points",
+              "scaling": {}
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "expiry": null,
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "stationary": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": "creature",
+            "special": "the hostage's allies"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "damage": {
+          "parts": [],
+          "onSave": "half"
+        },
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "8 + @prof + max(@abilities.str.mod, @abilities.dex.mod)"
+          }
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p>Cost: 2 Tp</p><p>When you have a creature grappled by you, you can use a bonus action to threaten them, granting yourself advantage on all melee attacks on the hostage's allies on your turn and the allies need to make a wisdom saving throw. On a failure, you can either prevent them from coming within 30 ft of you or goad them into using all their movement to get within 5 ft of you.</p>",
+      "chat": "<p>You threaten the creature you're grappling. This turn, you have advantage on melee attacks against its allies. Each ally makes a Wisdom saving throw. On a failure, you either keep it from coming within 30 ft of you, or goad it into using all its movement to get within 5 ft of you.</p>"
+    },
+    "identifier": "ng-captors-edge",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.5"
+  },
+  "_key": "!items!NCc9avdjRUsLxdxf"
+}

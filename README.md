@@ -30,7 +30,7 @@ The Techniques compendium holds Technique Points and the techniques, in a folder
 | Folder | Techniques |
 |---|---|
 | Sword God | Burst, Lasting Strike, Momentum, Refined Strike |
-| North God | Desperation, Sword Throwing |
+| North God | Captor's Edge, Desperation, Sword Throwing, Unbound, Versatile Armaments, Weightless Attacks |
 | Outlaw | Combat Roll, Point Blank, Quick Draw |
 | Deadeye | Focus, Marksman |
 
@@ -116,6 +116,24 @@ Closing the window takes neither. The question only comes from the Damage button
 ## Ending an effect when incapacitated
 
 An effect with the flag `flags.technique-points.endsWhenIncapacitated` set to `true` is removed when the character gets the Incapacitated condition, or a condition that includes it: Paralyzed, Petrified, Stunned or Unconscious. Focus uses it. Foundry's effect sheet does not show flags, so set it in the effect's data.
+
+## Melee weapon proficiency
+
+An active effect with this change makes the character proficient with every simple melee, martial melee and improvised weapon while it lasts. Versatile Armaments uses it.
+
+| Attribute Key | Type | Value |
+|---|---|---|
+| `flags.technique-points.meleeProficiency` | Override | `true` |
+
+A weapon set to a fixed proficiency on its sheet keeps that setting. Ranged weapons are not affected.
+
+## Finesse or Light
+
+Weightless Attacks uses an Enchant activity. After using it, the player drags the melee weapon they are wielding from their sheet onto the drop area of the chat card. For 1 minute that weapon gains the Finesse property, so the attack roll dialog offers Dexterity. A weapon that already has Finesse gains the Light property instead. A weapon with the Heavy or Special property is refused with a message.
+
+The enchantment ends by itself after 1 minute. To end it early, click the undo icon next to the weapon on the chat card, or delete the enchantment from the weapon's Effects tab.
+
+An enchantment of another technique does the same when it adds `fin` to `system.properties` and carries the flag `flags.technique-points.finesseOrLight` set to `true`.
 
 ## Injuries
 

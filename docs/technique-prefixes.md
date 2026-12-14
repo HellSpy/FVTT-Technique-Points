@@ -49,6 +49,10 @@ Only the schools in the Schools table above have a prefix and techniques in the 
 | Lasting Strike | Sword God | `sg-lasting-strike` | 3 Tp | Strength saving throw for the target, against the Martial Forms DC. On a failure, the Gamemaster gets a card to add a Minor injury |
 | Desperation | North God | `ng-desperation` | 1 Tp | Marker effect only |
 | Sword Throwing | North God | `ng-sword-throwing` | 1 Tp | Spends the points only. Roll the weapon’s attack as usual. The range is 30/60 ft, with disadvantage beyond 30 ft |
+| Weightless Attacks | North God | `ng-weightless-attacks` | 1 Tp | The weapon dropped on the card gains Finesse for 1 minute, or Light if it already has Finesse. Heavy and special weapons are refused |
+| Versatile Armaments | North God | `ng-versatile-armaments` | 1 Tp | Proficiency with every melee weapon and improvised weapon for 1 minute |
+| Unbound | North God | `ng-unbound` | 1 Tp | Marker effect for 1 minute. dnd5e gives no attack penalty for Restrained, so there is nothing to cancel |
+| Captor's Edge | North God | `ng-captors-edge` | 2 Tp | Wisdom saving throw for the hostage’s allies, against the Martial Forms DC. The player picks Advantage against them, and the Gamemaster runs a failure |
 | Quick Draw | Outlaw | `ol-quick-draw` | 1 Tp | Initiative bonus equal to Outlaw techniques known, for 1 minute |
 | Point Blank | Outlaw | `ol-point-blank` | 2 Tp | Advantage on the next ranged weapon attack roll this turn |
 | Combat Roll | Outlaw | `ol-combat-roll` | 2 Tp | Resistance to all damage until the character takes damage or the turn ends |
@@ -69,6 +73,8 @@ Only the schools in the Schools table above have a prefix and techniques in the 
 | Marksman | `system.rolls.attack.rwak.mode` | Add | `1` |
 | Focus | `flags.technique-points.critRange.rwak` | Override | `1 + floor(max(@flags.technique-points.known.de - 1, 0) / 2)` |
 | Focus | `flags.technique-points.critChoice.rwak` | Override | `true` |
+| Weightless Attacks | `system.properties` | Add | `fin` |
+| Versatile Armaments | `flags.technique-points.meleeProficiency` | Override | `true` |
 
 Leave Replacement on No Change for every change. Any other setting freezes the value when the effect is applied.
 
@@ -81,6 +87,14 @@ Leave Replacement on No Change for every change. Any other setting freezes the v
 | Refined Strike | Next Roll or Turn End | The character rolls melee weapon damage, the current turn ends, or the combat ends |
 | Point Blank | Next Roll or Turn End | The character rolls a ranged weapon attack, hit or miss, the current turn ends, or the combat ends |
 | Marksman | Next Roll or Turn End | The character rolls a ranged weapon attack, hit or miss, the current turn ends, or the combat ends |
+
+## Enchantments that pick Finesse or Light
+
+| Technique |
+|---|
+| Weightless Attacks |
+
+These enchantments carry the flag `flags.technique-points.finesseOrLight` set to `true`. Their change adds `fin` to the weapon’s properties, and the module turns it into `lgt` when the weapon already has Finesse. The module also refuses a weapon with the Heavy or Special property. Foundry’s effect sheet does not show flags, so set it in the technique’s JSON.
 
 ## Effects that end when incapacitated
 
@@ -95,6 +109,7 @@ These effects carry the flag `flags.technique-points.endsWhenIncapacitated` set 
 | Technique | Saving Throw | DC |
 |---|---|---|
 | Lasting Strike | Strength | Martial Forms |
+| Captor's Edge | Wisdom | Martial Forms |
 
 On the save activity, set DC Calculation to Custom Formula and put the formula of the school’s form, from the Forms table, in DC Formula.
 
@@ -121,7 +136,9 @@ Each technique has one Use activity that spends its cost from the pool:
 - Consumption Amount: the cost in Tp
 - Consumption Target: `technique-points`
 
-A technique with an effect also sets Targeting to Self on its activity’s Targeting tab. dnd5e only shows the effect’s Apply button to a player when the activity targets Self. Keep its range at Self too: the module hides the repeated Self tag that range Self and target Self would show.
+Weightless Attacks uses an Enchant activity instead of a Use activity. Its effect is an enchantment that the player puts on a weapon by dropping the weapon on the chat card, so its Targeting stays empty. The activity only accepts simple and martial melee weapons.
+
+Any other technique with an effect sets Targeting to Self on its activity’s Targeting tab. dnd5e only shows the effect’s Apply button to a player when the activity targets Self. Keep its range at Self too: the module hides the repeated Self tag that range Self and target Self would show.
 
 ## Where the techniques are kept
 

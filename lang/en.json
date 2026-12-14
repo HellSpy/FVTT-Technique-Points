@@ -98,6 +98,9 @@
         "minor": "5 minor injuries without recuperating. This can become a permanent injury.",
         "moderate": "3 moderate injuries without recuperating. This can become a permanent injury."
       }
+    },
+    "FinesseOrLight": {
+      "Barred": "{item} is a heavy or special weapon, so it cannot gain finesse or light."
     }
   }
 }

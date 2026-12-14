@@ -5,6 +5,8 @@ import "./incapacitated-expiry.mjs";
 import "./crit-range.mjs";
 import "./crit-choice.mjs";
 import "./usage-tags.mjs";
+import "./finesse-or-light.mjs";
+import "./melee-proficiency.mjs";
 import "./injuries/sheet.mjs";
 import "./injuries/prompts.mjs";
 

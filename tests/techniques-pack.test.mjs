@@ -98,9 +98,10 @@ test("each technique's effects are stored with it and applied by its activity", 
 test("a technique with an effect targets self, so its player can apply the effect", () => {
   for ( const { doc } of techniques ) {
     const [activity] = Object.values(doc.system.activities);
-    const expected = effectsOf(doc).length ? "self" : activity.target.affects.type;
+    const applied = effectsOf(doc).length && (activity.type !== "enchant");
+    const expected = applied ? "self" : activity.target.affects.type;
     assert.equal(activity.target.affects.type, expected, doc.system.identifier);
-    if ( effectsOf(doc).length ) assert.equal(activity.range.units, "self", doc.system.identifier);
+    if ( applied ) assert.equal(activity.range.units, "self", doc.system.identifier);
   }
   assert.ok(techniques.some(({ doc }) => effectsOf(doc).length));
 });
@@ -235,4 +236,33 @@ test("every technique marked as causing injuries is named in the docs", () => {
   const marked = techniques.filter(({ doc }) => doc.system.properties?.includes("causesInjury")).map(({ doc }) => doc.name).sort();
   assert.ok(marked.length > 0);
   assert.deepEqual(marked, named);
+});
+
+test("an enchant technique only holds enchantments and only takes melee weapons", () => {
+  const enchanters = techniques.filter(({ doc }) => Object.values(doc.system.activities)[0].type === "enchant");
+  assert.ok(enchanters.length > 0);
+  for ( const { doc } of enchanters ) {
+    const [activity] = Object.values(doc.system.activities);
+    assert.ok(effectsOf(doc).length > 0, doc.name);
+    for ( const effect of effectsOf(doc) ) assert.equal(effect.type, "enchantment", doc.name);
+    assert.equal(activity.restrictions.type, "weapon", doc.name);
+    assert.deepEqual([...activity.restrictions.categories].sort(), ["martialM", "simpleM"], doc.name);
+    assert.equal(activity.target.affects.type, "", doc.name);
+  }
+  for ( const { doc } of techniques.filter(file => !enchanters.includes(file)) ) {
+    for ( const effect of effectsOf(doc) ) assert.equal(effect.type, "base", doc.name);
+  }
+});
+
+test("every enchantment that picks finesse or light is listed in the docs and adds finesse", () => {
+  const documented = rows("Enchantments that pick Finesse or Light").map(([technique]) => technique)
+    .filter(technique => technique !== "Technique").sort();
+  const flagged = techniques.filter(({ doc }) => effectsOf(doc).some(effect => effect.flags?.["technique-points"]?.finesseOrLight === true));
+  for ( const { doc } of flagged ) {
+    for ( const effect of effectsOf(doc) ) {
+      assert.deepEqual(effect.system.changes.map(({ key, type, value }) => [key, type, value]), [["system.properties", "add", "fin"]], doc.name);
+    }
+  }
+  assert.ok(documented.length > 0);
+  assert.deepEqual(flagged.map(({ doc }) => doc.name).sort(), documented);
 });
