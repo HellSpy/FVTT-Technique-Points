@@ -25,6 +25,8 @@ const listed = Object.fromEntries([...docs.matchAll(/^\| [^|]+ \| [^|]+ \| `([a-
 
 const cost = doc => doc.system.description.value.match(/Cost: (\d+) Tp/)?.[1];
 const effectsOf = doc => doc.effects ?? [];
+const ridersOf = doc => Object.values(doc.system.activities ?? {}).flatMap(activity => activity.effects)
+  .flatMap(effect => effect.riders?.effect ?? []);
 const images = items.flatMap(({ doc }) => [doc.img, ...effectsOf(doc).map(effect => effect.img),
   ...Object.values(doc.system.activities ?? {}).map(activity => activity.img)]).filter(Boolean);
 
@@ -84,10 +86,11 @@ test("each technique's effects are stored with it and applied by its activity", 
   for ( const { doc } of techniques ) {
     const identifier = doc.system.identifier;
     const [activity] = Object.values(doc.system.activities);
-    assert.deepEqual(activity.effects.map(effect => effect._id), effectsOf(doc).map(effect => effect._id), identifier);
+    assert.deepEqual([...activity.effects.map(effect => effect._id), ...ridersOf(doc)], effectsOf(doc).map(effect => effect._id), identifier);
+    assert.deepEqual(doc.flags?.dnd5e?.riders?.effect ?? [], ridersOf(doc), identifier);
     for ( const effect of effectsOf(doc) ) {
       assert.equal(effect._key, `!items.effects!${doc._id}.${effect._id}`, identifier);
-      assert.equal(effect.transfer, false, identifier);
+      assert.equal(effect.transfer, ridersOf(doc).includes(effect._id), identifier);
       assert.equal(effect.img, doc.img, identifier);
       assert.equal(effect.system.origin.item, `Compendium.${moduleId}.techniques.Item.${doc._id}`, identifier);
       for ( const change of effect.system.changes ) assert.equal(change.replacement, "", `${identifier} ${change.key}`);
@@ -238,13 +241,15 @@ test("every technique marked as causing injuries is named in the docs", () => {
   assert.deepEqual(marked, named);
 });
 
-test("an enchant technique only holds enchantments and only takes melee weapons", () => {
+test("an enchant technique holds enchantments and their timers, and only takes melee weapons", () => {
   const enchanters = techniques.filter(({ doc }) => Object.values(doc.system.activities)[0].type === "enchant");
   assert.ok(enchanters.length > 0);
   for ( const { doc } of enchanters ) {
     const [activity] = Object.values(doc.system.activities);
-    assert.ok(effectsOf(doc).length > 0, doc.name);
-    for ( const effect of effectsOf(doc) ) assert.equal(effect.type, "enchantment", doc.name);
+    assert.ok(activity.effects.length > 0, doc.name);
+    for ( const effect of effectsOf(doc) ) {
+      assert.equal(effect.type, ridersOf(doc).includes(effect._id) ? "base" : "enchantment", doc.name);
+    }
     assert.equal(activity.restrictions.type, "weapon", doc.name);
     assert.deepEqual([...activity.restrictions.categories].sort(), ["martialM", "simpleM"], doc.name);
     assert.equal(activity.target.affects.type, "", doc.name);
@@ -259,10 +264,35 @@ test("every enchantment that picks finesse or light is listed in the docs and ad
     .filter(technique => technique !== "Technique").sort();
   const flagged = techniques.filter(({ doc }) => effectsOf(doc).some(effect => effect.flags?.["technique-points"]?.finesseOrLight === true));
   for ( const { doc } of flagged ) {
-    for ( const effect of effectsOf(doc) ) {
+    for ( const effect of effectsOf(doc).filter(effect => effect.flags?.["technique-points"]?.finesseOrLight === true) ) {
       assert.deepEqual(effect.system.changes.map(({ key, type, value }) => [key, type, value]), [["system.properties", "add", "fin"]], doc.name);
     }
   }
   assert.ok(documented.length > 0);
   assert.deepEqual(flagged.map(({ doc }) => doc.name).sort(), documented);
+});
+
+test("every technique effect changes something, so Foundry shows its name over the token", () => {
+  for ( const { doc } of techniques ) {
+    for ( const effect of effectsOf(doc) ) assert.ok(effect.system.changes.length > 0, `${doc.name} ${effect._id}`);
+  }
+});
+
+test("every enchantment has a timer that rides on it and lasts as long, listed in the docs", () => {
+  const documented = rows("Enchantment timers").map(([technique]) => technique).filter(technique => technique !== "Technique").sort();
+  const enchanters = techniques.filter(({ doc }) => effectsOf(doc).some(effect => effect.type === "enchantment"));
+  for ( const { doc } of enchanters ) {
+    for ( const profile of Object.values(doc.system.activities)[0].effects ) {
+      const enchantment = effectsOf(doc).find(effect => effect._id === profile._id);
+      const timers = profile.riders.effect.map(id => effectsOf(doc).find(effect => effect._id === id));
+      assert.equal(timers.length, 1, doc.name);
+      assert.equal(timers[0].flags?.["technique-points"]?.enchantmentTimer, true, doc.name);
+      assert.equal(timers[0].name, enchantment.name, doc.name);
+      assert.deepEqual(timers[0].duration, enchantment.duration, doc.name);
+    }
+  }
+  const timed = techniques.filter(({ doc }) => effectsOf(doc).some(effect => effect.flags?.["technique-points"]?.enchantmentTimer === true));
+  assert.ok(documented.length > 0);
+  assert.deepEqual(timed.map(({ doc }) => doc.name).sort(), documented);
+  assert.deepEqual(enchanters.map(({ doc }) => doc.name).sort(), documented);
 });

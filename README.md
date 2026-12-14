@@ -131,7 +131,7 @@ A weapon set to a fixed proficiency on its sheet keeps that setting. Ranged weap
 
 Weightless Attacks uses an Enchant activity. After using it, the player drags the melee weapon they are wielding from their sheet onto the drop area of the chat card. For 1 minute that weapon gains the Finesse property, so the attack roll dialog offers Dexterity. A weapon that already has Finesse gains the Light property instead. A weapon with the Heavy or Special property is refused with a message.
 
-The enchantment ends by itself after 1 minute. To end it early, click the undo icon next to the weapon on the chat card, or delete the enchantment from the weapon's Effects tab.
+While the enchantment lasts, Weightless Attacks shows on the character's Effects tab and token with the time left, as long as the weapon is equipped. The enchantment ends by itself after 1 minute. To end it early, click the undo icon next to the weapon on the chat card, or delete the enchantment from the weapon's Effects tab.
 
 An enchantment of another technique does the same when it adds `fin` to `system.properties` and carries the flag `flags.technique-points.finesseOrLight` set to `true`.
 

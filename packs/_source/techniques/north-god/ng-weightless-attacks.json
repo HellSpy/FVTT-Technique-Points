@@ -50,7 +50,9 @@
             "level": {},
             "riders": {
               "activity": [],
-              "effect": [],
+              "effect": [
+                "8olp26R9VzLKB24F"
+              ],
               "item": []
             }
           }
@@ -192,13 +194,80 @@
         "systemVersion": "6.0.5"
       },
       "_key": "!items.effects!P8we3RIy3cRurohJ.FCaYGAxqC7cBE7W5"
+    },
+    {
+      "name": "Weightless Attacks",
+      "img": "modules/technique-points/icons/techniques/weightless_attacks.webp",
+      "system": {
+        "origin": {
+          "item": "Compendium.technique-points.techniques.Item.P8we3RIy3cRurohJ",
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "message": null
+        },
+        "changes": [
+          {
+            "key": "flags.technique-points.weightlessAttacks",
+            "type": "override",
+            "value": "true",
+            "phase": "initial",
+            "_id": "ADNHLk3CcCT4iQ3l",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "transfer": true,
+      "_id": "8olp26R9VzLKB24F",
+      "type": "base",
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": 1,
+        "units": "minutes",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 2,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "technique-points": {
+          "enchantmentTimer": true
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.5"
+      },
+      "_key": "!items.effects!P8we3RIy3cRurohJ.8olp26R9VzLKB24F"
     }
   ],
   "sort": 0,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "effect": [
+          "8olp26R9VzLKB24F"
+        ]
+      }
+    }
+  },
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dnd5e",

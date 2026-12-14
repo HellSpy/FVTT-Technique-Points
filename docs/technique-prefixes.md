@@ -47,9 +47,9 @@ Only the schools in the Schools table above have a prefix and techniques in the 
 | Burst | Sword God | `sg-burst` | 2 Tp | Advantage on the next melee weapon attack roll this turn |
 | Refined Strike | Sword God | `sg-refined-strike` | 2 Tp | Adds 1d10 to the next melee weapon damage roll this turn. Use it after the hit, before rolling damage |
 | Lasting Strike | Sword God | `sg-lasting-strike` | 3 Tp | Strength saving throw for the target, against the Martial Forms DC. On a failure, the Gamemaster gets a card to add a Minor injury |
-| Desperation | North God | `ng-desperation` | 1 Tp | Marker effect only |
+| Desperation | North God | `ng-desperation` | 1 Tp | Marker effect for 1 minute |
 | Sword Throwing | North God | `ng-sword-throwing` | 1 Tp | Spends the points only. Roll the weapon’s attack as usual. The range is 30/60 ft, with disadvantage beyond 30 ft |
-| Weightless Attacks | North God | `ng-weightless-attacks` | 1 Tp | The weapon dropped on the card gains Finesse for 1 minute, or Light if it already has Finesse. Heavy and special weapons are refused |
+| Weightless Attacks | North God | `ng-weightless-attacks` | 1 Tp | The weapon dropped on the card gains Finesse for 1 minute, or Light if it already has Finesse. Heavy and special weapons are refused. A timer shows it on the character’s Effects tab and token |
 | Versatile Armaments | North God | `ng-versatile-armaments` | 1 Tp | Proficiency with every melee weapon and improvised weapon for 1 minute |
 | Unbound | North God | `ng-unbound` | 1 Tp | Marker effect for 1 minute. dnd5e gives no attack penalty for Restrained, so there is nothing to cancel |
 | Captor's Edge | North God | `ng-captors-edge` | 2 Tp | Wisdom saving throw for the hostage’s allies, against the Martial Forms DC. The player picks Advantage against them, and the Gamemaster runs a failure |
@@ -75,8 +75,13 @@ Only the schools in the Schools table above have a prefix and techniques in the 
 | Focus | `flags.technique-points.critChoice.rwak` | Override | `true` |
 | Weightless Attacks | `system.properties` | Add | `fin` |
 | Versatile Armaments | `flags.technique-points.meleeProficiency` | Override | `true` |
+| Desperation | `flags.technique-points.desperation` | Override | `true` |
+| Unbound | `flags.technique-points.unbound` | Override | `true` |
+| Weightless Attacks | `flags.technique-points.weightlessAttacks` | Override | `true` |
 
 Leave Replacement on No Change for every change. Any other setting freezes the value when the effect is applied.
+
+Every technique effect needs at least one change: Foundry only shows an effect’s name over the token when the effect changes something. An effect that only marks the character, like Desperation, Unbound or the Weightless Attacks timer, sets a flag named after itself.
 
 ## Effect durations in use
 
@@ -95,6 +100,16 @@ Leave Replacement on No Change for every change. Any other setting freezes the v
 | Weightless Attacks |
 
 These enchantments carry the flag `flags.technique-points.finesseOrLight` set to `true`. Their change adds `fin` to the weapon’s properties, and the module turns it into `lgt` when the weapon already has Finesse. The module also refuses a weapon with the Heavy or Special property. Foundry’s effect sheet does not show flags, so set it in the technique’s JSON.
+
+## Enchantment timers
+
+| Technique |
+|---|
+| Weightless Attacks |
+
+An enchantment sits on the weapon, so the character’s Effects tab and token do not show it. Each of these techniques has a second effect, a timer, with the same name, image and duration as the enchantment. dnd5e adds the timer to the weapon with the enchantment and removes it with the enchantment. The timer applies to the character, so it shows on the Effects tab and token with the time left.
+
+To add a timer, turn on Apply Effect to Actor on the second effect, and pick it in Additional Effects, under Attached, on the enchantment in the activity’s Effects tab. Give it the flag `flags.technique-points.enchantmentTimer` set to `true`: the module then starts its clock with the enchantment’s. Without the flag, dnd5e leaves the timer’s clock unstarted, and its time left never goes down. Foundry’s effect sheet does not show flags, so set it in the technique’s JSON.
 
 ## Effects that end when incapacitated
 

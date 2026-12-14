@@ -135,7 +135,18 @@
           "effect": null,
           "message": null
         },
-        "changes": [],
+        "changes": [
+          {
+            "key": "flags.technique-points.desperation",
+            "type": "override",
+            "value": "true",
+            "phase": "initial",
+            "_id": "ZXFFdMv4PyY6Og6a",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
         "conditions": "{}",
         "magical": false,
         "rider": {

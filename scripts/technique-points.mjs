@@ -7,6 +7,7 @@ import "./crit-choice.mjs";
 import "./usage-tags.mjs";
 import "./finesse-or-light.mjs";
 import "./melee-proficiency.mjs";
+import "./enchantment-timer.mjs";
 import "./injuries/sheet.mjs";
 import "./injuries/prompts.mjs";
 

@@ -134,7 +134,18 @@
           "effect": null,
           "message": null
         },
-        "changes": [],
+        "changes": [
+          {
+            "key": "flags.technique-points.unbound",
+            "type": "override",
+            "value": "true",
+            "phase": "initial",
+            "_id": "j6evf67j27pIS2HR",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
         "conditions": "{}",
         "magical": false,
         "rider": {
