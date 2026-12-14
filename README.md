@@ -27,7 +27,7 @@ The Techniques compendium holds Technique Points and the techniques, in a folder
 
 | Folder | Techniques |
 |---|---|
-| Sword God | Burst, Momentum, Refined Strike |
+| Sword God | Burst, Lasting Strike, Momentum, Refined Strike |
 | North God | Desperation |
 | Outlaw | Combat Roll, Point Blank, Quick Draw |
 

@@ -162,3 +162,41 @@ test("every effect with an expiry event is listed in the docs with that event", 
   assert.ok(documented.length > 0);
   assert.deepEqual(used, documented);
 });
+
+const ABILITIES = { str: "Strength", dex: "Dexterity", con: "Constitution", int: "Intelligence", wis: "Wisdom", cha: "Charisma" };
+const section = heading => docs.split(`\n## ${heading}\n`)[1].split("\n## ")[0];
+const rows = heading => section(heading).split("\n").filter(line => /^\| /.test(line))
+  .map(line => line.trim().replace(/^\||\|$/g, "").split("|").map(cell => cell.trim()))
+  .filter(([first]) => !/^-+$/.test(first));
+const forms = Object.fromEntries(rows("Forms").filter(([form, , formula]) => formula?.startsWith("`"))
+  .map(([form, , formula]) => [form, formula.replaceAll("`", "")]));
+const formOf = Object.fromEntries(rows("Forms").filter(([, form]) => form in forms));
+const schoolOf = doc => schools[doc.system.identifier.split("-")[0]];
+const saves = techniques.flatMap(({ doc }) => Object.values(doc.system.activities)
+  .filter(activity => activity.type === "save").map(activity => ({ doc, save: activity.save })));
+
+test("every form has a DC formula, and every school in the compendium has a form", () => {
+  assert.deepEqual(Object.keys(forms).sort(), ["Arcane Forms", "Martial Forms", "Sacred Arts"]);
+  for ( const [form, formula] of Object.entries(forms) ) {
+    assert.match(formula, /^8 \+ @prof \+ max\(@abilities\.(str|dex|con|int|wis|cha)\.mod(, @abilities\.(str|dex|con|int|wis|cha)\.mod)+\)$/, form);
+  }
+  for ( const school of Object.values(schools) ) assert.ok(formOf[school], school);
+});
+
+test("every technique DC comes from the form of its school", () => {
+  assert.ok(saves.length > 0);
+  for ( const { doc, save } of saves ) {
+    assert.deepEqual(save.dc, { calculation: "", formula: forms[formOf[schoolOf(doc)]] }, doc.name);
+  }
+});
+
+test("every saving throw a technique forces is listed in the docs with its form", () => {
+  const documented = rows("Saving throws in use").filter(([technique]) => technique !== "Technique")
+    .map(row => row.join(" | ")).sort();
+  const used = saves.map(({ doc, save }) => {
+    assert.ok(save.ability.length > 0, doc.name);
+    assert.ok(save.ability.every(ability => ability in ABILITIES), doc.name);
+    return `${doc.name} | ${save.ability.map(ability => ABILITIES[ability]).join(" or ")} | ${formOf[schoolOf(doc)]}`;
+  }).sort();
+  assert.deepEqual(used, documented);
+});

@@ -12,6 +12,32 @@ Every technique's identifier starts with its school's prefix, then a hyphen, the
 
 The pool of points itself is the feature with the identifier `technique-points`. It is not a technique.
 
+## Forms
+
+Every school belongs to a form. When a technique needs a DC, its form sets the DC.
+
+| Form | DC | Formula in Foundry |
+|---|---|---|
+| Martial Forms | 8 + proficiency bonus + Strength or Dexterity modifier, whichever is higher | `8 + @prof + max(@abilities.str.mod, @abilities.dex.mod)` |
+| Arcane Forms | 8 + proficiency bonus + Intelligence, Wisdom or Charisma modifier, whichever is highest | `8 + @prof + max(@abilities.int.mod, @abilities.wis.mod, @abilities.cha.mod)` |
+| Sacred Arts | 8 + proficiency bonus + Intelligence, Wisdom or Charisma modifier, whichever is highest | `8 + @prof + max(@abilities.int.mod, @abilities.wis.mod, @abilities.cha.mod)` |
+
+| School | Form | Kind |
+|---|---|---|
+| Sword God | Martial Forms | Sword |
+| Water God | Martial Forms | Sword |
+| North God | Martial Forms | Sword |
+| Lantern God | Martial Forms | Sword. Custom to this campaign: the old fighting style of the Aethelmere miners |
+| Deadeye | Martial Forms | Bow |
+| Outlaw | Martial Forms | Bow |
+| Arcane Archer | Martial Forms | Bow |
+| Spellweaver | Arcane Forms | |
+| Spellbreaker | Arcane Forms | |
+| Speaker Magic | Sacred Arts | |
+| Sage Arts | Sacred Arts | |
+
+Only the schools in the Schools table above have a prefix and techniques in the compendium so far.
+
 ## Techniques
 
 | Technique | School | Identifier | Cost | What Foundry handles |
@@ -19,6 +45,7 @@ The pool of points itself is the feature with the identifier `technique-points`.
 | Momentum | Sword God | `sg-momentum` | 1 Tp | Melee damage bonus that grows with techniques known and hits landed |
 | Burst | Sword God | `sg-burst` | 2 Tp | Spends the points only. Choose Advantage in the attack roll window |
 | Refined Strike | Sword God | `sg-refined-strike` | 2 Tp | Spends the points only. Type `1d10` in the damage roll window’s Situational Bonus box |
+| Lasting Strike | Sword God | `sg-lasting-strike` | 3 Tp | Strength saving throw for the target, against the Martial Forms DC. On a failure, add a Minor injury with the + next to the target’s Injuries |
 | Desperation | North God | `ng-desperation` | 1 Tp | Marker effect only |
 | Quick Draw | Outlaw | `ol-quick-draw` | 1 Tp | Initiative bonus equal to Outlaw techniques known, for 1 minute |
 | Point Blank | Outlaw | `ol-point-blank` | 2 Tp | Advantage on ranged weapon attacks until the current turn ends |
@@ -42,6 +69,14 @@ Leave Replacement on No Change for every change. Any other setting freezes the v
 |---|---|---|
 | Combat Roll | Damage Taken or Turn End | The character takes damage, the current turn ends, or the combat ends |
 | Point Blank | Damage Taken or Turn End | The character takes damage, the current turn ends, or the combat ends |
+
+## Saving throws in use
+
+| Technique | Saving Throw | DC |
+|---|---|---|
+| Lasting Strike | Strength | Martial Forms |
+
+On the save activity, set DC Calculation to Custom Formula and put the formula of the school’s form, from the Forms table, in DC Formula.
 
 ## Causing injuries
 
