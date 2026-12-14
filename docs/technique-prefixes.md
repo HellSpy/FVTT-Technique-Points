@@ -53,6 +53,10 @@ Only the schools in the Schools table above have a prefix and techniques in the 
 | Versatile Armaments | North God | `ng-versatile-armaments` | 1 Tp | Proficiency with every melee weapon and improvised weapon for 1 minute |
 | Unbound | North God | `ng-unbound` | 1 Tp | Marker effect for 1 minute. dnd5e gives no attack penalty for Restrained, so there is nothing to cancel |
 | Captor's Edge | North God | `ng-captors-edge` | 2 Tp | Wisdom saving throw for the hostage’s allies, against the Martial Forms DC. The player picks Advantage against them, and the Gamemaster runs a failure |
+| Unfair Diversion | North God | `ng-unfair-diversion` | 3 Tp | Constitution saving throw for a creature within 5 ft, against the Martial Forms DC. On a failure, the Gamemaster applies Blinded from the card for 1 round |
+| Beast Step | North God | `ng-beast-step` | 3 Tp | For 1 round: +10 ft walking speed, half cover, no slowing from difficult terrain, and no speed penalty from injuries |
+| Outmaneuver | North God | `ng-outmaneuver` | 3 Tp | Marker effect until the end of the turn. Used as a reaction, it spends the points only, and the Gamemaster treats the grapple, shove or restrain as failed |
+| Environmental Escape | North God | `ng-environmental-escape` | 3 Tp | Spends the points only. The Gamemaster gives three-quarters cover (+5 instead of +2) for that attack or save, or runs the bluff |
 | Quick Draw | Outlaw | `ol-quick-draw` | 1 Tp | Initiative bonus equal to Outlaw techniques known, for 1 minute |
 | Point Blank | Outlaw | `ol-point-blank` | 2 Tp | Advantage on the next ranged weapon attack roll this turn |
 | Combat Roll | Outlaw | `ol-combat-roll` | 2 Tp | Resistance to all damage until the character takes damage or the turn ends |
@@ -78,10 +82,14 @@ Only the schools in the Schools table above have a prefix and techniques in the 
 | Desperation | `flags.technique-points.desperation` | Override | `true` |
 | Unbound | `flags.technique-points.unbound` | Override | `true` |
 | Weightless Attacks | `flags.technique-points.weightlessAttacks` | Override | `true` |
+| Beast Step | `system.attributes.movement.speeds.walk` | Add | `10` |
+| Beast Step | `system.attributes.movement.ignoredDifficultTerrain` | Add | `all` |
+| Beast Step | `flags.technique-points.ignoreInjurySpeed` | Override | `true` |
+| Outmaneuver | `flags.technique-points.outmaneuver` | Override | `true` |
 
 Leave Replacement on No Change for every change. Any other setting freezes the value when the effect is applied.
 
-Every technique effect needs at least one change: Foundry only shows an effect’s name over the token when the effect changes something. An effect that only marks the character, like Desperation, Unbound or the Weightless Attacks timer, sets a flag named after itself.
+Every technique effect needs at least one change or status: Foundry only shows an effect’s name over the token when the effect changes something. An effect that only marks the character, like Desperation, Unbound or the Weightless Attacks timer, sets a flag named after itself.
 
 ## Effect durations in use
 
@@ -92,6 +100,16 @@ Every technique effect needs at least one change: Foundry only shows an effect�
 | Refined Strike | Next Roll or Turn End | The character rolls melee weapon damage, the current turn ends, or the combat ends |
 | Point Blank | Next Roll or Turn End | The character rolls a ranged weapon attack, hit or miss, the current turn ends, or the combat ends |
 | Marksman | Next Roll or Turn End | The character rolls a ranged weapon attack, hit or miss, the current turn ends, or the combat ends |
+| Outmaneuver | Turn End | The character’s turn ends. Outside combat, any passing of time ends it |
+
+## Statuses in use
+
+| Technique | Status | ID |
+|---|---|---|
+| Unfair Diversion | Blinded | `blinded` |
+| Beast Step | Half Cover | `coverHalf` |
+
+Pick these in Status Conditions on the effect’s sheet. A status counts as a change, so Foundry shows the effect’s name over the token. Half Cover adds 2 to AC and Dexterity saving throws. dnd5e only marks Blinded: players pick advantage or disadvantage on the rolls themselves.
 
 ## Enchantments that pick Finesse or Light
 
@@ -125,8 +143,22 @@ These effects carry the flag `flags.technique-points.endsWhenIncapacitated` set 
 |---|---|---|
 | Lasting Strike | Strength | Martial Forms |
 | Captor's Edge | Wisdom | Martial Forms |
+| Unfair Diversion | Constitution | Martial Forms |
 
 On the save activity, set DC Calculation to Custom Formula and put the formula of the school’s form, from the Forms table, in DC Formula.
+
+A save technique with an effect, like Unfair Diversion, targets a creature, and its effect only applies on a failed save. The Gamemaster applies it from the card to the creatures that failed.
+
+## Prerequisites
+
+| Technique | Prerequisite |
+|---|---|
+| Unfair Diversion | 5th Level, 2 Level 1 North God Techniques known |
+| Beast Step | 5th Level, 2 Level 1 North God Techniques known |
+| Outmaneuver | 5th Level, 2 Level 1 North God Techniques known |
+| Environmental Escape | 5th Level, 2 Level 1 North God Techniques known |
+
+A technique without a prerequisite is a level 1 technique. For one with a prerequisite, put the text in Requirements and the level in Required Level on the Details tab, and start its description with `Prerequisite:` and that text, before the cost. dnd5e only checks the level when a feature is picked while levelling up, so the Gamemaster checks it when dragging a technique onto a sheet.
 
 ## Causing injuries
 

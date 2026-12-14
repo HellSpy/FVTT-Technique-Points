@@ -101,12 +101,22 @@ test("each technique's effects are stored with it and applied by its activity", 
 test("a technique with an effect targets self, so its player can apply the effect", () => {
   for ( const { doc } of techniques ) {
     const [activity] = Object.values(doc.system.activities);
-    const applied = effectsOf(doc).length && (activity.type !== "enchant");
+    const applied = effectsOf(doc).length && !["enchant", "save"].includes(activity.type);
     const expected = applied ? "self" : activity.target.affects.type;
     assert.equal(activity.target.affects.type, expected, doc.system.identifier);
     if ( applied ) assert.equal(activity.range.units, "self", doc.system.identifier);
   }
   assert.ok(techniques.some(({ doc }) => effectsOf(doc).length));
+});
+
+test("a save technique's effect lands on the creatures it targets, and only on a failed save", () => {
+  const savers = techniques.filter(({ doc }) => effectsOf(doc).length && (Object.values(doc.system.activities)[0].type === "save"));
+  assert.ok(savers.length > 0);
+  for ( const { doc } of savers ) {
+    const [activity] = Object.values(doc.system.activities);
+    assert.equal(activity.target.affects.type, "creature", doc.name);
+    for ( const profile of activity.effects ) assert.equal(profile.onSave, false, doc.name);
+  }
 });
 
 test("nothing is left from the world the techniques came from", () => {
@@ -166,7 +176,8 @@ test("every effect change is listed in the docs, and every listed change is in u
 
 test("every effect with an expiry event is listed in the docs with that event", () => {
   const lang = JSON.parse(fs.readFileSync(new URL("lang/en.json", root), "utf8"));
-  const label = expiry => lang.TECHNIQUEPOINTS.Expiry[expiry[0].toUpperCase() + expiry.slice(1)] ?? expiry;
+  const core = { turnStart: "Turn Start", turnEnd: "Turn End", roundStart: "Round Start", roundEnd: "Round End" };
+  const label = expiry => lang.TECHNIQUEPOINTS.Expiry[expiry[0].toUpperCase() + expiry.slice(1)] ?? core[expiry] ?? expiry;
   const section = docs.split("\n## Effect durations in use\n")[1].split("\n## ")[0];
   const documented = [...section.matchAll(/^\| ([^|]+?) \| ([^|]+?) \| [^|]+ \|$/gm)]
     .filter(([, technique]) => technique !== "Technique")
@@ -272,10 +283,38 @@ test("every enchantment that picks finesse or light is listed in the docs and ad
   assert.deepEqual(flagged.map(({ doc }) => doc.name).sort(), documented);
 });
 
-test("every technique effect changes something, so Foundry shows its name over the token", () => {
+test("every technique effect changes something or sets a status, so Foundry shows its name over the token", () => {
   for ( const { doc } of techniques ) {
-    for ( const effect of effectsOf(doc) ) assert.ok(effect.system.changes.length > 0, `${doc.name} ${effect._id}`);
+    for ( const effect of effectsOf(doc) ) {
+      assert.ok(effect.system.changes.length + (effect.statuses?.length ?? 0) > 0, `${doc.name} ${effect._id}`);
+    }
   }
+});
+
+test("every status a technique effect sets is listed in the docs", () => {
+  const STATUSES = { blinded: "Blinded", coverHalf: "Half Cover" };
+  const documented = rows("Statuses in use").filter(([technique]) => technique !== "Technique").map(row => row.join(" | ")).sort();
+  const used = techniques.flatMap(({ doc }) => effectsOf(doc).flatMap(effect => (effect.statuses ?? [])
+    .map(status => `${doc.name} | ${STATUSES[status] ?? status} | \`${status}\``))).sort();
+  assert.ok(documented.length > 0);
+  assert.deepEqual(used, documented);
+});
+
+test("every prerequisite is set as a level, shown in the description, and listed in the docs", () => {
+  const ordinal = level => `${level}${{ 1: "st", 2: "nd", 3: "rd" }[level] ?? "th"}`;
+  const documented = rows("Prerequisites").filter(([technique]) => technique !== "Technique").map(row => row.join(" | ")).sort();
+  const required = techniques.filter(({ doc }) => doc.system.requirements || doc.system.prerequisites.level);
+  for ( const { doc } of required ) {
+    const { level } = doc.system.prerequisites;
+    assert.ok(Number.isInteger(level), doc.name);
+    assert.ok(doc.system.requirements.startsWith(`${ordinal(level)} Level`), doc.name);
+    assert.ok(doc.system.description.value.startsWith(`<p>Prerequisite: ${doc.system.requirements}</p><p>Cost: `), doc.name);
+  }
+  for ( const { doc } of techniques.filter(file => !required.includes(file)) ) {
+    assert.doesNotMatch(doc.system.description.value, /Prerequisite/, doc.name);
+  }
+  assert.ok(documented.length > 0);
+  assert.deepEqual(required.map(({ doc }) => `${doc.name} | ${doc.system.requirements}`).sort(), documented);
 });
 
 test("every enchantment has a timer that rides on it and lasts as long, listed in the docs", () => {

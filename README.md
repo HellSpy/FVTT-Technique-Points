@@ -30,7 +30,7 @@ The Techniques compendium holds Technique Points and the techniques, in a folder
 | Folder | Techniques |
 |---|---|
 | Sword God | Burst, Lasting Strike, Momentum, Refined Strike |
-| North God | Captor's Edge, Desperation, Sword Throwing, Unbound, Versatile Armaments, Weightless Attacks |
+| North God | Beast Step, Captor's Edge, Desperation, Environmental Escape, Outmaneuver, Sword Throwing, Unbound, Unfair Diversion, Versatile Armaments, Weightless Attacks |
 | Outlaw | Combat Roll, Point Blank, Quick Draw |
 | Deadeye | Focus, Marksman |
 
@@ -160,6 +160,14 @@ For an NPC with unlinked tokens, open the sheet from a token to injure only that
 Players see the injuries on the sheets they can open but cannot add them. A sheet without injuries shows no Injuries heading to players.
 
 The module stores the injury on the effect as the flag `flags.technique-points.injury`, with `severity`, `part` and `permanent`.
+
+## Ignoring injury speed
+
+An active effect with this change makes the character ignore what their injuries do to their speed while it lasts: every change an injury makes under `system.attributes.movement` is skipped, such as Limp's −5 ft. Beast Step uses it.
+
+| Attribute Key | Type | Value |
+|---|---|---|
+| `flags.technique-points.ignoreInjurySpeed` | Override | `true` |
 
 ## Injury prompts
 

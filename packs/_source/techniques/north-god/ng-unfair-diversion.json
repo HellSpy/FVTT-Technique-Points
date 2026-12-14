@@ -1,0 +1,195 @@
+{
+  "folder": "T8X4GAdwvI34nJDD",
+  "name": "Unfair Diversion",
+  "type": "feat",
+  "_id": "NM37kU2bNJTF0kNc",
+  "img": "modules/technique-points/icons/techniques/unfair_diversion.webp",
+  "system": {
+    "activities": {
+      "WMrpkqw1Uyj5xj1F": {
+        "type": "save",
+        "name": "Unfair Diversion",
+        "_id": "WMrpkqw1Uyj5xj1F",
+        "img": "",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "override": false,
+          "condition": ""
+        },
+        "behaviors": [],
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "3",
+              "target": "technique-points",
+              "scaling": {}
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "round",
+          "expiry": null,
+          "concentration": false,
+          "override": false,
+          "value": "1"
+        },
+        "effects": [
+          {
+            "_id": "PRpziFKtWj5Usc47",
+            "uuid": null,
+            "level": {},
+            "onSave": false
+          }
+        ],
+        "flags": {},
+        "range": {
+          "units": "ft",
+          "value": "5",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "stationary": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "1",
+            "type": "creature",
+            "special": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "damage": {
+          "parts": [],
+          "onSave": "half"
+        },
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "8 + @prof + max(@abilities.str.mod, @abilities.dex.mod)"
+          }
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p>Prerequisite: 5th Level, 2 Level 1 North God Techniques known</p><p>Cost: 3 Tp</p><p>As a bonus action, you can throw dirt, sand, or something else into your opponent's eyes if they are within 5 ft of you. The target makes a constitution saving throw. On a failure, they are blinded for 1 round.</p>",
+      "chat": "<p>You throw dirt, sand or something else into the eyes of a creature within 5 ft. It makes a Constitution saving throw. On a failure, it is blinded for 1 round.</p>"
+    },
+    "identifier": "ng-unfair-diversion",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 5
+    },
+    "properties": [],
+    "requirements": "5th Level, 2 Level 1 North God Techniques known",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Unfair Diversion",
+      "img": "modules/technique-points/icons/techniques/unfair_diversion.webp",
+      "system": {
+        "origin": {
+          "item": "Compendium.technique-points.techniques.Item.NM37kU2bNJTF0kNc",
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "message": null
+        },
+        "changes": [],
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "transfer": false,
+      "_id": "PRpziFKtWj5Usc47",
+      "type": "base",
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": 1,
+        "units": "rounds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [
+        "blinded"
+      ],
+      "showIcon": 2,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.5"
+      },
+      "_key": "!items.effects!NM37kU2bNJTF0kNc.PRpziFKtWj5Usc47"
+    }
+  ],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.5"
+  },
+  "_key": "!items!NM37kU2bNJTF0kNc"
+}

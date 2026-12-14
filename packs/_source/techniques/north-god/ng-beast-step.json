@@ -1,0 +1,215 @@
+{
+  "folder": "T8X4GAdwvI34nJDD",
+  "name": "Beast Step",
+  "type": "feat",
+  "_id": "LqZ6oXSbKCfWXw3G",
+  "img": "modules/technique-points/icons/techniques/beast_step.webp",
+  "system": {
+    "activities": {
+      "KQAQDuCvVdiUnvao": {
+        "type": "utility",
+        "name": "Beast Step",
+        "_id": "KQAQDuCvVdiUnvao",
+        "img": "",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "override": false,
+          "condition": "on your turn"
+        },
+        "behaviors": [],
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "3",
+              "target": "technique-points",
+              "scaling": {}
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "round",
+          "expiry": null,
+          "concentration": false,
+          "override": false,
+          "value": "1"
+        },
+        "effects": [
+          {
+            "_id": "O6cOzp0AiY6iuJwH",
+            "uuid": null,
+            "level": {}
+          }
+        ],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "stationary": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": "self"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p>Prerequisite: 5th Level, 2 Level 1 North God Techniques known</p><p>Cost: 3 Tp</p><p>You can use a bonus action on your turn to run on all fours and carry your melee weapon in your mouth as long as it doesn't have the heavy property.</p><p>For 1 round you are not affected by difficult terrain and your walking movement speed increases by 10 feet. Additionally, you gain half cover and ignore all restrictions on your movement speed that are caused by injuries.</p><p>You can use this technique even if you only have 3 limbs to run on. You cannot run on a limb that is wielding a shield.</p>",
+      "chat": "<p>You run on all fours, carrying a melee weapon without the heavy property in your mouth. For 1 round, difficult terrain doesn't slow you, your walking speed increases by 10 ft, you have half cover, and injuries don't reduce your speed.</p>"
+    },
+    "identifier": "ng-beast-step",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 5
+    },
+    "properties": [],
+    "requirements": "5th Level, 2 Level 1 North God Techniques known",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Beast Step",
+      "img": "modules/technique-points/icons/techniques/beast_step.webp",
+      "system": {
+        "origin": {
+          "item": "Compendium.technique-points.techniques.Item.LqZ6oXSbKCfWXw3G",
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "message": null
+        },
+        "changes": [
+          {
+            "key": "system.attributes.movement.speeds.walk",
+            "type": "add",
+            "value": "10",
+            "phase": "initial",
+            "_id": "vbLN0lH7epYdQDWT",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "system.attributes.movement.ignoredDifficultTerrain",
+            "type": "add",
+            "value": "all",
+            "phase": "initial",
+            "_id": "nN2SxAD0gUMVUwXY",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "flags.technique-points.ignoreInjurySpeed",
+            "type": "override",
+            "value": "true",
+            "phase": "initial",
+            "_id": "b3vBI7xERzXDGpfA",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "transfer": false,
+      "_id": "O6cOzp0AiY6iuJwH",
+      "type": "base",
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": 1,
+        "units": "rounds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [
+        "coverHalf"
+      ],
+      "showIcon": 2,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.5"
+      },
+      "_key": "!items.effects!LqZ6oXSbKCfWXw3G.O6cOzp0AiY6iuJwH"
+    }
+  ],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.5"
+  },
+  "_key": "!items!LqZ6oXSbKCfWXw3G"
+}

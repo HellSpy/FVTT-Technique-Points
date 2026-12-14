@@ -1,0 +1,130 @@
+{
+  "folder": "T8X4GAdwvI34nJDD",
+  "name": "Environmental Escape",
+  "type": "feat",
+  "_id": "mqd6MyBlVYuheHui",
+  "img": "modules/technique-points/icons/techniques/environmental_escape.webp",
+  "system": {
+    "activities": {
+      "uP1qNuLssWSZCLHm": {
+        "type": "utility",
+        "name": "Environmental Escape",
+        "_id": "uP1qNuLssWSZCLHm",
+        "img": "",
+        "sort": 0,
+        "activation": {
+          "type": "reaction",
+          "override": false,
+          "condition": "when an attack would hit you or you would fail a Dexterity save while you have half cover, or when you take damage"
+        },
+        "behaviors": [],
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "3",
+              "target": "technique-points",
+              "scaling": {}
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "expiry": null,
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "stationary": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p>Prerequisite: 5th Level, 2 Level 1 North God Techniques known</p><p>Cost: 3 Tp</p><p>When you are about to get hit with an attack or fail a dex save while you are benefitting from half-cover, you can use a reaction to change it to 3/4 cover for that attack or save.</p><p>Alternatively, when you take damage, you can use a reaction to pretend to fall unconscious. Creatures believe that you are unconscious until you move or take an action. If you take damage while pretending to be unconscious, you must make a constitution saving throw or creatures will realize that you are still conscious.</p>",
+      "chat": "<p>While you have half cover, turn it into three-quarters cover against an attack that would hit you or a Dexterity saving throw you would fail. Or, when you take damage, pretend to fall unconscious: creatures believe it until you move or take an action. If you take damage while pretending, make a Constitution saving throw or they realize you are conscious.</p>"
+    },
+    "identifier": "ng-environmental-escape",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 5
+    },
+    "properties": [],
+    "requirements": "5th Level, 2 Level 1 North God Techniques known",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.5"
+  },
+  "_key": "!items!mqd6MyBlVYuheHui"
+}

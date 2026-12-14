@@ -10,6 +10,7 @@ import "./melee-proficiency.mjs";
 import "./enchantment-timer.mjs";
 import "./injuries/sheet.mjs";
 import "./injuries/prompts.mjs";
+import "./injuries/ignore-speed.mjs";
 
 const MODULE_ID = "technique-points";
 const ITEM_IDENTIFIER = "technique-points";
