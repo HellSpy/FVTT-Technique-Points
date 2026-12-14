@@ -136,18 +136,7 @@
           "effect": null,
           "message": null
         },
-        "changes": [
-          {
-            "key": "system.rolls.attack.rwak.mode",
-            "type": "add",
-            "value": "1",
-            "phase": "initial",
-            "_id": "pxBrRqj2NPAI2FHN",
-            "conditions": "{}",
-            "replacement": "",
-            "priority": null
-          }
-        ],
+        "changes": [],
         "conditions": "{}",
         "magical": false,
         "rider": {
@@ -172,7 +161,11 @@
       "showIcon": 2,
       "folder": null,
       "sort": 0,
-      "flags": {},
+      "flags": {
+        "technique-points": {
+          "endsAfterRoll": "attack.rwak"
+        }
+      },
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dnd5e",

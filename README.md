@@ -91,9 +91,11 @@ The module also adds an Expiry Event named **Next Roll or Turn End**. An effect 
 
 A change to `system.rolls.attack` ends it after the next attack roll, hit or miss, and a change to `system.rolls.damage` after the next damage roll. A change for one kind of attack, such as `system.rolls.damage.mwak.bonus`, waits for a roll of that kind, so a ranged attack leaves a melee bonus in place. An effect that changes neither ends after the character's next attack or damage roll.
 
+To end an effect after a roll it does not change, set the flag `flags.technique-points.endsAfterRoll` on the effect to `attack` or `damage`, optionally followed by `.mwak`, `.rwak`, `.msak` or `.rsak`, such as `attack.rwak`. The flag takes the place of the changes in deciding which roll ends the effect. Foundry's effect sheet does not show flags, so set it in the effect's data.
+
 Taking damage does not remove it. Outside combat there is no turn to end, so the effect stays until the roll. A disabled effect is left alone. Removal at the end of a turn or combat needs a Gamemaster to be connected.
 
-Refined Strike uses it: hit with a melee weapon, use Refined Strike, then roll damage, and the 1d10 is already in the roll. Burst and Point Blank use it for advantage on a single attack roll.
+Refined Strike uses it: hit with a melee weapon, use Refined Strike, then roll damage, and the 1d10 is already in the roll. Burst, Point Blank and Marksman use it with the flag as a reminder. They do not give advantage: the player picks Advantage in the attack roll dialog, and the effect is removed after that attack.
 
 ## Critical hits
 

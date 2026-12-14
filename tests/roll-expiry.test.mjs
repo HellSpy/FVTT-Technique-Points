@@ -9,15 +9,18 @@ globalThis.Hooks = {
 };
 globalThis.game = { userId: "me", user: { isActiveGM: true } };
 
-const { NEXT_ROLL, registerNextRoll, rollsChanged, endsAfter, endAfterRoll } = await import("../scripts/roll-expiry.mjs");
+const { NEXT_ROLL, registerNextRoll, rollsChanged, rollNamed, endsAfter, endAfterRoll } = await import("../scripts/roll-expiry.mjs");
 const { TURN_END_EXPIRIES, endOnDamage, endForCombat } = await import("../scripts/damage-expiry.mjs");
 
 const REFINED = "system.rolls.damage.mwak.bonus";
-const BURST = "system.rolls.attack.mwak.mode";
-const POINT_BLANK = "system.rolls.attack.rwak.mode";
+const MELEE_ATTACK = "system.rolls.attack.mwak.bonus";
+const RANGED_ATTACK = "system.rolls.attack.rwak.bonus";
+const BURST = { roll: "attack.mwak" };
+const POINT_BLANK = { roll: "attack.rwak" };
 
-function makeEffect(id, keys = [], { expiry = NEXT_ROLL, active = true } = {}) {
-  return { id, active, duration: { expiry }, system: { changes: keys.map(key => ({ key, type: "add", value: "1" })) } };
+function makeEffect(id, keys = [], { expiry = NEXT_ROLL, active = true, roll } = {}) {
+  const flags = roll === undefined ? {} : { "technique-points": { endsAfterRoll: roll } };
+  return { id, active, duration: { expiry }, flags, system: { changes: keys.map(key => ({ key, type: "add", value: "1" })) } };
 }
 
 function makeActor(effects, { owner = true, name = "Hero" } = {}) {
@@ -82,12 +85,12 @@ test("the event's label is in the language file", () => {
 });
 
 test("finds the attack and damage rolls an effect changes", () => {
-  assert.deepEqual(rollsChanged(makeEffect("a", [REFINED, BURST, "system.rolls.attack.bonus", "system.traits.dr.value"])), [
+  assert.deepEqual(rollsChanged(makeEffect("a", [REFINED, MELEE_ATTACK, "system.rolls.attack.bonus", "system.traits.dr.value"])), [
     { kind: "damage", actionType: "mwak" },
     { kind: "attack", actionType: "mwak" },
     { kind: "attack", actionType: null }
   ]);
-  assert.deepEqual(rollsChanged({ changes: [{ key: POINT_BLANK }] }), [{ kind: "attack", actionType: "rwak" }]);
+  assert.deepEqual(rollsChanged({ changes: [{ key: RANGED_ATTACK }] }), [{ kind: "attack", actionType: "rwak" }]);
   for ( const key of ["system.rolls.ability.save.bonus", "system.rolls.damage.mwak", "system.rolls.attack.thrown.bonus", "", undefined] ) {
     assert.deepEqual(rollsChanged(makeEffect("a", [key])), [], String(key));
   }
@@ -100,14 +103,63 @@ test("an effect ends only after a roll it changes", () => {
   assert.equal(endsAfter(refined, "damage", "rwak"), false);
   assert.equal(endsAfter(refined, "attack", "mwak"), false);
 
-  const burst = makeEffect("b", [BURST]);
-  assert.equal(endsAfter(burst, "attack", "mwak"), true);
-  assert.equal(endsAfter(burst, "attack", "rwak"), false);
-  assert.equal(endsAfter(burst, "damage", "mwak"), false);
+  const melee = makeEffect("b", [MELEE_ATTACK]);
+  assert.equal(endsAfter(melee, "attack", "mwak"), true);
+  assert.equal(endsAfter(melee, "attack", "rwak"), false);
+  assert.equal(endsAfter(melee, "damage", "mwak"), false);
 
   const anyAttack = makeEffect("c", ["system.rolls.attack.bonus"]);
   for ( const actionType of ["mwak", "rsak", null] ) assert.equal(endsAfter(anyAttack, "attack", actionType), true);
   assert.equal(endsAfter(anyAttack, "damage", "mwak"), false);
+});
+
+test("a flag names the roll that ends an effect", () => {
+  assert.deepEqual(rollNamed(makeEffect("a", [], { roll: "attack.rwak" })), [{ kind: "attack", actionType: "rwak" }]);
+  assert.deepEqual(rollNamed(makeEffect("a", [], { roll: "damage" })), [{ kind: "damage", actionType: null }]);
+  for ( const roll of ["", "attack.thrown", "save", "attack.rwak.bonus", true, 1, null, ["attack"]] ) {
+    assert.deepEqual(rollNamed(makeEffect("a", [], { roll })), [], String(roll));
+  }
+  assert.deepEqual(rollNamed({}), []);
+
+  const ranged = makeEffect("b", [], { roll: "attack.rwak" });
+  assert.equal(endsAfter(ranged, "attack", "rwak"), true);
+  assert.equal(endsAfter(ranged, "attack", "mwak"), false);
+  assert.equal(endsAfter(ranged, "damage", "rwak"), false);
+
+  const anyDamage = makeEffect("c", [], { roll: "damage" });
+  for ( const actionType of ["mwak", "rsak", null] ) assert.equal(endsAfter(anyDamage, "damage", actionType), true);
+  assert.equal(endsAfter(anyDamage, "attack", "mwak"), false);
+});
+
+test("the flag wins over the rolls an effect changes", () => {
+  const effect = makeEffect("a", [REFINED], { roll: "attack.mwak" });
+  assert.equal(endsAfter(effect, "attack", "mwak"), true);
+  assert.equal(endsAfter(effect, "damage", "mwak"), false);
+
+  const unreadable = makeEffect("b", [REFINED], { roll: "nonsense" });
+  assert.equal(endsAfter(unreadable, "damage", "mwak"), true);
+  assert.equal(endsAfter(unreadable, "attack", "mwak"), false);
+});
+
+test("burst, point blank and marksman end after their own attack roll", async () => {
+  const technique = (file, id) => {
+    const [effect] = JSON.parse(readFileSync(new URL(`../packs/_source/techniques/${file}.json`, import.meta.url), "utf8")).effects;
+    return { ...effect, id, active: true };
+  };
+  const effects = () => [
+    technique("sword-god/sg-burst", "burst"),
+    technique("outlaw/ol-point-blank", "point-blank"),
+    technique("deadeye/de-marksman", "marksman")
+  ];
+  const sword = makeActor(effects());
+  await endAfterRoll("damage", damageRolls("oneHanded"), { subject: makeActivity(sword) });
+  await endAfterRoll("attack", attackRolls("oneHanded"), { subject: makeActivity(sword) });
+  assert.deepEqual(sword.deleted, [["ActiveEffect", ["burst"]]]);
+
+  const bow = makeActor(effects());
+  await endAfterRoll("damage", damageRolls(undefined), { subject: makeActivity(bow, "rwak") });
+  await endAfterRoll("attack", attackRolls(undefined), { subject: makeActivity(bow, "rwak") });
+  assert.deepEqual(bow.deleted, [["ActiveEffect", ["point-blank", "marksman"]]]);
 });
 
 test("an effect that changes no roll ends after any attack or damage roll", () => {
@@ -120,7 +172,7 @@ test("an effect that changes no roll ends after any attack or damage roll", () =
 test("a melee damage roll ends refined strike and leaves the rest", async () => {
   const actor = makeActor([
     makeEffect("refined", [REFINED]),
-    makeEffect("burst", [BURST]),
+    makeEffect("burst", [], BURST),
     makeEffect("ranged", ["system.rolls.damage.rwak.bonus"]),
     makeEffect("momentum", [REFINED], { expiry: "damageOrTurnEnd" }),
     makeEffect("timed", [REFINED], { expiry: null }),
@@ -133,7 +185,7 @@ test("a melee damage roll ends refined strike and leaves the rest", async () => 
 });
 
 test("a melee attack roll ends burst, hit or miss, and leaves point blank", async () => {
-  const actor = makeActor([makeEffect("burst", [BURST]), makeEffect("point-blank", [POINT_BLANK]), makeEffect("refined", [REFINED])]);
+  const actor = makeActor([makeEffect("burst", [], BURST), makeEffect("point-blank", [], POINT_BLANK), makeEffect("refined", [REFINED])]);
   const activity = makeActivity(actor);
   await endAfterRoll("attack", attackRolls("twoHanded"), { subject: activity });
   assert.deepEqual(actor.deleted, [["ActiveEffect", ["burst"]]]);
@@ -141,11 +193,11 @@ test("a melee attack roll ends burst, hit or miss, and leaves point blank", asyn
 });
 
 test("the attack mode decides the kind of attack", async () => {
-  const thrown = makeActor([makeEffect("burst", [BURST]), makeEffect("point-blank", [POINT_BLANK])]);
+  const thrown = makeActor([makeEffect("burst", [], BURST), makeEffect("point-blank", [], POINT_BLANK)]);
   await endAfterRoll("attack", attackRolls("thrown"), { subject: makeActivity(thrown) });
   assert.deepEqual(thrown.deleted, [["ActiveEffect", ["point-blank"]]]);
 
-  const bow = makeActor([makeEffect("burst", [BURST]), makeEffect("point-blank", [POINT_BLANK])]);
+  const bow = makeActor([makeEffect("burst", [], BURST), makeEffect("point-blank", [], POINT_BLANK)]);
   await endAfterRoll("attack", attackRolls(undefined), { subject: makeActivity(bow, "rwak") });
   assert.deepEqual(bow.deleted, [["ActiveEffect", ["point-blank"]]]);
 
@@ -167,7 +219,7 @@ test("inactive effects are left alone", async () => {
 });
 
 test("nothing is deleted when no effect ends", () => {
-  const actor = makeActor([makeEffect("a", [BURST]), makeEffect("b", [REFINED], { expiry: "turnEnd" })]);
+  const actor = makeActor([makeEffect("a", [], BURST), makeEffect("b", [REFINED], { expiry: "turnEnd" })]);
   assert.equal(endAfterRoll("damage", damageRolls(""), { subject: makeActivity(actor) }), null);
   assert.equal(endAfterRoll("damage", damageRolls(""), { subject: makeActivity(makeActor([])) }), null);
   assert.equal(endAfterRoll("damage", damageRolls(""), { subject: makeActivity(makeActor(undefined)) }), null);
@@ -188,15 +240,15 @@ test("the end of a turn or combat ends the effects too", async () => {
   const actor = makeActor([
     makeEffect("refined", [REFINED]),
     makeEffect("combat-roll", ["system.traits.dr.value"], { expiry: "damageOrTurnEnd" }),
-    makeEffect("off", [BURST], { active: false }),
-    makeEffect("timed", [BURST], { expiry: null })
+    makeEffect("off", [], { ...BURST, active: false }),
+    makeEffect("timed", [], { ...BURST, expiry: null })
   ]);
   await Promise.all(endForCombat(makeCombat([actor])));
   assert.deepEqual(actor.deleted, [["ActiveEffect", ["refined", "combat-roll"]]]);
 });
 
 test("taking damage does not end the effects", () => {
-  const actor = makeActor([makeEffect("refined", [REFINED]), makeEffect("burst", [BURST])]);
+  const actor = makeActor([makeEffect("refined", [REFINED]), makeEffect("burst", [], BURST)]);
   assert.equal(endOnDamage(actor, "me"), null);
   assert.deepEqual(actor.deleted, []);
 });
@@ -222,7 +274,7 @@ test("the hooks are wired to dnd5e's attack and damage rolls", async () => {
   assert.equal(CONFIG.ActiveEffect.expiryEvents[NEXT_ROLL], "TECHNIQUEPOINTS.Expiry.NextRoll");
   assert.equal(CONFIG.ActiveEffect.documentClass.DURATIONLESS_EXPIRIES.has(NEXT_ROLL), true);
 
-  const attacker = makeActor([makeEffect("burst", [BURST]), makeEffect("refined", [REFINED])]);
+  const attacker = makeActor([makeEffect("burst", [], BURST), makeEffect("refined", [REFINED])]);
   assert.equal(hooks["dnd5e.rollAttackV2"](attackRolls(""), { subject: makeActivity(attacker), ammoUpdate: null }), undefined);
   assert.equal(hooks["dnd5e.rollAttackV2"](attackRolls(""), { subject: null, ammoUpdate: null }), undefined);
   await Promise.resolve();
@@ -234,9 +286,9 @@ test("the hooks are wired to dnd5e's attack and damage rolls", async () => {
   await Promise.resolve();
   assert.deepEqual(striker.deleted, [["ActiveEffect", ["refined"]]]);
 
-  const turn = makeActor([makeEffect("burst", [BURST])]);
+  const turn = makeActor([makeEffect("burst", [], BURST)]);
   assert.equal(hooks.combatTurnChange(makeCombat([turn]), {}, {}), undefined);
-  const ended = makeActor([makeEffect("point-blank", [POINT_BLANK])]);
+  const ended = makeActor([makeEffect("point-blank", [], POINT_BLANK)]);
   assert.equal(hooks.deleteCombat(makeCombat([ended]), {}, "me"), undefined);
   await Promise.resolve();
   assert.deepEqual(turn.deleted, [["ActiveEffect", ["burst"]]]);
