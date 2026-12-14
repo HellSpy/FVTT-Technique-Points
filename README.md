@@ -36,6 +36,8 @@ The Techniques compendium holds Technique Points and the techniques, in a folder
 
 Drag a technique onto a character to teach it. Using it spends its cost from Technique Points and applies its effect.
 
+A technique with an effect has range Self and targets Self, and dnd5e would show a Self tag for each. The module shows Self once on chat cards, tooltips and item sheets. This also applies to dnd5e's own features that use the same range and target, such as Rage and Second Wind.
+
 A technique on a character keeps the version it was given. To get a newer version after the module updates, delete the technique from the character and drag it in again.
 
 ## Using the bar

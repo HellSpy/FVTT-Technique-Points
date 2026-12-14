@@ -121,7 +121,7 @@ Each technique has one Use activity that spends its cost from the pool:
 - Consumption Amount: the cost in Tp
 - Consumption Target: `technique-points`
 
-A technique with an effect also sets Targeting to Self on its activity’s Targeting tab. dnd5e only shows the effect’s Apply button to a player when the activity targets Self.
+A technique with an effect also sets Targeting to Self on its activity’s Targeting tab. dnd5e only shows the effect’s Apply button to a player when the activity targets Self. Keep its range at Self too: the module hides the repeated Self tag that range Self and target Self would show.
 
 ## Where the techniques are kept
 
