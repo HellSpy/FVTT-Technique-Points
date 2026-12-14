@@ -151,6 +151,16 @@ test("an attacker whose effect marks its hits as injuring suggests a minor injur
   assert.equal(hit(makeTarget(), 1, makeMessage({ attackerFlags: { other: { causesInjury: 1 } } })), null);
 });
 
+test("a damage roll marked as injuring makes a critical hit a moderate injury", () => {
+  const marked = value => ({ ...makeMessage({ critical: true }), flags: { "technique-points": { causesInjury: value } } });
+  assert.deepEqual(hit(makeTarget(), 1, marked(true)),
+    { severity: "moderate", reasons: ["critical", "feature"], amount: 1, max: 20 });
+  for ( const value of [false, "true", 1, undefined] ) {
+    assert.deepEqual(hit(makeTarget(), 1, marked(value)).reasons, ["critical"], JSON.stringify(value));
+  }
+  assert.deepEqual(hit(makeTarget(), 1, { ...makeMessage(), flags: { other: { causesInjury: true } } }), null);
+});
+
 test("a message without an item or attacker is not a feature hit", () => {
   const bare = { rolls: [], getAssociatedItem: () => undefined, getAssociatedActor: () => undefined };
   assert.equal(hit(makeTarget(), 1, bare), null);

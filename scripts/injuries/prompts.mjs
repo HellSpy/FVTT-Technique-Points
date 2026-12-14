@@ -17,6 +17,7 @@ export function registerProperty(config) {
 }
 
 function causesInjury(message) {
+  if ( message?.flags?.[MODULE_ID]?.[PROPERTY] === true ) return true;
   if ( message?.getAssociatedItem?.()?.system?.properties?.has(PROPERTY) ) return true;
   const flag = message?.getAssociatedActor?.()?.flags?.[MODULE_ID]?.[PROPERTY];
   return !!flag && !["0", "false"].includes(String(flag).trim().toLowerCase());

@@ -1,5 +1,11 @@
 {
   "TECHNIQUEPOINTS": {
+    "CritChoice": {
+      "Title": "Critical Hit",
+      "Prompt": "Choose one for this damage roll, or close this window to take neither.",
+      "Max": "Max Weapon Dice",
+      "Injury": "Moderate Injury"
+    },
     "Configure": "Configure {name}",
     "Edit": "Change {name}",
     "Expiry": {

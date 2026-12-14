@@ -95,6 +95,16 @@ test("each technique's effects are stored with it and applied by its activity", 
   }
 });
 
+test("a technique with an effect targets self, so its player can apply the effect", () => {
+  for ( const { doc } of techniques ) {
+    const [activity] = Object.values(doc.system.activities);
+    const expected = effectsOf(doc).length ? "self" : activity.target.affects.type;
+    assert.equal(activity.target.affects.type, expected, doc.system.identifier);
+    if ( effectsOf(doc).length ) assert.equal(activity.range.units, "self", doc.system.identifier);
+  }
+  assert.ok(techniques.some(({ doc }) => effectsOf(doc).length));
+});
+
 test("nothing is left from the world the techniques came from", () => {
   for ( const { name, doc } of items ) {
     assert.deepEqual(doc.ownership, { default: 0 }, name);
@@ -199,4 +209,13 @@ test("every saving throw a technique forces is listed in the docs with its form"
     return `${doc.name} | ${save.ability.map(ability => ABILITIES[ability]).join(" or ")} | ${formOf[schoolOf(doc)]}`;
   }).sort();
   assert.deepEqual(used, documented);
+});
+
+test("every effect that ends when incapacitated is listed in the docs", () => {
+  const documented = rows("Effects that end when incapacitated").map(([technique]) => technique)
+    .filter(technique => technique !== "Technique").sort();
+  const flagged = techniques.filter(({ doc }) => effectsOf(doc)
+    .some(effect => effect.flags?.["technique-points"]?.endsWhenIncapacitated === true)).map(({ doc }) => doc.name).sort();
+  assert.ok(documented.length > 0);
+  assert.deepEqual(flagged, documented);
 });

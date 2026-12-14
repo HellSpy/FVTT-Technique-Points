@@ -53,6 +53,7 @@ Only the schools in the Schools table above have a prefix and techniques in the 
 | Point Blank | Outlaw | `ol-point-blank` | 2 Tp | Advantage on the next ranged weapon attack roll this turn |
 | Combat Roll | Outlaw | `ol-combat-roll` | 2 Tp | Resistance to all damage until the character takes damage or the turn ends |
 | Marksman | Deadeye | `de-marksman` | 2 Tp | Advantage on the next ranged weapon attack roll this turn |
+| Focus | Deadeye | `de-focus` | 1 Tp | For 1 minute: a bigger crit range on ranged weapon attacks, and on a crit with a proficient ranged weapon, a choice of max weapon dice or a Moderate injury when rolling damage. Ends early when the character is incapacitated |
 
 ## Effect changes in use
 
@@ -66,6 +67,8 @@ Only the schools in the Schools table above have a prefix and techniques in the 
 | Refined Strike | `system.rolls.damage.mwak.bonus` | Add | `1d10` |
 | Point Blank | `system.rolls.attack.rwak.mode` | Add | `1` |
 | Marksman | `system.rolls.attack.rwak.mode` | Add | `1` |
+| Focus | `flags.technique-points.critRange.rwak` | Override | `1 + floor(max(@flags.technique-points.known.de - 1, 0) / 2)` |
+| Focus | `flags.technique-points.critChoice.rwak` | Override | `true` |
 
 Leave Replacement on No Change for every change. Any other setting freezes the value when the effect is applied.
 
@@ -78,6 +81,14 @@ Leave Replacement on No Change for every change. Any other setting freezes the v
 | Refined Strike | Next Roll or Turn End | The character rolls melee weapon damage, the current turn ends, or the combat ends |
 | Point Blank | Next Roll or Turn End | The character rolls a ranged weapon attack, hit or miss, the current turn ends, or the combat ends |
 | Marksman | Next Roll or Turn End | The character rolls a ranged weapon attack, hit or miss, the current turn ends, or the combat ends |
+
+## Effects that end when incapacitated
+
+| Technique |
+|---|
+| Focus |
+
+These effects carry the flag `flags.technique-points.endsWhenIncapacitated` set to `true`. Foundry’s effect sheet does not show flags, so set it in the technique’s JSON.
 
 ## Saving throws in use
 
@@ -100,7 +111,7 @@ A hit prompts the Gamemaster for an injury when what dealt it is marked. Mark a 
 |---|---|---|
 | `flags.technique-points.causesInjury` | Override | `1` |
 
-No technique uses this yet.
+No technique uses either yet. Focus marks a single damage roll instead: when the player picks Moderate Injury on a critical hit, that roll counts as causing injuries.
 
 ## Every technique's activity
 
@@ -109,6 +120,8 @@ Each technique has one Use activity that spends its cost from the pool:
 - Consumption Type: Item Uses
 - Consumption Amount: the cost in Tp
 - Consumption Target: `technique-points`
+
+A technique with an effect also sets Targeting to Self on its activity’s Targeting tab. dnd5e only shows the effect’s Apply button to a player when the activity targets Self.
 
 ## Where the techniques are kept
 

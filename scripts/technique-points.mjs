@@ -1,6 +1,9 @@
 import "./roll-data.mjs";
 import "./damage-expiry.mjs";
 import "./roll-expiry.mjs";
+import "./incapacitated-expiry.mjs";
+import "./crit-range.mjs";
+import "./crit-choice.mjs";
 import "./injuries/sheet.mjs";
 import "./injuries/prompts.mjs";
 

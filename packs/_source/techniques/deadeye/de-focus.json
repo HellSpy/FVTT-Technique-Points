@@ -1,0 +1,207 @@
+{
+  "folder": "CvhdlqKlepdVHTvS",
+  "name": "Focus",
+  "type": "feat",
+  "_id": "v5YX2XJPOPgz0JM2",
+  "img": "modules/technique-points/icons/techniques/focus.webp",
+  "system": {
+    "activities": {
+      "EzhHtKXgmP4LAjQv": {
+        "type": "utility",
+        "name": "Focus",
+        "_id": "EzhHtKXgmP4LAjQv",
+        "img": "",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "override": false,
+          "condition": ""
+        },
+        "behaviors": [],
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "technique-points",
+              "scaling": {}
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "minute",
+          "expiry": null,
+          "concentration": false,
+          "override": false,
+          "value": "1"
+        },
+        "effects": [
+          {
+            "_id": "OougMVr5laYEg47h",
+            "uuid": null,
+            "level": {}
+          }
+        ],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "stationary": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": "self"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p>Cost: 1 Tp</p><p>As a bonus action, you empower your critical hits for 1 minute or until you are incapacitated. When you get a critical hit on a ranged weapon attack with a weapon you are proficient in, you can either cause a Moderate Injury or deal max damage on your weapon dice.</p><p>Additionally, your crit range increases by 1 while in this stance. For every 2 Deadeye techniques you know, not including this one, your crit range increases by an additional 1 in this stance.</p>",
+      "chat": "<p>For 1 minute, ranged weapon attacks crit on a lower roll, and a crit with a proficient weapon can deal max weapon dice or a Moderate Injury.</p>"
+    },
+    "identifier": "de-focus",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": null
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Focus",
+      "img": "modules/technique-points/icons/techniques/focus.webp",
+      "system": {
+        "origin": {
+          "item": "Compendium.technique-points.techniques.Item.v5YX2XJPOPgz0JM2",
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "message": null
+        },
+        "changes": [
+          {
+            "key": "flags.technique-points.critRange.rwak",
+            "type": "override",
+            "value": "1 + floor(max(@flags.technique-points.known.de - 1, 0) / 2)",
+            "phase": "initial",
+            "_id": "WSZGUoaBKMCHeFu7",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "flags.technique-points.critChoice.rwak",
+            "type": "override",
+            "value": "true",
+            "phase": "initial",
+            "_id": "jEe9vFR4I7la48lR",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "transfer": false,
+      "_id": "OougMVr5laYEg47h",
+      "type": "base",
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": 1,
+        "units": "minutes",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 2,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "technique-points": {
+          "endsWhenIncapacitated": true
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.5"
+      },
+      "_key": "!items.effects!v5YX2XJPOPgz0JM2.OougMVr5laYEg47h"
+    }
+  ],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.5"
+  },
+  "_key": "!items!v5YX2XJPOPgz0JM2"
+}

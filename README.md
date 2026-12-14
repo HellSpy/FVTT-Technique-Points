@@ -14,6 +14,8 @@ The bar shows the limited uses of a feature on the character. The module comes w
 
 The bar appears on every character that has the feature. Characters without it are unchanged.
 
+So that players can apply a technique's effect to themselves, turn on **Allow Player Effect Application** in Game Settings, Configure Settings, Dungeons & Dragons Fifth Edition. Without it, only the Gamemaster sees the Apply button on the technique's chat card. With it, a player who uses a technique selects their own token and clicks Apply on the effect in the card.
+
 To make the feature yourself:
 
 1. Create a feature named **Technique Points**. If you give it another name, set its identifier to `technique-points` on the Details tab.
@@ -30,7 +32,7 @@ The Techniques compendium holds Technique Points and the techniques, in a folder
 | Sword God | Burst, Lasting Strike, Momentum, Refined Strike |
 | North God | Desperation, Sword Throwing |
 | Outlaw | Combat Roll, Point Blank, Quick Draw |
-| Deadeye | Marksman |
+| Deadeye | Focus, Marksman |
 
 Drag a technique onto a character to teach it. Using it spends its cost from Technique Points and applies its effect.
 
@@ -91,6 +93,28 @@ Taking damage does not remove it. Outside combat there is no turn to end, so the
 
 Refined Strike uses it: hit with a melee weapon, use Refined Strike, then roll damage, and the 1d10 is already in the roll. Burst and Point Blank use it for advantage on a single attack roll.
 
+## Critical hits
+
+Two changes on an active effect alter a character's critical hits with one kind of attack. Put `mwak`, `rwak`, `msak` or `rsak` at the end of the key for melee weapon, ranged weapon, melee spell or ranged spell attacks.
+
+| Attribute Key | Type | Value | What it does |
+|---|---|---|---|
+| `flags.technique-points.critRange.rwak` | Override | a number or formula | Lowers the roll needed for a critical hit by that much |
+| `flags.technique-points.critChoice.rwak` | Override | `true` | Offers a choice on a critical hit, see below |
+
+The crit range is lowered from whatever the attack already has, so it stacks with dnd5e's own crit range, such as a Champion's Improved Critical. A formula can use roll data: Focus uses `1 + floor(max(@flags.technique-points.known.de - 1, 0) / 2)`, which is 1 plus 1 for every 2 other Deadeye techniques known.
+
+With the crit choice, clicking Damage on the card of a critical hit with a weapon the character is proficient with asks for one of these:
+
+- **Max Weapon Dice**: every die of the weapon's own damage, the extra critical dice included, counts as its highest roll. Other dice in the roll, such as Refined Strike's d10, are rolled as usual.
+- **Moderate Injury**: the damage roll counts as causing injuries. With the critical hit, the Gamemaster's injury card then suggests a Moderate injury. See Injury prompts.
+
+Closing the window takes neither. The question only comes from the Damage button on an attack's chat card.
+
+## Ending an effect when incapacitated
+
+An effect with the flag `flags.technique-points.endsWhenIncapacitated` set to `true` is removed when the character gets the Incapacitated condition, or a condition that includes it: Paralyzed, Petrified, Stunned or Unconscious. Focus uses it. Foundry's effect sheet does not show flags, so set it in the effect's data.
+
 ## Injuries
 
 Character and NPC sheets list lingering injuries in the sidebar: above Favorites on a character, below the other sections on an NPC. Each injury has a severity (Minor, Moderate or Severe) and a body part.
@@ -139,6 +163,7 @@ There are two ways to mark what causes injuries:
   - Attribute Key: `flags.technique-points.causesInjury`
   - Type: Override
   - Value: `1`
+- **A single damage roll.** When the player picks Moderate Injury for a critical hit, see Critical hits, that roll counts.
 
 What to know:
 
