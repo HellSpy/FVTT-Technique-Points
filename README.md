@@ -117,6 +117,12 @@ Closing the window takes neither. The question only comes from the Damage button
 
 An effect with the flag `flags.technique-points.endsWhenIncapacitated` set to `true` is removed when the character gets the Incapacitated condition, or a condition that includes it: Paralyzed, Petrified, Stunned or Unconscious. Focus uses it. Foundry's effect sheet does not show flags, so set it in the effect's data.
 
+## Applying conditions
+
+When the Gamemaster applies Unfair Diversion's Blinded from the chat card, the target gets dnd5e's own Blinded condition, lit up in the Conditions grid on its Effects tab, for 1 round. A creature that is already blinded keeps the Blinded it has.
+
+Another technique's effect does the same when it sets one status that is a dnd5e condition and carries the flag `flags.technique-points.asCondition` set to `true`.
+
 ## Melee weapon proficiency
 
 An active effect with this change makes the character proficient with every simple melee, martial melee and improvised weapon while it lasts. Versatile Armaments uses it.

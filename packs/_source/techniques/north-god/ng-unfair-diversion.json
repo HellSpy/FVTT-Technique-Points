@@ -135,7 +135,7 @@
   },
   "effects": [
     {
-      "name": "Unfair Diversion",
+      "name": "Blinded",
       "img": "modules/technique-points/icons/techniques/unfair_diversion.webp",
       "system": {
         "origin": {
@@ -172,7 +172,11 @@
       "showIcon": 2,
       "folder": null,
       "sort": 0,
-      "flags": {},
+      "flags": {
+        "technique-points": {
+          "asCondition": true
+        }
+      },
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dnd5e",

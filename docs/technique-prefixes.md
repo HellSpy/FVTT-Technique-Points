@@ -53,7 +53,7 @@ Only the schools in the Schools table above have a prefix and techniques in the 
 | Versatile Armaments | North God | `ng-versatile-armaments` | 1 Tp | Proficiency with every melee weapon and improvised weapon for 1 minute |
 | Unbound | North God | `ng-unbound` | 1 Tp | Marker effect for 1 minute. dnd5e gives no attack penalty for Restrained, so there is nothing to cancel |
 | Captor's Edge | North God | `ng-captors-edge` | 2 Tp | Wisdom saving throw for the hostage’s allies, against the Martial Forms DC. The player picks Advantage against them, and the Gamemaster runs a failure |
-| Unfair Diversion | North God | `ng-unfair-diversion` | 3 Tp | Constitution saving throw for a creature within 5 ft, against the Martial Forms DC. On a failure, the Gamemaster applies Blinded from the card for 1 round |
+| Unfair Diversion | North God | `ng-unfair-diversion` | 3 Tp | Constitution saving throw for a creature within 5 ft, against the Martial Forms DC. On a failure, the Gamemaster applies dnd5e’s Blinded condition from the card for 1 round |
 | Beast Step | North God | `ng-beast-step` | 3 Tp | For 1 round: +10 ft walking speed, half cover, no slowing from difficult terrain, and no speed penalty from injuries |
 | Outmaneuver | North God | `ng-outmaneuver` | 3 Tp | Marker effect until the end of the turn. Used as a reaction, it spends the points only, and the Gamemaster treats the grapple, shove or restrain as failed |
 | Environmental Escape | North God | `ng-environmental-escape` | 3 Tp | Spends the points only. The Gamemaster gives three-quarters cover (+5 instead of +2) for that attack or save, or runs the bluff |
@@ -110,6 +110,14 @@ Every technique effect needs at least one change or status: Foundry only shows a
 | Beast Step | Half Cover | `coverHalf` |
 
 Pick these in Status Conditions on the effect’s sheet. A status counts as a change, so Foundry shows the effect’s name over the token. Half Cover adds 2 to AC and Dexterity saving throws. dnd5e only marks Blinded: players pick advantage or disadvantage on the rolls themselves.
+
+## Effects applied as dnd5e conditions
+
+| Technique | Effect | Condition |
+|---|---|---|
+| Unfair Diversion | Blinded | `blinded` |
+
+These effects carry the flag `flags.technique-points.asCondition` set to `true` and set exactly one status, a dnd5e condition. When one is applied to a creature, the module gives the creature dnd5e’s own condition instead, with the effect’s duration, so it lights up in the Conditions grid on the Effects tab. A creature that already has the condition keeps it as it is. Foundry’s effect sheet does not show flags, so set it in the technique’s JSON.
 
 ## Enchantments that pick Finesse or Light
 

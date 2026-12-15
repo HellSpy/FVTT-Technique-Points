@@ -335,3 +335,18 @@ test("every enchantment has a timer that rides on it and lasts as long, listed i
   assert.deepEqual(timed.map(({ doc }) => doc.name).sort(), documented);
   assert.deepEqual(enchanters.map(({ doc }) => doc.name).sort(), documented);
 });
+
+test("every effect applied as a dnd5e condition sets one condition and is listed in the docs", () => {
+  const CONDITIONS = ["blinded", "charmed", "deafened", "frightened", "grappled", "incapacitated", "invisible", "paralyzed",
+    "petrified", "poisoned", "prone", "restrained", "stunned", "unconscious"];
+  const documented = rows("Effects applied as dnd5e conditions").filter(([technique]) => technique !== "Technique")
+    .map(row => row.join(" | ")).sort();
+  const used = techniques.flatMap(({ doc }) => effectsOf(doc).filter(effect => effect.flags?.["technique-points"]?.asCondition === true)
+    .map(effect => {
+      assert.equal(effect.statuses.length, 1, doc.name);
+      assert.ok(CONDITIONS.includes(effect.statuses[0]), doc.name);
+      return `${doc.name} | ${effect.name} | \`${effect.statuses[0]}\``;
+    })).sort();
+  assert.ok(documented.length > 0);
+  assert.deepEqual(used, documented);
+});

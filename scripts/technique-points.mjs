@@ -8,6 +8,7 @@ import "./usage-tags.mjs";
 import "./finesse-or-light.mjs";
 import "./melee-proficiency.mjs";
 import "./enchantment-timer.mjs";
+import "./apply-condition.mjs";
 import "./injuries/sheet.mjs";
 import "./injuries/prompts.mjs";
 import "./injuries/ignore-speed.mjs";
